@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Водяная Лилия — Хранилище с ограниченным доступом</title>
+<link rel="stylesheet" href="../style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><style>@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');:root{--ink:#e9e5d7;--ink-light:#aabbb0;--paper:#0a1d1b;--paper-light:#112b28;--paper-dark:#1a3b34;--sage:#a8c0b1;--rose:#b88c91;--line:#9cb7a45c;--shadow:#0009}*{box-sizing:border-box}body{margin:0;background:#061311;color:var(--ink);font:14px/1.7 Manrope,Arial;background-image:radial-gradient(ellipse at 50% 10%,#244b4144,transparent 48%),linear-gradient(180deg,#071714,#0a211d 55%,#061310)}.archive-topline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:17px 4vw;background:#091a17;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.2em;color:#a8b8aa}.archive-topline b{font:25px 'Cormorant Garamond';color:#e8dfc9;letter-spacing:.14em}.archive-topline span:last-child{text-align:right}.main-nav{display:flex;justify-content:center;gap:4px;padding:10px;background:#0c211d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.main-nav button{padding:12px 14px;border:1px solid transparent;background:transparent;color:#aabbb0;font:9px Manrope;letter-spacing:.11em;white-space:nowrap;cursor:pointer}.main-nav button.active,.main-nav button:hover{border-color:#bca979;color:#e8d7a9;background:#bca9790c}.archive-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);min-height:670px;align-items:center;gap:3vw;padding:65px 9vw;overflow:hidden;background:linear-gradient(110deg,#0b221d 0%,#0a1c19 58%,#102d27 100%);border-bottom:1px solid var(--line)}.archive-hero:before{content:'';position:absolute;inset:25px;border:1px solid #bba87955;pointer-events:none}.archive-hero:after{content:'RESTRICTED';position:absolute;right:8%;top:12%;font:italic 14px 'Cormorant Garamond';letter-spacing:.35em;color:#bd9691;transform:rotate(8deg);border:1px solid #bd969177;padding:8px 15px}.hero-art{position:absolute;right:0;bottom:0;width:63%;height:100%;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000 40%)}.hero-art svg{width:100%;height:100%}.hero-copy{position:relative;z-index:2}.hero-overline{font-size:9px;letter-spacing:.25em;color:#a9c3b4}.hero-file{margin:28px 0;color:#c6b47b;font-size:10px;letter-spacing:.18em}.hero-file span{margin-left:15px;color:#c99796;border-bottom:1px solid #c99796}.archive-hero h1{font:400 clamp(78px,10vw,138px)/.78 'Cormorant Garamond';margin:25px 0;color:#e9e3d4}.archive-hero h1 em{color:#b5c8b5}.hero-copy p{max-width:460px;color:#b5c5b9;font:italic 25px/1.35 'Cormorant Garamond'}.hero-open{display:inline-flex;align-items:center;gap:50px;margin-top:28px;padding:14px 18px;background:#b9a875;color:#0a1d19;border:0;font:10px Manrope;letter-spacing:.15em;cursor:pointer}.hero-side{position:relative;z-index:2;justify-self:end;width:min(290px,100%);padding:35px 28px;border:1px solid #b9a87588;background:#071713b8;box-shadow:0 20px 60px #0006;display:flex;flex-direction:column;gap:12px;color:#b5c5b9}.hero-side span{font-size:9px;letter-spacing:.2em;color:#cbb77e}.hero-side strong{font:120px/.9 'Cormorant Garamond';color:#e0d2ac}.hero-side small{font-size:10px;line-height:2;letter-spacing:.1em}.hero-side i{font:italic 16px 'Cormorant Garamond';color:#a5bba9}.hero-bottom{position:absolute;bottom:22px;left:9vw;right:9vw;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.18em;color:#849b8c}.episode-selector{margin:0;padding:13px 4vw;display:flex;gap:7px;overflow:auto;background:#081915;border-bottom:1px solid var(--line)}.episode-selector button{flex:0 0 34px;height:34px;border:1px solid #627d70;border-radius:2px;background:#0e2721;color:#c8d0c3;font:10px Manrope}.episode-selector button.active{background:#bca979;color:#081915;border-color:#bca979}.episode-details-toggle{background:#112d27;color:#d4c18c;border:1px solid var(--line)}main{max-width:1500px;margin:auto;padding:50px 6vw 90px}.home-intro{display:grid;grid-template-columns:.75fr 1.25fr;gap:4vw;align-items:center;max-width:1150px;margin:45px auto 60px;padding:38px;border:1px solid var(--line);background:#0c231ed9}.home-intro:before{content:'CASE OVERVIEW / 001';display:block;grid-column:1/-1;color:#bca979;font-size:9px;letter-spacing:.24em}.home-intro h2,.panel>h2{font:400 clamp(42px,6vw,64px)/1 'Cormorant Garamond';color:#d4c28f;margin:0}.home-intro h2:after{display:none}.home-intro p{color:#b9c7bc;font-size:13px}.home-intro .intro{font:italic 21px/1.5 'Cormorant Garamond';color:#e1e3d7}.home-sections{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.home-card{min-height:145px;padding:22px;text-align:left;border:1px solid var(--line);background:#0e2923;color:var(--ink);cursor:pointer;transition:.25s}.home-card:hover{background:#173a30;transform:translateY(-3px);border-color:#c6b47b}.home-card>span{color:#bca979;font-size:10px;letter-spacing:.2em}.home-card h3{font:27px 'Cormorant Garamond';color:#e5dec9;margin:13px 0 5px}.home-card p{font-size:11px;color:#aebeb1;margin:0}.panel>h2{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:15px}.intro{color:#b1c0b5;max-width:850px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:13px;margin-top:25px}.card{padding:22px;border:1px solid #9db5a34d;background:linear-gradient(135deg,#102d27,#0b201c);box-shadow:0 12px 35px #0003;transition:.25s}.card:hover{border-color:#c5b27b;transform:translateY(-3px)}.card h3,.theory-section h3{font:26px 'Cormorant Garamond';color:#e8dfc7}.card p,.card li,.detail{color:#b7c5b9;font-size:12px;line-height:1.85}.tag{border:1px solid #bba87966;background:#bba87913;color:#d1bf8c;font:9px Manrope;letter-spacing:.1em}.theory-section{margin:35px 0;padding:22px;border:1px solid var(--line);background:#091c18}.timeline-section{margin:30px 0;padding:22px 25px;border-left:2px solid #bca979;background:#0b211c}.timeline-section>h2{font:31px 'Cormorant Garamond';color:#d0bd88}.timeline-date{color:#c4ac75!important}input{background:#071915;color:#e8e4d9;border:1px solid var(--line);padding:12px}footer{border-top:1px solid var(--line);color:#83998c;font:9px Manrope;letter-spacing:.13em}.episode-gate{background:#020a09eF;backdrop-filter:blur(20px)}.episode-gate:before{background:linear-gradient(135deg,#102c25,#071613);border:1px solid #bca979;box-shadow:0 0 0 8px #bca97912,0 25px 80px #000}.episode-gate h2{font:38px 'Cormorant Garamond';color:#e4d8b8}.episode-gate p{color:#b4c4b7}.episode-gate-grid button{background:#0b211b;color:#e6e1d4;border:1px solid #839b8d}.episode-gate-grid button:hover{background:#bca979;color:#061511}.episode-modal{background:#020a09e8}.episode-modal-content{background:#102b24;color:#e8e2d5;border:1px solid #bca979}.episode-modal-content p,.episode-full-description{color:#c3d0c5}#episode-title{color:#e6d8b8}#episode-details-button{background:#bca979;color:#081713}@media(max-width:900px){.archive-hero{grid-template-columns:1fr;min-height:650px}.hero-side{display:none}.hero-art{width:100%;opacity:.35}.home-intro{grid-template-columns:1fr}.home-sections{grid-template-columns:repeat(2,1fr)}.main-nav{justify-content:flex-start;overflow:auto}.main-nav button{flex:none}}@media(max-width:560px){.archive-topline{grid-template-columns:1fr auto}.archive-topline span:nth-child(2){display:none}.archive-hero{min-height:610px;padding:65px 8vw}.archive-hero h1{font-size:82px}.hero-copy p{font-size:21px}.hero-bottom span:last-child{display:none}.home-intro{padding:24px 20px}.home-sections,.grid{grid-template-columns:1fr}.episode-gate-grid{grid-template-columns:repeat(4,1fr)}main{padding:32px 5vw 70px}}</style>
+</head>
+<body><header class="archive-topline"><b>WATER LILY / PRIVATE ARCHIVE</b><span>ДЕЛО № WL—023 · УИНДРОУЗ-БЕЙ</span><span>ДОСТУП ТОЛЬКО ДЛЯ ЧИТАТЕЛЯ</span></header>
+<nav class="main-nav">
+<button class="active" data-tab="home">Первая запись</button><button data-tab="people">Персонажи</button><button data-tab="story">История дела</button><button data-tab="clues">Улики</button><button data-tab="timeline">Хронология</button><button data-tab="questions">Теории и вопросы</button><button data-tab="archive">Архив документов</button>
+</nav>
+<section id="episode-gate" class="episode-gate">
+<div class="kicker">Водяная Лилия · Архив расследования</div>
+<h2>На какой серии вы остановились?</h2>
+<p>Выберите последнюю серию, которую вы полностью прочитали. Архив будет учитывать ваш выбор, чтобы не раскрывать события из будущих серий.</p>
+<div class="episode-gate-grid">
+    <button data-episode="1">01</button>
+    <button data-episode="2">02</button>
+    <button data-episode="3">03</button>
+    <button data-episode="4">04</button>
+    <button data-episode="5">05</button>
+    <button data-episode="6">06</button>
+    <button data-episode="7">07</button>
+    <button data-episode="8">08</button>
+    <button data-episode="9">09</button>
+    <button data-episode="10">10</button>
+    <button data-episode="11">11</button>
+    <button data-episode="12">12</button>
+    <button data-episode="13">13</button>
+    <button data-episode="14">14</button>
+    <button data-episode="15">15</button>
+    <button data-episode="16">16</button>
+    <button data-episode="17">17</button>
+    <button data-episode="18">18</button>
+    <button data-episode="19">19</button>
+    <button data-episode="20">20</button>
+    <button data-episode="21">21</button>
+    <button data-episode="22">22</button>
+    <button data-episode="23">23</button>
+</div>
+<p class="episode-gate-note">Вы сможете изменить выбор позже.</p>
+</section>
+<div class="episode-selector">
+  <button data-view-episode="1">01</button>
+  <button data-view-episode="2">02</button>
+  <button data-view-episode="3">03</button>
+  <button data-view-episode="4">04</button>
+  <button data-view-episode="5">05</button>
+  <button data-view-episode="6">06</button>
+  <button data-view-episode="7">07</button>
+  <button data-view-episode="8">08</button>
+  <button data-view-episode="9">09</button>
+  <button data-view-episode="10">10</button>
+  <button data-view-episode="11">11</button>
+  <button data-view-episode="12">12</button>
+  <button data-view-episode="13">13</button>
+  <button data-view-episode="14">14</button>
+  <button data-view-episode="15">15</button>
+  <button data-view-episode="16">16</button>
+  <button data-view-episode="17">17</button>
+  <button data-view-episode="18">18</button>
+  <button data-view-episode="19">19</button>
+  <button data-view-episode="20">20</button>
+  <button data-view-episode="21">21</button>
+  <button data-view-episode="22">22</button>
+  <button data-view-episode="23">23</button>
+</div>
+<button id="episode-details-toggle" class="episode-details-toggle" type="button">
+✧ Содержание серии
+<span>⌄</span>
+</button>
+<div class="episode-modal" id="episode-description">
+<div class="episode-modal-content">
+<button class="episode-modal-close" id="episode-modal-close" type="button">×</button>
+<div class="episode-description-header">
+<span id="episode-number">СЕРИЯ 01</span>
+<h3 id="episode-title">Название серии</h3>
+</div>
+<p id="episode-summary">Краткое содержание серии.</p>
+<button id="episode-details-button" type="button">
+Читать полное описание
+</button>
+<div id="episode-full-description" class="episode-full-description"></div>
+</div>
+</div>
+<main>
+<section id="home" class="panel active"><section class="archive-hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#41665b" stop-opacity=".4"/><stop offset="1" stop-color="#071816" stop-opacity="0"/></linearGradient><linearGradient id="moon"><stop stop-color="#e4d7ae"/><stop offset="1" stop-color="#8e9c83"/></linearGradient></defs><circle cx="780" cy="145" r="95" fill="url(#moon)" opacity=".55"/><circle cx="780" cy="145" r="145" fill="#c6d6c1" opacity=".06"/><path d="M0 390L100 330 185 365 260 290 345 350 430 280 520 360 625 270 715 350 810 285 900 355 1010 300 1100 355V620H0Z" fill="#081b18"/><path d="M250 395V275h65v-46h72v46h44v-85h122v85h55v-55h82v55h52v120Z" fill="#0b211d" stroke="#9eaa8d" stroke-opacity=".5" stroke-width="2"/><path d="M225 278l125-95 125 95M408 235l84-100 84 100M685 275l79-90 79 90" fill="#0b211d" stroke="#a9b79a" stroke-opacity=".55" stroke-width="3"/><g fill="#cbb77e" opacity=".65"><rect x="287" y="310" width="18" height="28"/><rect x="350" y="310" width="18" height="28"/><rect x="468" y="295" width="20" height="34"/><rect x="520" y="295" width="20" height="34"/><rect x="610" y="310" width="18" height="28"/><rect x="730" y="310" width="18" height="28"/></g><path d="M0 430Q210 405 420 435T830 430T1100 425V620H0Z" fill="url(#water)"/><g fill="none" stroke="#9bb5a4" stroke-opacity=".28" stroke-width="2"><path d="M0 470q180 22 360 0t360 0 380 0M40 520q180 18 360 0t360 0 340 0M150 575q160 12 320 0t320 0 250 0"/></g><g fill="#9eb69b" stroke="#d0c28f" stroke-opacity=".45"><path d="M115 560q-48-25-66 7 31 18 66-7M115 560q35-40 66-12-23 27-66 12M115 560q-8-44 20-55 14 29-20 55"/><ellipse cx="115" cy="562" rx="8" ry="3" fill="#c8b87d"/><path d="M950 535q-42-25-64 4 28 22 64-4M950 535q34-37 63-7-21 27-63 7M950 535q-5-42 23-51 13 27-23 51"/><ellipse cx="950" cy="537" rx="8" ry="3" fill="#c8b87d"/></g></svg></div><div class="hero-copy"><div class="hero-overline">УИНДРОУЗ-БЕЙ · ЧАСТНОЕ РАССЛЕДОВАНИЕ</div><div class="hero-file">ДОСЬЕ № WL—023 <span>ДОСТУП ОГРАНИЧЕН</span></div><h1>Водяная<br><em>Лилия</em></h1><p>Некоторые истории не заканчиваются вместе с последней страницей.</p><button class="hero-open home-card" data-tab="people"><span>ОТКРЫТЬ ДЕЛО</span><b>↗</b></button></div><aside class="hero-side"><span>АРХИВ РАССЛЕДОВАНИЯ</span><strong>23</strong><small>ЭПИЗОДА<br>ОДНА ИСТОРИЯ<br>МНОГО НЕИЗВЕСТНЫХ</small><i>WL / PRIVATE</i></aside><div class="hero-bottom"><span>FAIRCHILD ESTATE · WINDROSE BAY</span><span>ЛИЧНЫЙ АРХИВ РАЙЛИ ПИРС</span></div></section>
+<div class="home-intro">
+<div class="kicker">Личный архив расследования</div>
+<h2>Водяная Лилия</h2>
+<p class="intro">
+Некоторые истории не заканчиваются вместе с последней страницей.Они оставляют после себя вопросы, странные совпадения и следы,которые кто-то должен собрать воедино.
+</p>
+<p>
+Это рабочий дневник Райли Пирс. Здесь собраны люди, события,улики и документы, связанные с историей Уиндрoуз-Бей.
+</p>
+</div>
+<div class="home-sections">
+<button class="home-card" data-tab="people">
+<span>01</span>
+<h3>Персонажи</h3>
+<p>Люди, чьи истории переплетаются с расследованием.</p>
+</button>
+<button class="home-card" data-tab="story">
+<span>02</span>
+<h3>История дела</h3>
+<p>События и обстоятельства, с которых всё началось.</p>
+</button>
+<button class="home-card" data-tab="clues">
+<span>03</span>
+<h3>Улики</h3>
+<p>Предметы, сообщения и детали, которые нельзя игнорировать.</p>
+</button>
+<button class="home-card" data-tab="timeline">
+<span>04</span>
+<h3>Хронология</h3>
+<p>Последовательность событий и важных дат.</p>
+</button>
+<button class="home-card" data-tab="questions">
+<span>05</span>
+<h3>Теории и вопросы</h3>
+<p>Предположения, версии и то, что ещё предстоит выяснить.</p>
+</button>
+<button class="home-card" data-tab="archive">
+<span>06</span>
+<h3>Архив документов</h3>
+<p>Письма, записи и материалы расследования.</p>
+</button>
+</div>
+</section>
+<section id="story" class="panel">
+<h2>История дела</h2>
+<p class="intro">История, в которой прошлое не отпускает настоящее, а за внешне привычными событиями скрываются вопросы, на которые ещё предстоит найти ответы.</p>
+<div class="grid" id="story-container"></div></section>
+<section id="people" class="panel">
+<h2>Персонажи</h2>
+<p class="intro">Краткие карточки участников истории. Данные ниже — демонстрационное наполнение, его нужно сверить с игрой.</p>
+<input id="search" placeholder="Найти персонажа…">
+<div class="grid" id="peopleGrid"></div>
+</section>
+<section id="clues" class="panel">
+<h2>Улики и доказательства</h2>
+<p class="intro">
+Каждая деталь может оказаться важной. Здесь собраны предметы, документы, сообщения и свидетельства, которые помогают восстановить события и разобраться в тайнах Уиндроуз-Бей.
+</p>
+<div id="clues-container" class="grid"></div>
+</section>
+<section id="timeline" class="panel">
+<h2>Хронология событий</h2>
+<p class="intro">Последовательность событий, восстановленная по материалам расследования.</p>
+<div id="timeline-container" class="grid"></div>
+</section>
+<section id="questions" class="panel">
+<h2>Теории и вопросы</h2>
+<p class="intro">
+Версии произошедшего, аргументы и вопросы, которые ещё предстоит проверить.
+</p>
+ <div id="theories-container" class="grid"></div>
+</section>
+<section id="archive" class="panel">
+<h2>Архив документов</h2>
+<p class="intro">
+Документы, письма, личные записи и другие материалы,обнаруженные в ходе расследования.
+</p>
+<div id="documents-container" class="grid"></div>
+</section>
+<script src="../data/people.js"></script>
+<script src="../data/episodes.js"></script>
+<script src="../data/clues.js"></script>
+<script src="../data/story.js"></script>
+<script src="../data/timeline.js"></script>
+<script src="../data/theories.js"></script>
+<script src="../data/documents.js"></script>
+<script src="../script.js"></script>
+</main>
+</body>
+</html>
