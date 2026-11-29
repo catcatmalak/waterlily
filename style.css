@@ -17,3 +17,8 @@
 .home-intro{margin:44px auto 40px}
 @media(max-width:850px){.case-dashboard{padding:48px 0 25px}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-tile.lead{grid-column:span 2}}
 @media(max-width:560px){.dashboard-grid{grid-template-columns:1fr}.dashboard-tile.lead{grid-column:auto}.dashboard-tile{min-height:150px}.dashboard-foot{flex-wrap:wrap}.dashboard-foot span:nth-child(2){order:3;width:100%}}
+
+
+/* Портреты в карточках персонажей */
+.people-card{overflow:hidden}
+.people-portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;margin:0 0 18px;border:1px solid var(--line);filter:saturate(.82) contrast(.96)}
