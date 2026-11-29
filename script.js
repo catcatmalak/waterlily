@@ -57,27 +57,55 @@ function renderTimeline() {
 const timelineContainer = document.getElementById("timeline-container");
 if (!timelineContainer) return;
 const selectedEpisode = getSelectedEpisode();
-const events = (window.timelineData || []).filter(event => Number(event.revealEpisode) <= selectedEpisode);timelineContainer.innerHTML = "";
+const events = (window.timelineData || []).filter(event => Number(event.revealEpisode) <= selectedEpisode);
+timelineContainer.innerHTML = "";
 if (!events.length) {timelineContainer.textContent = "Пока нет доступных событий.";return;}
-const groups = [{ title: "Прошлое", match: ["прошлое"] },{ title: "Последнее лето", match: ["последнее лето"] },{ title: "После гибели Лили", match: ["после гибели лили"] },{ title: "Пятилетний промежуток", match: ["пять лет", "пятилет"] },{ title: "Настоящее", match: ["настоящее"] }];
+const groups = [
+{ title: "Прошлое", match: ["прошлое"] },
+{ title: "Последнее лето", match: ["последнее лето"] },
+{ title: "После гибели Лили", match: ["после гибели лили"] },
+{ title: "Пятилетний промежуток", match: ["пять лет", "пятилет"] },
+{ title: "Настоящее", match: ["настоящее"] }
+];
 const usedEvents = new Set();
-function addEventCard(event) {
-const card = createElement("article", "card timeline-card");card.appendChild(createElement("span", "tag", event.category || "Событие"));
+function addEventCard(event, index) {
+const card = createElement("article", "card timeline-card");
+card.appendChild(createElement("span", "timeline-index", String(index).padStart(2,"0")));
+card.appendChild(createElement("span", "tag", event.category || "Событие"));
 const dateText = [event.period,event.when,event.precision].filter(Boolean).join(" · ");
-if (dateText) {card.appendChild(createElement("p", "timeline-date", dateText));}card.appendChild(createElement("h3", "", event.title));card.appendChild(createElement("p", "", event.description));
-if (event.eventEpisode) {card.appendChild(createElement("span", "tag", "Событие: серия " + event.eventEpisode));}
-if (event.status) {card.appendChild(createElement("span", "tag", event.status));}
-if (event.people && event.people.length) {card.appendChild(createElement("p","timeline-people","Связанные персонажи: " + event.people.join(", ")));}
-if (event.note) {card.appendChild(createElement("p", "timeline-note", event.note));}
-return card;}groups.forEach(group => {
+if (dateText) card.appendChild(createElement("p", "timeline-date", dateText));
+card.appendChild(createElement("h3", "", event.title));
+card.appendChild(createElement("p", "", event.description));
+if (event.eventEpisode) card.appendChild(createElement("span", "tag", "Событие: серия " + event.eventEpisode));
+if (event.status) card.appendChild(createElement("span", "tag", event.status));
+if (event.people && event.people.length) card.appendChild(createElement("p","timeline-people","Связанные персонажи: " + event.people.join(", ")));
+if (event.note) card.appendChild(createElement("p", "timeline-note", event.note));
+return card;
+}
+let index=0;
+groups.forEach(group => {
 const groupEvents = events.filter(event => {
 const period = String(event.period || "").toLowerCase();
-return group.match.some(value => period.includes(value));});
+return group.match.some(value => period.includes(value));
+});
 if (!groupEvents.length) return;
-const section = createElement("section", "timeline-section");section.appendChild(createElement("h2", "", group.title));groupEvents.forEach(event => {section.appendChild(addEventCard(event));usedEvents.add(event);});timelineContainer.appendChild(section);});
+const section = createElement("section", "timeline-section");
+section.appendChild(createElement("h2", "", group.title));
+const list = createElement("div","timeline-list");
+groupEvents.forEach(event => {list.appendChild(addEventCard(event,++index));usedEvents.add(event);});
+section.appendChild(list);
+timelineContainer.appendChild(section);
+});
 const otherEvents = events.filter(event => !usedEvents.has(event));
 if (otherEvents.length) {
-const section = createElement("section", "timeline-section");section.appendChild(createElement("h2", "", "Другие события"));otherEvents.forEach(event => {section.appendChild(addEventCard(event));});timelineContainer.appendChild(section);}}
+const section = createElement("section", "timeline-section");
+section.appendChild(createElement("h2", "", "Другие события"));
+const list = createElement("div","timeline-list");
+otherEvents.forEach(event => list.appendChild(addEventCard(event,++index)));
+section.appendChild(list);
+timelineContainer.appendChild(section);
+}
+}
 function render(q ="") {
 if (!grid) return;
 const selectedEpisode = getSelectedEpisode();
@@ -107,10 +135,18 @@ createElement("p", "", "Материалы досье: " + visibleFacts.length))
 const button = createElement("button", "", "Подробнее");
 button.type = "button";
 const details = createElement("div", "detail");
+details.hidden = true;
+details.id = "person-details-" + person.id;
 visibleFacts.forEach(fact => {
 details.appendChild(createElement("p", "", fact.text));});
+button.setAttribute("aria-controls", details.id);
+button.setAttribute("aria-expanded", "false");
 button.addEventListener("click", () => {
-details.classList.toggle("open");});
+const isOpening = details.hidden;
+details.hidden = !isOpening;
+button.setAttribute("aria-expanded", String(isOpening));
+button.textContent = isOpening ? "Свернуть" : "Подробнее";
+});
 card.append(button, details);
 grid.appendChild(card);});}
 // Теории и открытые вопросы
@@ -119,11 +155,13 @@ if (!theoriesContainer) return;
 const selectedEpisode = getSelectedEpisode();
 theoriesContainer.innerHTML = "";
 function addSection(title) {
-const section = document.createElement("div");
+const section = document.createElement("section");
 section.className = "theory-section";
 section.appendChild(createElement("h3", "", title));
+const cards = createElement("div","theory-grid");
+section.appendChild(cards);
 theoriesContainer.appendChild(section);
-return section;}
+return cards;}
 function addCard(parent, item, category) {const card = createElement("article", "card");
 if (category) {card.appendChild(createElement("span", "tag", category));}
 if (item.status) {card.appendChild(createElement("span", "tag", item.status));}card.appendChild(createElement("h3", "", item.title));
@@ -174,9 +212,7 @@ const polls = (theoriesData.polls || []).filter(item => item.revealEpisode <= se
 if (polls.length) {const section = addSection("Опросы");
 polls.forEach(item => {
 const card = createElement("article", "card");card.appendChild(createElement("h3", "", item.title));appendList(card, "Варианты ответа", item.options);section.appendChild(card);});}
-// Вопросы читателям
-const readerQuestions = theoriesData.readerQuestions || [];
-if (selectedEpisode >= 15 && readerQuestions.length) {const section = addSection("Вопросы читателям");appendList(section, "", readerQuestions);}
+
 // Материалы расследования
 const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
 if (materials.length) {const section = addSection("Материалы расследования");materials.forEach(item => addCard(section, item));}
@@ -189,13 +225,54 @@ card.appendChild(createElement("h3", "", item.title));
 card.appendChild(createElement("p", "", item.description));
 card.appendChild(
 createElement("span", "tag", "До серии " + item.throughEpisode));section.appendChild(card);});}
-// Правила публикации
-const rules = theoriesData.publicationRules || [];
-if (rules.length) {const section = addSection("Правила публикации");appendList(section, "Правила", rules);}
+
 // Принципы интерпретации
 const notes = theoriesData.interpretationNotes || [];
 if (notes.length) {const section = addSection("Как читать материалы расследования");appendList(section, "Важные замечания", notes);}
 if (!theoriesContainer.children.length) {theoriesContainer.textContent = "Пока нет доступных материалов.";}}
+// Отдельный интерактивный раздел для вопросов читателям
+function renderReaderQuestions() {
+const container = document.getElementById("reader-questions-container");
+if (!container) return;
+const selectedEpisode = getSelectedEpisode();
+const questions = theoriesData.readerQuestions || [];
+container.innerHTML = "";
+const available = questions.filter((question,index) => {
+const requiredEpisodes = [15,15,15,15,15,15,15,15,15,15];
+return selectedEpisode >= (requiredEpisodes[index] || 15);
+});
+if (!available.length) {
+container.textContent = "Вопросы откроются после 15-й серии.";
+return;
+}
+available.forEach((question,index) => {
+const card = createElement("article","card reader-question-card");
+card.appendChild(createElement("span","tag","ВОПРОС ЧИТАТЕЛЮ · "+String(index+1).padStart(2,"0")));
+card.appendChild(createElement("h3","",question));
+const answer = document.createElement("textarea");
+answer.className = "reader-answer";
+answer.rows = 3;
+answer.placeholder = "Твоя версия, наблюдения или аргументы…";
+answer.setAttribute("aria-label","Ответ на вопрос: "+question);
+const key = "waterlily-reader-answer-"+index;
+try { answer.value = localStorage.getItem(key) || ""; } catch(error) {}
+const actions = createElement("div","reader-answer-actions");
+const save = createElement("button","reader-answer-save","Сохранить заметку");
+save.type = "button";
+const status = createElement("span","reader-answer-status","");
+save.addEventListener("click",() => {
+try {
+localStorage.setItem(key,answer.value);
+status.textContent = "Сохранено в этом браузере";
+} catch(error) {
+status.textContent = "Не удалось сохранить заметку";
+}
+});
+actions.append(save,status);
+card.append(answer,actions);
+container.appendChild(card);
+});
+}
 // Архив документов
 function renderDocuments() {
 const container = document.getElementById("documents-container");
@@ -223,6 +300,7 @@ renderClues();
 renderTimeline();
 renderStory();
 renderTheories();
+renderReaderQuestions();
 renderDocuments();
 // Поиск персонажей
 const searchInput = document.getElementById("search");
@@ -271,6 +349,7 @@ renderClues();
 renderStory();
 renderTimeline();
 renderTheories();
+renderReaderQuestions();
 renderEpisodeDescription();
 renderDocuments();}
 // Кнопки серий под меню
