@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Водяная Лилия — Досье расследования</title>
-<link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=episode-ui-20261130"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body><header class="archive-topline"><b>WATER LILY / PRIVATE ARCHIVE</b><span>ДЕЛО № WL—023 · УИНДРОУЗ-БЕЙ</span><span>ДОСТУП ТОЛЬКО ДЛЯ ЧИТАТЕЛЯ</span></header>
 <nav class="main-nav">
 <button class="active" data-tab="home">Первая запись</button><button data-tab="people">Персонажи</button><button data-tab="story">История дела</button><button data-tab="clues">Улики</button><button data-tab="timeline">Хронология</button><button data-tab="questions">Теории и вопросы</button><button data-tab="archive">Архив документов</button>
 </nav>
-<section id="episode-gate" class="episode-gate">
+<section id="episode-gate" class="episode-gate" hidden>
 <div class="kicker">Водяная Лилия · Архив расследования</div>
 <h2>На какой серии вы остановились?</h2>
 <p>Выберите последнюю серию, которую вы полностью прочитали. Архив будет учитывать ваш выбор, чтобы не раскрывать события из будущих серий.</p>
@@ -70,7 +70,7 @@
 ✧ Содержание серии
 <span>⌄</span>
 </button>
-<div class="episode-modal" id="episode-description">
+<div class="episode-modal" id="episode-description" hidden aria-hidden="true">
 <div class="episode-modal-content">
 <button class="episode-modal-close" id="episode-modal-close" type="button">×</button>
 <div class="episode-description-header">
