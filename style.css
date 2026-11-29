@@ -22,3 +22,78 @@
 /* Портреты в карточках персонажей */
 .people-card{overflow:hidden}
 .people-portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;margin:0 0 18px;border:1px solid var(--line);filter:saturate(.82) contrast(.96)}
+
+
+/* Модальное окно содержания серии: поверх страницы, а не в потоке документа */
+.episode-modal{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  overflow-y:auto;
+  background:#020a08e8;
+  backdrop-filter:blur(10px);
+}
+.episode-modal.open{
+  display:flex;
+}
+.episode-modal-content{
+  position:relative;
+  width:min(760px,100%);
+  max-height:min(82vh,900px);
+  overflow-y:auto;
+  padding:clamp(28px,5vw,52px);
+  background:#1c2a28;
+  color:#e7e1d3;
+  border:1px solid #b9ad8b;
+  box-shadow:0 24px 90px #000b;
+}
+.episode-modal-close{
+  position:sticky;
+  top:0;
+  float:right;
+  margin:-14px -14px 8px 12px;
+  width:38px;
+  height:38px;
+  border:1px solid #b9ad8b88;
+  background:#101b1a;
+  color:#e7e1d3;
+  font-size:25px;
+  line-height:1;
+  cursor:pointer;
+}
+.episode-description-header span{
+  color:#c3b48e;
+  font-size:10px;
+  letter-spacing:.2em;
+}
+.episode-description-header h3{
+  margin:12px 0 18px;
+  color:#e6d8b7;
+  font:500 clamp(30px,5vw,46px)/1.1 'Cormorant Garamond',serif;
+}
+.episode-modal-content p,.episode-full-description{
+  color:#c2c9c0;
+  line-height:1.85;
+}
+#episode-details-button{
+  margin-top:14px;
+  padding:11px 18px;
+  background:#b9ad8b;
+  color:#101b1a;
+  border:0;
+  cursor:pointer;
+  font:600 10px Manrope,sans-serif;
+  letter-spacing:.08em;
+}
+.episode-full-description{
+  margin-top:20px;
+  white-space:pre-line;
+}
+@media(max-width:560px){
+  .episode-modal{padding:12px;align-items:flex-end}
+  .episode-modal-content{max-height:88vh;padding:25px 20px}
+}
