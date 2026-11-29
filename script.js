@@ -205,33 +205,6 @@ createElement(
 "tag",
 "Связанные серии: " + visibleEpisodes.join(", ")));}}
 section.appendChild(card);});}
-// Опросы
-const polls = (theoriesData.polls || []).filter(item => item.revealEpisode <= selectedEpisode);
-if (polls.length) {const section = addSection("Опросы");
-polls.forEach(item => {
-const card = createElement("article", "card poll-card");
-card.appendChild(createElement("h3", "", item.title));
-const group = createElement("div","poll-options");
-const savedVote = localStorage.getItem("waterlily-poll-"+item.id) || "";
-item.options.forEach((option,index) => {
-const label = createElement("label","poll-option");
-const radio = document.createElement("input");
-radio.type = "radio"; radio.name = "poll-"+item.id; radio.value = String(index);
-radio.checked = savedVote === String(index);
-label.append(radio,createElement("span","",option)); group.appendChild(label);
-});
-const voteButton = createElement("button","poll-vote","Сохранить ответ");
-voteButton.type = "button";
-const voteStatus = createElement("span","poll-vote-status",savedVote ? "Ваш выбор сохранён в этом браузере." : "");
-voteButton.addEventListener("click",() => {
-const chosen = group.querySelector('input[type="radio"]:checked');
-if(!chosen){voteStatus.textContent="Сначала выберите вариант.";return;}
-localStorage.setItem("waterlily-poll-"+item.id,chosen.value);
-voteStatus.textContent="Ответ сохранён в этом браузере.";
-renderDossier();
-});
-card.append(group,voteButton,voteStatus);section.appendChild(card);});}
-
 // Материалы расследования
 const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
 if (materials.length) {const section = addSection("Материалы расследования");materials.forEach(item => addCard(section, {...item, revealEpisode: null}));}
@@ -279,6 +252,41 @@ container.appendChild(row);
 const note = createElement("p","dossier-note","Выбранный образ Райли появится здесь после добавления четырёх портретов и настройки выбора внешности.");
 container.appendChild(note);
 }
+function renderPolls(container) {
+const selectedEpisode = getSelectedEpisode();
+const polls = (theoriesData.polls || []).filter(item => item.revealEpisode <= selectedEpisode);
+if (polls.length) {const heading = createElement("h3","reader-polls-heading","Опросы");
+container.appendChild(heading);
+const section = createElement("div","reader-polls-grid");
+polls.forEach(item => {
+const card = createElement("article", "card poll-card");
+card.appendChild(createElement("h3", "", item.title));
+const group = createElement("div","poll-options");
+const savedVote = localStorage.getItem("waterlily-poll-"+item.id) || "";
+item.options.forEach((option,index) => {
+const label = createElement("label","poll-option");
+const radio = document.createElement("input");
+radio.type = "radio"; radio.name = "poll-"+item.id; radio.value = String(index);
+radio.checked = savedVote === String(index);
+label.append(radio,createElement("span","",option)); group.appendChild(label);
+});
+const voteButton = createElement("button","poll-vote","Сохранить ответ");
+voteButton.type = "button";
+const voteStatus = createElement("span","poll-vote-status",savedVote ? "Ваш выбор сохранён в этом браузере." : "");
+voteButton.addEventListener("click",() => {
+const chosen = group.querySelector('input[type="radio"]:checked');
+if(!chosen){voteStatus.textContent="Сначала выберите вариант.";return;}
+localStorage.setItem("waterlily-poll-"+item.id,chosen.value);
+voteStatus.textContent="Ответ сохранён в этом браузере.";
+renderDossier();
+});
+card.append(group,voteButton,voteStatus);section.appendChild(card);});
+container.appendChild(section);
+}
+}
+
+
+
 // Отдельный интерактивный раздел для вопросов читателям
 function renderReaderQuestions() {
 const container = document.getElementById("reader-questions-container");
@@ -286,6 +294,7 @@ if (!container) return;
 const selectedEpisode = getSelectedEpisode();
 const questions = theoriesData.readerQuestions || [];
 container.innerHTML = "";
+renderPolls(container);
 const available = questions.filter((question,index) => {
 const requiredEpisodes = [15,15,15,15,15,15,15,15,15,15];
 return selectedEpisode >= (requiredEpisodes[index] || 15);
