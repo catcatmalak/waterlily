@@ -148,3 +148,9 @@
   .episode-gate:before{height:calc(100% - 24px)}
   .episode-gate-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 }
+
+
+/* Надёжное скрытие окон до явного действия пользователя */
+#episode-gate[hidden], #episode-description[hidden] { display: none !important; }
+#episode-gate:not([hidden]) { display: flex; }
+#episode-description:not([hidden]).open { display: flex; }
