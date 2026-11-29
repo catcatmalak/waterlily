@@ -346,3 +346,18 @@
 .theory-expand-button,.story-expand-button{border-color:#b98f9188}
 .theory-expand-button:hover,.story-expand-button:hover{background:#b98f91;color:#171817}
 @media(max-width:560px){.panel>h2{line-height:1.05}.intro{font-size:13px;line-height:1.75}}
+
+/* Единый формат раскрытия материалов: хронология, вопросы и улики */
+.timeline-details,.clue-details{margin-top:13px;padding-top:12px;border-top:1px solid #b9ad8b44}
+.timeline-details[hidden],.clue-details[hidden]{display:none}
+.timeline-expand-button,.clue-expand-button{display:block;width:100%;margin-top:12px;padding:11px 14px;min-height:42px;background:#293832;color:#e8dfc9;border:1px solid #b98f9188;font:10px Manrope;letter-spacing:.06em;cursor:pointer;text-align:center}
+.timeline-expand-button:hover,.clue-expand-button:hover{background:#b98f91;color:#171817}
+.timeline-details p,.clue-details p{color:#bdc8be;font-size:13px;line-height:1.8}
+.timeline-details .tag,.clue-card>.tag{display:inline-block;margin:5px 6px 5px 0}
+.question-card .theory-expand-button{margin-bottom:2px}
+.question-card .theory-details{margin-top:12px}
+@media(max-width:560px){
+.timeline-card,.clue-card,.question-card{min-width:0;padding:16px}
+.timeline-expand-button,.clue-expand-button,.question-card .theory-expand-button{min-height:44px;font-size:11px}
+.timeline-details p,.clue-details p{font-size:12px;line-height:1.75}
+}
