@@ -244,6 +244,18 @@ const page = document.getElementById(button.dataset.tab);
 if (page) {page.classList.add("active");}
 const navButton = document.querySelector('.main-nav button[data-tab="' + button.dataset.tab + '"]');
 if (navButton) {navButton.classList.add("active");}});});
+
+// Плитки рабочего стола расследования
+document.querySelectorAll(".dashboard-tile[data-tab]").forEach(button => {
+button.addEventListener("click", () => {
+document.querySelectorAll(".main-nav button").forEach(item => item.classList.remove("active"));
+document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+const page = document.getElementById(button.dataset.tab);
+if (page) page.classList.add("active");
+const navButton = document.querySelector('.main-nav button[data-tab="' + button.dataset.tab + '"]');
+if (navButton) navButton.classList.add("active");
+});
+});
 // Выбор серии
 const episodeGate = document.getElementById("episode-gate");
 function selectEpisode(episode) {episode = Number(episode);
@@ -302,6 +314,7 @@ episodeDescription.hidden = true;
 episodeDescription.setAttribute("aria-hidden", "true");
 if (episodeDetailsToggle) {
 episodeDetailsToggle.setAttribute("aria-expanded", "false");
+episodeDetailsToggle.firstChild.textContent = "✧ Открыть содержание серии ";
 const span = episodeDetailsToggle.querySelector("span");
 if (span) span.textContent = "⌄";
 }}
@@ -309,10 +322,15 @@ if (episodeDetailsToggle && episodeDescription) {
 episodeDetailsToggle.setAttribute("aria-controls", "episode-description");
 episodeDetailsToggle.setAttribute("aria-expanded", "false");
 episodeDetailsToggle.addEventListener("click", () => {
+if (!episodeDescription.hidden) {
+closeEpisodeModal();
+return;
+}
 episodeDescription.hidden = false;
 episodeDescription.setAttribute("aria-hidden", "false");
 episodeDescription.classList.add("open");
 episodeDetailsToggle.setAttribute("aria-expanded", "true");
+episodeDetailsToggle.firstChild.textContent = "✧ Закрыть содержание серии ";
 const span = episodeDetailsToggle.querySelector("span");
 if (span) span.textContent = "⌃";
 });
