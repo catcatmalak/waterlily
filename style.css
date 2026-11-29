@@ -265,7 +265,7 @@
 @media(max-width:760px){#reader-questions-container > .reader-polls-grid{grid-template-columns:1fr;}}
 
 /* Выбор внешности Райли */
-.people-portrait.riley-portrait{object-fit:contain;object-position:center bottom;background:linear-gradient(145deg,#26312e,#1a2523);filter:none;padding:8px 8px 0;}
+.people-portrait.riley-portrait{aspect-ratio:4/5;object-fit:cover;object-position:center 25%;background:transparent;filter:saturate(.82) contrast(.96);padding:0;}
 .riley-portrait-placeholder{display:flex;align-items:center;justify-content:center;color:#aab5ae;font:italic 16px 'Cormorant Garamond';background:linear-gradient(145deg,#26312e,#1a2523);border:1px solid var(--line);}
 .riley-look-heading{margin-top:30px!important;}
 .riley-look-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0;}
