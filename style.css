@@ -302,3 +302,35 @@
 .story-event-card h3{margin:14px 0;font:clamp(30px,4vw,40px)/1.1 'Cormorant Garamond';color:#eee4ce}
 .story-event-card p{max-width:820px;color:#c1cabe;font-size:14px;line-height:1.9}
 @media(max-width:560px){.story-slider-controls{padding:16px}.story-slider-buttons{gap:8px}.story-slider-button{padding:9px 10px;font-size:9px}}
+
+/* История дела: лента раскрывающихся событий и краткий обзор */
+.story-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.8fr);gap:28px;align-items:start;margin-top:28px}
+.story-overview{position:sticky;top:24px;padding:22px;background:linear-gradient(145deg,#263a34,#192723);border:1px solid #b9ad8b66;border-top:2px solid #b9ad8b;max-height:calc(100vh - 48px);overflow:auto}
+.story-overview-kicker{color:#cdbb83;font:10px Manrope;letter-spacing:.16em}
+.story-overview h3{margin:10px 0;font:28px 'Cormorant Garamond';color:#e5d8b8}
+.story-overview-intro{font-size:12px;line-height:1.7;color:#b8c5bb}
+.story-overview-list{margin:16px 0 0;padding-left:19px}
+.story-overview-item{padding:0 0 13px 3px;color:#cdbb83}
+.story-overview-item strong{display:block;color:#e4ddcb;font-size:12px;font-weight:600}
+.story-overview-item span{display:block;margin-top:4px;color:#aebbb1;font-size:11px;line-height:1.6}
+.story-events{min-width:0}
+.story-period-section{margin:0 0 32px}
+.story-period-heading{margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #b9ad8b66;color:#d8c797;font:30px 'Cormorant Garamond'}
+.story-event-list{position:relative;display:grid;gap:14px;padding-left:24px}
+.story-event-list:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:#b9ad8b66}
+.story-event-card{position:relative;display:flex;gap:15px;align-items:flex-start;padding:18px;background:linear-gradient(145deg,#26312e,#1a2523);border:1px solid #b9ad8b44;border-left:2px solid #bca56e;min-width:0}
+.story-event-marker{position:absolute;left:-24px;top:20px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#263a34;border:1px solid #c5b27c;color:#e4d8b9;font:8px Manrope}
+.story-event-content{min-width:0;width:100%}
+.story-event-content h4{margin:8px 0;font:25px/1.15 'Cormorant Garamond';color:#eee4ce}
+.story-event-summary,.story-event-details p{margin:8px 0;color:#bdc8be;font-size:13px;line-height:1.8}
+.story-expand-button,.theory-expand-button{margin-top:10px;padding:10px 14px;background:#293832;color:#e8dfc9;border:1px solid #b9ad8b88;font:10px Manrope;letter-spacing:.05em;cursor:pointer}
+.story-expand-button:hover,.theory-expand-button:hover{background:#b9ad8b;color:#101817}
+.story-event-details{margin-top:12px;padding-top:10px;border-top:1px solid #b9ad8b44}
+.story-event-details[hidden],.theory-details[hidden]{display:none}
+.theory-card .theory-formulation{color:#c4cfc5;font-size:13px;line-height:1.8}
+.theory-details{margin-top:14px;padding-top:12px;border-top:1px solid #b9ad8b44}
+.theory-details h4{color:#d8c797;font:18px 'Cormorant Garamond'}
+.theory-details ul{padding-left:20px}
+.theory-card .theory-expand-button{width:100%;text-align:center}
+@media(max-width:850px){.story-layout{grid-template-columns:1fr;gap:20px}.story-overview{position:static;max-height:none;order:0}.story-events{order:1}}
+@media(max-width:560px){.story-layout{margin-top:20px;gap:18px}.story-overview{padding:17px}.story-overview h3{font-size:25px}.story-overview-list{columns:1}.story-period-heading{font-size:26px}.story-event-list{padding-left:18px;gap:12px}.story-event-list:before{left:6px}.story-event-card{padding:15px 13px;gap:8px}.story-event-marker{left:-18px;width:15px;height:15px;font-size:7px}.story-event-content h4{font-size:23px}.story-event-summary,.story-event-details p{font-size:12px;line-height:1.75}.story-expand-button,.theory-expand-button{width:100%;min-height:42px;padding:11px 12px}.theory-section{padding:16px;margin:25px 0}.theory-grid{gap:12px}.theory-card{padding:18px}}
