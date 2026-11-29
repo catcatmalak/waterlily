@@ -263,3 +263,16 @@
 #reader-questions-container > .reader-polls-grid{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 34px;}
 #reader-questions-container > .reader-question-card{width:100%;margin:0 0 18px;}
 @media(max-width:760px){#reader-questions-container > .reader-polls-grid{grid-template-columns:1fr;}}
+
+/* Выбор внешности Райли */
+.people-portrait.riley-portrait{object-fit:contain;object-position:center bottom;background:linear-gradient(145deg,#26312e,#1a2523);filter:none;padding:8px 8px 0;}
+.riley-portrait-placeholder{display:flex;align-items:center;justify-content:center;color:#aab5ae;font:italic 16px 'Cormorant Garamond';background:linear-gradient(145deg,#26312e,#1a2523);border:1px solid var(--line);}
+.riley-look-heading{margin-top:30px!important;}
+.riley-look-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0;}
+.riley-look-choice{min-width:0;padding:10px 8px 12px;border:1px solid #b9ad8b55;background:linear-gradient(145deg,#26312e,#1a2523);color:#e7e5d7;cursor:pointer;font:13px Manrope;transition:border-color .2s,background .2s;}
+.riley-look-choice img{display:block;width:100%;height:180px;object-fit:contain;object-position:center bottom;margin:0 auto 8px;}
+.riley-look-choice span{display:block;line-height:1.35;}
+.riley-look-choice:hover,.riley-look-choice.selected{border-color:#d8c797;background:linear-gradient(145deg,#35423d,#202b28);}
+.riley-look-choice.selected{box-shadow:inset 0 0 0 1px #d8c79766;}
+.riley-look-selected{color:#d8c797;font-size:12px;margin-top:8px;}
+@media(max-width:700px){.riley-look-choices{grid-template-columns:repeat(2,minmax(0,1fr));}.riley-look-choice img{height:160px;}}
