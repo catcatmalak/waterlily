@@ -154,3 +154,10 @@
 #episode-gate[hidden], #episode-description[hidden] { display: none !important; }
 #episode-gate:not([hidden]) { display: flex; }
 #episode-description:not([hidden]).open { display: flex; }
+
+
+/* Кнопка содержания встроена в панель выбора серии */
+.episode-selector{align-items:center;}
+.episode-details-toggle{flex:0 0 auto;min-height:36px;padding:0 14px;cursor:pointer;white-space:nowrap;}
+.episode-details-toggle span{margin-left:8px;}
+@media(max-width:560px){.episode-details-toggle{font-size:9px;padding:0 10px;}}
