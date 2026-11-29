@@ -300,7 +300,7 @@ const requiredEpisodes = [15,15,15,15,15,15,15,15,15,15];
 return selectedEpisode >= (requiredEpisodes[index] || 15);
 });
 if (!available.length) {
-container.textContent = "Вопросы откроются после 15-й серии.";
+container.appendChild(createElement("p","reader-questions-locked-note","Личные вопросы откроются после 15-й серии."));
 return;
 }
 available.forEach((question,index) => {
