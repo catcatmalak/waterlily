@@ -407,7 +407,6 @@ renderStory();
 renderTimeline();
 renderTheories();
 renderDiscussionTopics();
-renderSpoilerLevel();
 renderDossier();
 renderReaderQuestions();
 renderEpisodeDescription();
