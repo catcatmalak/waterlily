@@ -167,12 +167,12 @@ polls.forEach(item => {
 const card = createElement("article", "card");card.appendChild(createElement("h3", "", item.title));appendList(card, "Варианты ответа", item.options);section.appendChild(card);});}
 // Вопросы читателям
 const readerQuestions = theoriesData.readerQuestions || [];
-if (readerQuestions.length) {const section = addSection("Вопросы читателям");appendList(section, "", readerQuestions);}
+if (selectedEpisode >= 15 && readerQuestions.length) {const section = addSection("Вопросы читателям");appendList(section, "", readerQuestions);}
 // Материалы расследования
 const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
 if (materials.length) {const section = addSection("Материалы расследования");materials.forEach(item => addCard(section, item));}
 // Уровни спойлеров
-const spoilerLevels = theoriesData.spoilerLevels || [];
+const spoilerLevels = (theoriesData.spoilerLevels || []).filter(item => Number(item.throughEpisode) <= selectedEpisode);
 if (spoilerLevels.length) {const section = addSection("Уровни спойлеров");
 spoilerLevels.forEach(item => {
 const card = createElement("article", "card");
