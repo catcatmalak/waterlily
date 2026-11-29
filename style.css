@@ -256,3 +256,10 @@
   grid-column: 1 / -1;
   width: 100%;
 }
+
+/* Исправление: блок читательских вопросов не должен размещать заголовок и опросы в соседних колонках */
+#reader-questions-container.reader-questions-list{display:block !important;}
+#reader-questions-container > .reader-polls-heading{display:block;width:100%;margin:8px 0 18px;}
+#reader-questions-container > .reader-polls-grid{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 34px;}
+#reader-questions-container > .reader-question-card{width:100%;margin:0 0 18px;}
+@media(max-width:760px){#reader-questions-container > .reader-polls-grid{grid-template-columns:1fr;}}
