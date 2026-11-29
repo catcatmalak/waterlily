@@ -334,3 +334,15 @@
 .theory-card .theory-expand-button{width:100%;text-align:center}
 @media(max-width:850px){.story-layout{grid-template-columns:1fr;gap:20px}.story-overview{position:static;max-height:none;order:0}.story-events{order:1}}
 @media(max-width:560px){.story-layout{margin-top:20px;gap:18px}.story-overview{padding:17px}.story-overview h3{font-size:25px}.story-overview-list{columns:1}.story-period-heading{font-size:26px}.story-event-list{padding-left:18px;gap:12px}.story-event-list:before{left:6px}.story-event-card{padding:15px 13px;gap:8px}.story-event-marker{left:-18px;width:15px;height:15px;font-size:7px}.story-event-content h4{font-size:23px}.story-event-summary,.story-event-details p{font-size:12px;line-height:1.75}.story-expand-button,.theory-expand-button{width:100%;min-height:42px;padding:11px 12px}.theory-section{padding:16px;margin:25px 0}.theory-grid{gap:12px}.theory-card{padding:18px}}
+
+/* Цветовой баланс: меньше жёлтого, больше приглушённого розового в акцентах */
+.panel>h2{color:#dfc4c0}
+.main-nav button.active,.main-nav button:hover{color:#dfb7b7;border-color:#b98f91}
+.tag{border-color:#b98f9166;background:#b98f9112;color:#d9b2b1}
+.story-period-heading,.story-overview-kicker{color:#d8b2b1}
+.story-event-marker{border-color:#c49a9c;color:#f0d9d7}
+.story-overview{border-top-color:#b98f91}
+.theory-section>h3{color:#d8b2b1}
+.theory-expand-button,.story-expand-button{border-color:#b98f9188}
+.theory-expand-button:hover,.story-expand-button:hover{background:#b98f91;color:#171817}
+@media(max-width:560px){.panel>h2{line-height:1.05}.intro{font-size:13px;line-height:1.75}}
