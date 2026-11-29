@@ -88,9 +88,18 @@ person.firstEpisode <= selectedEpisode &&
 .toLowerCase()
 .includes(q.toLowerCase()))
 .forEach(person => {
-const card = createElement("article", "card");
+const card = createElement("article", "card people-card");
 const visibleFacts = person.facts.filter(
 fact => fact.episode <= selectedEpisode);
+if (person.image) {
+const portrait = document.createElement("img");
+portrait.className = "people-portrait";
+portrait.src = person.image;
+portrait.alt = "Портрет: " + person.name;
+portrait.loading = "lazy";
+portrait.decoding = "async";
+card.appendChild(portrait);
+}
 card.appendChild(createElement("span", "tag", person.role));
 card.appendChild(createElement("h3", "", person.name));
 card.appendChild(
