@@ -255,17 +255,6 @@ discussionContainer.appendChild(card);
 });
 if (!topics.length) discussionContainer.textContent = "Темы откроются по мере прохождения серий.";
 }
-// Индикатор активного уровня спойлеров
-function renderSpoilerLevel() {
-const indicator = document.getElementById("spoiler-level-indicator");
-if (!indicator) return;
-const episode = getSelectedEpisode();
-let title = "СВЕТЛАЯ ЗОНА · 01–07";
-if (episode >= 8 && episode <= 15) title = "ГЛУБОКАЯ ВОДА · 08–15";
-if (episode >= 16) title = "ЗАПЕРТАЯ БИБЛИОТЕКА · 16–23";
-indicator.textContent = "СПОЙЛЕРЫ · " + title;
-indicator.setAttribute("aria-label","Текущий уровень спойлеров: "+title);
-}
 // Личное досье читателя
 function renderDossier() {
 const container = document.getElementById("reader-dossier");
@@ -361,7 +350,6 @@ renderTimeline();
 renderStory();
 renderTheories();
 renderDiscussionTopics();
-renderSpoilerLevel();
 renderDossier();
 renderReaderQuestions();
 renderDocuments();
@@ -396,6 +384,12 @@ if (page) page.classList.add("active");
 const navButton = document.querySelector('.main-nav button[data-tab="' + button.dataset.tab + '"]');
 if (navButton) navButton.classList.add("active");
 });
+});
+// Кнопка личного досье в верхней строке архива
+document.querySelector(".archive-dossier-link")?.addEventListener("click", () => {
+document.querySelectorAll(".main-nav button").forEach(item => item.classList.remove("active"));
+document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+document.getElementById("dossier")?.classList.add("active");
 });
 // Выбор серии
 const episodeGate = document.getElementById("episode-gate");
