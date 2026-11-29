@@ -235,19 +235,9 @@ card.append(group,voteButton,voteStatus);section.appendChild(card);});}
 // Материалы расследования
 const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
 if (materials.length) {const section = addSection("Материалы расследования");materials.forEach(item => addCard(section, item));}
-// Уровни спойлеров
-const spoilerLevels = (theoriesData.spoilerLevels || []).filter(item => Number(item.throughEpisode) <= selectedEpisode);
-if (spoilerLevels.length) {const section = addSection("Уровни спойлеров");
-spoilerLevels.forEach(item => {
-const card = createElement("article", "card");
-card.appendChild(createElement("h3", "", item.title));
-card.appendChild(createElement("p", "", item.description));
-card.appendChild(
-createElement("span", "tag", "До серии " + item.throughEpisode));section.appendChild(card);});}
-
-// Принципы интерпретации
-const notes = theoriesData.interpretationNotes || [];
-if (notes.length) {const section = addSection("Как читать материалы расследования");appendList(section, "Важные замечания", notes);}
+// Короткое примечание вместо отдельной крупной плашки
+const note = createElement("p","theory-note","Примечание: факты, выводы и гипотезы — разные уровни достоверности. Отсутствие сведений само по себе не доказывает конкретную версию.");
+theoriesContainer.appendChild(note);
 if (!theoriesContainer.children.length) {theoriesContainer.textContent = "Пока нет доступных материалов.";}}
 // Самостоятельный раздел тем для обсуждения
 function renderDiscussionTopics() {
