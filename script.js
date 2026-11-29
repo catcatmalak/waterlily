@@ -41,19 +41,79 @@ createElement(
 "",
 "Связанные персонажи: " + clue.relatedPeople.join(", ")));}
 cluesGrid.appendChild(card);});}
+let storySliderIndex = 0;
 function renderStory() {
 if (!storyGrid) return;
-const selectedEpisode = getSelectedEpisode();storyGrid.innerHTML = "";
-story
-.filter(event => event.revealEpisode <= selectedEpisode)
-.forEach(event => {
-const card = createElement("article", "card");
+const selectedEpisode = getSelectedEpisode();
+const periodRank = {past: 0, "past-uncertain": 1, "after-death": 2, present: 3};
+const visible = story
+.filter(event => Number(event.revealEpisode) <= selectedEpisode)
+.slice()
+.sort((a,b) => {
+const pa = periodRank[a.storyPeriod || (a.type === "флешбек" ? "past-uncertain" : "present")] ?? 3;
+const pb = periodRank[b.storyPeriod || (b.type === "флешбек" ? "past-uncertain" : "present")] ?? 3;
+return pa - pb || Number(a.episode) - Number(b.episode) || String(a.id).localeCompare(String(b.id), "en");
+});
+storyGrid.innerHTML = "";
+storySliderIndex = Math.min(storySliderIndex, Math.max(0, visible.length - 1));
+if (!visible.length) {
+storyGrid.textContent = "Пока нет доступных записей.";
+return;
+}
+const labels = {
+past: "Прошлое — до гибели Лили",
+"past-uncertain": "Прошлое — точное место во времени не установлено",
+"after-death": "После гибели Лили",
+present: "Возвращение Райли и настоящее"
+};
+const event = visible[storySliderIndex];
+const phase = event.storyPeriod || (event.type === "флешбек" ? "past-uncertain" : "present");
+const controls = createElement("div", "story-slider-controls");
+const count = createElement("div", "story-slider-count", String(storySliderIndex + 1).padStart(2,"0") + " / " + String(visible.length).padStart(2,"0"));
+const range = document.createElement("input");
+range.type = "range";
+range.className = "story-slider-range";
+range.min = "0";
+range.max = String(visible.length - 1);
+range.step = "1";
+range.value = String(storySliderIndex);
+range.setAttribute("aria-label", "Перемещение по событиям истории дела");
+const buttons = createElement("div", "story-slider-buttons");
+const previous = createElement("button", "story-slider-button", "← Предыдущее");
+previous.type = "button";
+previous.disabled = storySliderIndex === 0;
+previous.dataset.storyStep = "-1";
+const next = createElement("button", "story-slider-button", "Следующее →");
+next.type = "button";
+next.disabled = storySliderIndex === visible.length - 1;
+next.dataset.storyStep = "1";
+buttons.append(previous,next);
+controls.append(count,range,buttons);
+const card = createElement("article", "card story-event-card");
+card.appendChild(createElement("span", "story-period-label", labels[phase] || "Событие"));
 card.appendChild(createElement("span", "tag", event.type));
 card.appendChild(createElement("h3", "", event.title));
 card.appendChild(createElement("p", "", event.description));
-card.appendChild(
-createElement("span", "tag", "Серия " + event.episode));
-storyGrid.appendChild(card);});}
+card.appendChild(createElement("span", "tag", "Информация открывается с серии " + event.revealEpisode));
+storyGrid.append(controls,card);
+}
+if (storyGrid && !storyGrid.dataset.sliderBound) {
+storyGrid.dataset.sliderBound = "true";
+storyGrid.addEventListener("input", event => {
+if (event.target.matches(".story-slider-range")) {
+storySliderIndex = Number(event.target.value);
+renderStory();
+}
+});
+storyGrid.addEventListener("click", event => {
+const button = event.target.closest("[data-story-step]");
+if (!button || button.disabled) return;
+const selectedEpisode = getSelectedEpisode();
+const total = story.filter(item => Number(item.revealEpisode) <= selectedEpisode).length;
+storySliderIndex = Math.max(0, Math.min(total - 1, storySliderIndex + Number(button.dataset.storyStep)));
+renderStory();
+});
+}
 function renderTimeline() {
 const timelineContainer = document.getElementById("timeline-container");
 if (!timelineContainer) return;
@@ -474,7 +534,7 @@ document.getElementById("dossier")?.classList.add("active");
 });
 // Выбор серии
 const episodeGate = document.getElementById("episode-gate");
-function selectEpisode(episode) {episode = Number(episode);
+function selectEpisode(episode) {storySliderIndex = 0; episode = Number(episode);
 if (episode < 1 || episode > 23) return;
 localStorage.setItem("waterlilyLastEpisode", episode);
 document.querySelectorAll("[data-view-episode]").forEach(button => {
