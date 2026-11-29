@@ -156,8 +156,28 @@
 #episode-description:not([hidden]).open { display: flex; }
 
 
-/* Кнопка содержания встроена в панель выбора серии */
-.episode-selector{align-items:center;}
-.episode-details-toggle{flex:0 0 auto;min-height:36px;padding:0 14px;cursor:pointer;white-space:nowrap;}
-.episode-details-toggle span{margin-left:8px;}
-@media(max-width:560px){.episode-details-toggle{font-size:9px;padding:0 10px;}}
+/* Содержание серии — заметная кнопка сразу после номеров эпизодов */
+.episode-selector{align-items:center;flex-wrap:nowrap;}
+.episode-selector .episode-details-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:auto;
+  min-width:max-content;
+  min-height:40px;
+  margin-left:8px;
+  padding:0 18px;
+  cursor:pointer;
+  white-space:nowrap;
+  font:600 11px Manrope,sans-serif;
+  letter-spacing:.08em;
+  color:#e4d5a9;
+  background:#35423d;
+  border:1px solid #b9ad8b99;
+}
+.episode-selector .episode-details-toggle:hover{background:#46534b;border-color:#d6c38c;}
+.episode-selector .episode-details-toggle span{margin-left:10px;font-size:15px;}
+@media(max-width:560px){
+  .episode-selector .episode-details-toggle{font-size:10px;padding:0 14px;min-height:38px;}
+}
