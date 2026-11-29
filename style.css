@@ -225,7 +225,7 @@
 .episode-selector>[data-view-episode]{flex:0 0 40px;}
 .spoiler-level-indicator{flex:0 0 auto;align-self:center;padding:0 12px;color:#d9c896;font:600 9px/1.4 Manrope,sans-serif;letter-spacing:.1em;white-space:nowrap;border-left:1px solid #b9ad8b88;margin-left:4px;}
 .episode-selector .episode-details-toggle{margin-left:2px;}
-@media(max-width:900px){.spoiler-level-indicator{display:none;}}
+
 /* Dedicated discussion panel and reader dossier */
 .poll-options{display:grid;gap:9px;margin:18px 0;}
 .poll-option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#111b19;border:1px solid #b9ad8b44;color:#d5dbd1;cursor:pointer;font-size:13px;}
@@ -238,4 +238,6 @@
 .dossier-row{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);color:#b4beb4;font-size:13px;}
 .dossier-row strong{color:#e0c987;text-align:right;}
 .dossier-note{margin-top:20px;color:#899a90;font-size:12px;font-style:italic;}
-@media(max-width:760px){.episode-selector{padding-left:8px;padding-right:8px;}.episode-selector>[data-view-episode]{flex-basis:38px;width:38px;height:38px;}.spoiler-level-indicator{display:none;}}
+@media(max-width:760px){.episode-selector{padding-left:8px;padding-right:8px;}.episode-selector>[data-view-episode]{flex-basis:38px;width:38px;height:38px;}.spoiler-level-indicator{font-size:8px;padding:0 8px;}}
+
+.theory-note{margin:18px 0 0;padding:0;color:#91a096;font-size:11px;line-height:1.6;font-style:italic;}
