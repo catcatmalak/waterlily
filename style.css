@@ -181,3 +181,41 @@
 @media(max-width:560px){
   .episode-selector .episode-details-toggle{font-size:10px;padding:0 14px;min-height:38px;}
 }
+
+
+/* Персонажи: подробности действительно раскрываются по нажатию */
+.people-card .detail[hidden]{display:none!important}
+.people-card .detail{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.people-card>button{margin-top:10px;padding:10px 16px;border:1px solid #b9ad8b99;background:#202d29;color:#e8dfc9;cursor:pointer}
+.people-card>button:hover{background:#b9ad8b;color:#101817}
+
+/* Хронология: единая вертикальная лента вместо разрозненных колонок */
+#timeline-container{display:block;margin-top:34px}
+.timeline-section{margin:38px 0;padding:0 0 0 26px;border-left:1px solid #b9ad8b88}
+.timeline-section>h2{margin:0 0 22px;font:34px 'Cormorant Garamond';color:#d8c797}
+.timeline-list{display:flex;flex-direction:column;gap:14px}
+.timeline-card{position:relative;width:min(100%,980px);margin:0;padding:22px 26px 22px 62px;background:linear-gradient(110deg,#202e2b,#182320);border:1px solid #b9ad8b44;border-left:2px solid #bca56e}
+.timeline-card:before{content:"";position:absolute;left:-33px;top:30px;width:11px;height:11px;border:2px solid #d4c18b;border-radius:50%;background:#17221f;box-shadow:0 0 0 5px #b9ad8b18}
+.timeline-index{position:absolute;left:18px;top:23px;color:#d4c18b;font:600 11px Manrope;letter-spacing:.08em}
+.timeline-date{margin:8px 0;color:#e0c987!important;font-size:12px!important}
+.timeline-card h3{margin:8px 0;font:28px 'Cormorant Garamond';color:#f0e6cf}
+.timeline-card p{max-width:780px}
+.timeline-people,.timeline-note{color:#bdc8bc!important;font-size:12px!important}
+
+/* Теории: карточки собраны в аккуратную сетку без пустых колонок */
+#theories-container{display:block}
+.theory-section{display:block;margin:34px 0;padding:24px;background:#151f1e;border:1px solid var(--line)}
+.theory-section>h3{margin:0 0 20px;font:32px 'Cormorant Garamond';color:#d8c797}
+.theory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.theory-grid .card{min-width:0;margin:0}
+@media(max-width:760px){.theory-grid{grid-template-columns:1fr}.timeline-card{padding:20px 18px 20px 48px}.timeline-index{left:12px}.timeline-section{padding-left:20px}}
+
+/* Вопросы читателям — самостоятельный раздел с локальными заметками */
+.reader-questions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.reader-question-card h3{font-size:25px;line-height:1.25}
+.reader-answer{display:block;width:100%;min-height:100px;margin-top:14px;padding:13px;background:#111b19;color:#eee9dc;border:1px solid #b9ad8b77;font:13px/1.7 Manrope;resize:vertical}
+.reader-answer-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.reader-answer-save{padding:10px 14px;background:#293832;color:#e8dfc9;border:1px solid #b9ad8b;cursor:pointer}
+.reader-answer-save:hover{background:#b9ad8b;color:#101817}
+.reader-answer-status{color:#d4c18b;font-size:11px}
+@media(max-width:760px){.reader-questions-list{grid-template-columns:1fr}}
