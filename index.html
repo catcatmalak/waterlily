@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Водяная Лилия — Досье расследования</title>
-<link rel="stylesheet" href="style.css?v=episode-ui-20261130"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261130b"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body><header class="archive-topline"><b>WATER LILY / PRIVATE ARCHIVE</b><span>ДЕЛО № WL—023 · УИНДРОУЗ-БЕЙ</span><span>ДОСТУП ТОЛЬКО ДЛЯ ЧИТАТЕЛЯ</span></header>
 <nav class="main-nav">
@@ -65,11 +65,8 @@
   <button data-view-episode="21">21</button>
   <button data-view-episode="22">22</button>
   <button data-view-episode="23">23</button>
+<button id="episode-details-toggle" class="episode-details-toggle" type="button" aria-controls="episode-description" aria-expanded="false">✧ Открыть содержание серии <span>⌄</span></button>
 </div>
-<button id="episode-details-toggle" class="episode-details-toggle" type="button">
-✧ Содержание серии
-<span>⌄</span>
-</button>
 <div class="episode-modal" id="episode-description" hidden aria-hidden="true">
 <div class="episode-modal-content">
 <button class="episode-modal-close" id="episode-modal-close" type="button">×</button>
@@ -98,48 +95,6 @@
 </div>
 <div class="dashboard-foot"><span>WL—023</span><span>ДОСТУП К МАТЕРИАЛАМ ОГРАНИЧЕН ВЫБРАННЫМ ЭПИЗОДОМ</span><span>23 ЭПИЗОДА</span></div>
 </section>
-<div class="home-intro">
-<div class="kicker">Личный архив расследования</div>
-<h2>Водяная Лилия</h2>
-<p class="intro">
-Некоторые истории не заканчиваются вместе с последней страницей.Они оставляют после себя вопросы, странные совпадения и следы,которые кто-то должен собрать воедино.
-</p>
-<p>
-Это рабочий дневник Райли Пирс. Здесь собраны люди, события,улики и документы, связанные с историей Уиндрoуз-Бей.
-</p>
-</div>
-<div class="home-sections">
-<button class="home-card" data-tab="people">
-<span>01</span>
-<h3>Персонажи</h3>
-<p>Люди, чьи истории переплетаются с расследованием.</p>
-</button>
-<button class="home-card" data-tab="story">
-<span>02</span>
-<h3>История дела</h3>
-<p>События и обстоятельства, с которых всё началось.</p>
-</button>
-<button class="home-card" data-tab="clues">
-<span>03</span>
-<h3>Улики</h3>
-<p>Предметы, сообщения и детали, которые нельзя игнорировать.</p>
-</button>
-<button class="home-card" data-tab="timeline">
-<span>04</span>
-<h3>Хронология</h3>
-<p>Последовательность событий и важных дат.</p>
-</button>
-<button class="home-card" data-tab="questions">
-<span>05</span>
-<h3>Теории и вопросы</h3>
-<p>Предположения, версии и то, что ещё предстоит выяснить.</p>
-</button>
-<button class="home-card" data-tab="archive">
-<span>06</span>
-<h3>Архив документов</h3>
-<p>Письма, записи и материалы расследования.</p>
-</button>
-</div>
 </section>
 <section id="story" class="panel">
 <h2>История дела</h2>
@@ -177,14 +132,14 @@
 </p>
 <div id="documents-container" class="grid"></div>
 </section>
-<script src="data/people.js"></script>
-<script src="data/episodes.js"></script>
-<script src="data/clues.js"></script>
-<script src="data/story.js"></script>
-<script src="data/timeline.js"></script>
-<script src="data/theories.js"></script>
-<script src="data/documents.js"></script>
-<script src="script.js"></script>
+<script src="data/people.js?v=20261130b"></script>
+<script src="data/episodes.js?v=20261130b"></script>
+<script src="data/clues.js?v=20261130b"></script>
+<script src="data/story.js?v=20261130b"></script>
+<script src="data/timeline.js?v=20261130b"></script>
+<script src="data/theories.js?v=20261130b"></script>
+<script src="data/documents.js?v=20261130b"></script>
+<script src="script.js?v=20261130b"></script>
 </main>
 </body>
 </html>
