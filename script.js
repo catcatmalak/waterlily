@@ -234,7 +234,7 @@ card.append(group,voteButton,voteStatus);section.appendChild(card);});}
 
 // Материалы расследования
 const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
-if (materials.length) {const section = addSection("Материалы расследования");materials.forEach(item => addCard(section, item));}
+if (materials.length) {const section = addSection("Материалы расследования");materials.forEach(item => addCard(section, {...item, revealEpisode: null}));}
 // Короткое примечание вместо отдельной крупной плашки
 const note = createElement("p","theory-note","Примечание: факты, выводы и гипотезы — разные уровни достоверности. Отсутствие сведений само по себе не доказывает конкретную версию.");
 theoriesContainer.appendChild(note);
