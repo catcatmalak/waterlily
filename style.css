@@ -286,3 +286,19 @@
 .map-placeholder{min-height:45vh}
 .map-back{margin:0 0 34px;padding:10px 15px;border:1px solid var(--line);background:#202b28;color:#d9c896;font:10px Manrope;letter-spacing:.08em;cursor:pointer}
 .map-back:hover{background:#35423d;border-color:#d6c38c}
+
+/* История дела: интерактивная шкала событий, отдельная от реестра хронологии */
+.story-slider{display:block;max-width:980px;margin:32px auto 0}
+.story-slider-note{max-width:900px;color:#aab5ae;font-size:12px;line-height:1.8}
+.story-slider-controls{padding:20px 22px 18px;border:1px solid #b9ad8b55;background:linear-gradient(120deg,#202e2b,#151f1e);margin-bottom:18px}
+.story-slider-count{color:#d8c797;font:11px Manrope;letter-spacing:.18em;margin-bottom:12px}
+.story-slider-range{display:block;width:100%;height:28px;padding:0;accent-color:#c5b27c;cursor:pointer;background:transparent}
+.story-slider-buttons{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.story-slider-button{padding:9px 14px;background:#26332f;color:#e8dfc9;border:1px solid #b9ad8b88;font:10px Manrope;letter-spacing:.06em;cursor:pointer}
+.story-slider-button:hover:not(:disabled){background:#b9ad8b;color:#101817}
+.story-slider-button:disabled{opacity:.35;cursor:not-allowed}
+.story-event-card{min-height:260px;padding:clamp(22px,4vw,38px);animation:reveal .25s ease}
+.story-period-label{display:block;margin-bottom:12px;color:#c5b27c;font:10px Manrope;letter-spacing:.14em;text-transform:uppercase}
+.story-event-card h3{margin:14px 0;font:clamp(30px,4vw,40px)/1.1 'Cormorant Garamond';color:#eee4ce}
+.story-event-card p{max-width:820px;color:#c1cabe;font-size:14px;line-height:1.9}
+@media(max-width:560px){.story-slider-controls{padding:16px}.story-slider-buttons{gap:8px}.story-slider-button{padding:9px 10px;font-size:9px}}
