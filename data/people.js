@@ -2,10 +2,10 @@ window.peopleData = [
 {id: "riley-pierce",
 
 looks: [
-{ id: "european", label: "Европейская", image: "https://static.wikia.nocookie.net/romanceclub/images/d/d9/%D0%A0%D0%B0%D0%B9%D0%BB%D0%B8_%D0%95%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%81%D0%BA%D0%B0%D1%8F.png/revision/latest?cb=20260426181952&path-prefix=ru" },
-{ id: "east-asian", label: "Восточноазиатская", image: "https://static.wikia.nocookie.net/romanceclub/images/b/bf/%D0%A0%D0%B0%D0%B9%D0%BB%D0%B8_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B0%D0%B7%D0%B8%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F.png/revision/latest?cb=20260426182000&path-prefix=ru" },
-{ id: "latina", label: "Латиноамериканская", image: "https://static.wikia.nocookie.net/romanceclub/images/2/23/%D0%A0%D0%B0%D0%B9%D0%BB%D0%B8_%D0%9B%D0%B0%D1%82%D0%B8%D0%BD%D0%BE%D0%B0%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F.png/revision/latest?cb=20260426182001&path-prefix=ru" },
-{ id: "afro", label: "Афро", image: "https://static.wikia.nocookie.net/romanceclub/images/d/d4/%D0%A0%D0%B0%D0%B9%D0%BB%D0%B8_%D0%90%D1%84%D1%80%D0%BE.png/revision/latest?cb=20260426182001&path-prefix=ru" }
+{ id: "european", label: "Европейская", image: "https://static.wikia.nocookie.net/romanceclub/images/0/09/%D0%92%D0%9B_%D0%A0%D0%B0%D0%B9%D0%BB%D0%B8_%D0%95%D0%A1.png/revision/latest/scale-to-width-down/214?cb=20260427172854&path-prefix=ru" },
+{ id: "east-asian", label: "Восточноазиатская", image: "https://static.wikia.nocookie.net/romanceclub/images/a/a8/%D0%92%D0%9B_%D0%A0%D0%B0%D0%B9%D0%BB%D0%B8_%D0%92%D0%A1.png/revision/latest/scale-to-width-down/214?cb=20260427172904&path-prefix=ru" },
+{ id: "latina", label: "Латиноамериканская", image: "https://static.wikia.nocookie.net/romanceclub/images/8/88/%D0%92%D0%9B_%D0%A0%D0%B0%D0%B9%D0%BB%D0%B8_%D0%9B%D0%A1.png/revision/latest/scale-to-width-down/214?cb=20260427172902&path-prefix=ru" },
+{ id: "afro", label: "Афро", image: "https://static.wikia.nocookie.net/romanceclub/images/7/7b/%D0%92%D0%9B_%D0%A0%D0%B0%D0%B9%D0%BB%D0%B8_%D0%90%D0%A1.png/revision/latest/scale-to-width-down/214?cb=20260427172904&path-prefix=ru" }
 ],name: "Райли Пирс",
 role: "Главная героиня",
 firstEpisode: 1,
