@@ -248,3 +248,11 @@
 .reader-polls-grid .poll-card{min-width:0}
 .reader-questions-locked-note{color:#aab5ae;font-size:13px;margin:18px 0}
 @media(max-width:760px){.reader-polls-grid{grid-template-columns:1fr}}
+
+
+/* Опросы в разделе читателей: заголовок и карточки занимают всю ширину */
+#reader-questions-container > .reader-polls-heading,
+#reader-questions-container > .reader-polls-grid {
+  grid-column: 1 / -1;
+  width: 100%;
+}
