@@ -85,7 +85,7 @@ firstEpisode: 1,
 facts: [{ episode: 1, text: "Спасает Райли после автомобильной аварии." }]},
 {id: "emma-park",
 
-image: "https://static.wikia.nocookie.net/romanceclub/images/2/25/%D0%92%D0%9B_%D0%AD%D0%BC%D0%BC%D0%B0_1.png/revision/latest/scale-to-width-down/280?cb=20260829234359&path-prefix=ru",name: "Эмма Пак",
+image: "https://static.wikia.nocookie.net/romance-club/images/8/86/WL-Emma.png/revision/latest/scale-to-width-down/280?cb=20260322175338",name: "Эмма Пак",
 role: "Знакомая Райли",
 firstEpisode: 2,
 facts: [{ episode: 2, text: "Помогает Райли выбраться из бассейна." }]},
