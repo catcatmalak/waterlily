@@ -97,3 +97,54 @@
   .episode-modal{padding:12px;align-items:flex-end}
   .episode-modal-content{max-height:88vh;padding:25px 20px}
 }
+
+
+/* Первичный выбор серии: отдельный полноэкранный экран */
+.episode-gate{
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:40px 22px;
+  overflow-y:auto;
+  text-align:center;
+}
+.episode-gate:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:min(820px,calc(100% - 32px));
+  height:min(650px,calc(100% - 32px));
+  pointer-events:none;
+}
+.episode-gate>*{
+  position:relative;
+  z-index:1;
+  width:min(720px,100%);
+}
+.episode-gate h2{margin:8px 0 0}
+.episode-gate p{margin:0 auto;max-width:620px}
+.episode-gate-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:9px;
+  margin:12px auto;
+}
+.episode-gate-grid button{
+  min-height:42px;
+  cursor:pointer;
+  font:12px Manrope,sans-serif;
+}
+.episode-gate.is-hidden{display:none!important}
+@media(max-width:560px){
+  .episode-gate{justify-content:flex-start;padding:12vh 18px 28px}
+  .episode-gate:before{height:calc(100% - 24px)}
+  .episode-gate-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+}
