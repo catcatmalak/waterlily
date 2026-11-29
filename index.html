@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Водяная Лилия — Досье расследования</title>
-<link rel="stylesheet" href="style.css?v=20261130c"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261130d"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body><header class="archive-topline"><b>WATER LILY / PRIVATE ARCHIVE</b><span>ДЕЛО № WL—023 · УИНДРОУЗ-БЕЙ</span><span>ДОСТУП ТОЛЬКО ДЛЯ ЧИТАТЕЛЯ</span></header>
 <nav class="main-nav">
-<button class="active" data-tab="home">Первая запись</button><button data-tab="people">Персонажи</button><button data-tab="story">История дела</button><button data-tab="clues">Улики</button><button data-tab="timeline">Хронология</button><button data-tab="questions">Теории и вопросы</button><button data-tab="reader-questions">Вопросы читателям</button><button data-tab="archive">Архив документов</button>
+<button class="active" data-tab="home">Первая запись</button><button data-tab="people">Персонажи</button><button data-tab="story">История дела</button><button data-tab="clues">Улики</button><button data-tab="timeline">Хронология</button><button data-tab="questions">Теории и вопросы</button><button data-tab="discussion">Темы для обсуждения</button><button data-tab="archive">Архив документов</button><button data-tab="reader-questions">Вопросы читателям</button><button data-tab="dossier">Личное досье</button>
 </nav>
 <section id="episode-gate" class="episode-gate" hidden>
 <div class="kicker">Водяная Лилия · Архив расследования</div>
@@ -65,7 +65,8 @@
   <button data-view-episode="21">21</button>
   <button data-view-episode="22">22</button>
   <button data-view-episode="23">23</button>
-<button id="episode-details-toggle" class="episode-details-toggle" type="button" aria-controls="episode-description" aria-expanded="false">✧ Открыть содержание серии <span>⌄</span></button>
+<span id="spoiler-level-indicator" class="spoiler-level-indicator" aria-live="polite">СПОЙЛЕРЫ · СВЕТЛАЯ ЗОНА</span>
+  <button id="episode-details-toggle" class="episode-details-toggle" type="button" aria-controls="episode-description" aria-expanded="false">✧ Открыть содержание серии <span>⌄</span></button>
 </div>
 <div class="episode-modal" id="episode-description" hidden aria-hidden="true">
 <div class="episode-modal-content">
@@ -94,7 +95,8 @@
   <button class="home-card" data-tab="clues"><span>03 / СЛЕДЫ</span><h3>Улики</h3><p>Предметы, сообщения и детали, которые нельзя игнорировать.</p></button>
   <button class="home-card" data-tab="timeline"><span>04 / ВРЕМЯ</span><h3>Хронология</h3><p>Последовательность событий и важных дат.</p></button>
   <button class="home-card" data-tab="questions"><span>05 / ВЕРСИИ</span><h3>Теории и вопросы</h3><p>Предположения, открытые вопросы и возможные связи.</p></button>
-  <button class="home-card" data-tab="archive"><span>06 / ДОКУМЕНТЫ</span><h3>Архив документов</h3><p>Письма, записи и материалы, собранные по делу.</p></button>
+  <button class="home-card" data-tab="discussion"><span>06 / ОБСУЖДЕНИЕ</span><h3>Темы для обсуждения</h3><p>Сюжетные линии и вопросы для совместного разбора.</p></button>
+  <button class="home-card" data-tab="archive"><span>07 / ДОКУМЕНТЫ</span><h3>Архив документов</h3><p>Письма, записи и материалы, собранные по делу.</p></button>
 </section>
 
 </section>
@@ -127,6 +129,11 @@
 </p>
  <div id="theories-container" class="grid"></div>
 </section>
+<section id="discussion" class="panel">
+<h2>Темы для обсуждения</h2>
+<p class="intro">Отдельные сюжетные линии и вопросы для совместного разбора. Доступные темы меняются вместе с выбранной серией.</p>
+<div id="discussion-container" class="grid"></div>
+</section>
 <section id="reader-questions" class="panel">
 <h2>Вопросы читателям</h2>
 <p class="intro">Вопросы для личных заметок и обсуждения прочитанного. Ответы сохраняются в этом браузере и не публикуются для других посетителей.</p>
@@ -135,18 +142,23 @@
 <section id="archive" class="panel">
 <h2>Архив документов</h2>
 <p class="intro">
-Документы, письма, личные записи и другие материалы,обнаруженные в ходе расследования.
+Документы, письма, личные записи и другие материалы, обнаруженные в ходе расследования.
 </p>
 <div id="documents-container" class="grid"></div>
 </section>
-<script src="data/people.js?v=20261130b"></script>
-<script src="data/episodes.js?v=20261130b"></script>
-<script src="data/clues.js?v=20261130b"></script>
-<script src="data/story.js?v=20261130b"></script>
-<script src="data/timeline.js?v=20261130b"></script>
-<script src="data/theories.js?v=20261130b"></script>
-<script src="data/documents.js?v=20261130b"></script>
-<script src="script.js?v=20261130c"></script>
+<section id="dossier" class="panel">
+<h2>Личное досье</h2>
+<p class="intro">Личная запись читателя. Выборы сохраняются только в этом браузере.</p>
+<div id="reader-dossier" class="dossier-card card"></div>
+</section>
+<script src="data/people.js?v=20261130d"></script>
+<script src="data/episodes.js?v=20261130d"></script>
+<script src="data/clues.js?v=20261130d"></script>
+<script src="data/story.js?v=20261130d"></script>
+<script src="data/timeline.js?v=20261130d"></script>
+<script src="data/theories.js?v=20261130d"></script>
+<script src="data/documents.js?v=20261130d"></script>
+<script src="script.js?v=20261130d"></script>
 </main>
 </body>
 </html>
