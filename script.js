@@ -120,7 +120,21 @@ person.firstEpisode <= selectedEpisode &&
 const card = createElement("article", "card people-card");
 const visibleFacts = person.facts.filter(
 fact => fact.episode <= selectedEpisode);
-if (person.image) {
+const selectedLookId = person.id === "riley-pierce" ? localStorage.getItem("waterlily-riley-look") : null;
+const selectedLook = person.id === "riley-pierce" ? (person.looks || []).find(look => look.id === selectedLookId) : null;
+if (person.id === "riley-pierce") {
+if (selectedLook) {
+const portrait = document.createElement("img");
+portrait.className = "people-portrait riley-portrait";
+portrait.src = selectedLook.image;
+portrait.alt = "Райли — " + selectedLook.label + " внешность";
+portrait.loading = "lazy";
+portrait.decoding = "async";
+card.appendChild(portrait);
+} else {
+card.appendChild(createElement("div","people-portrait riley-portrait-placeholder","Внешность не выбрана"));
+}
+} else if (person.image) {
 const portrait = document.createElement("img");
 portrait.className = "people-portrait";
 portrait.src = person.image;
@@ -249,8 +263,32 @@ const row = createElement("div","dossier-row");
 row.append(createElement("span","",label),createElement("strong","",value));
 container.appendChild(row);
 });
-const note = createElement("p","dossier-note","Выбранный образ Райли появится здесь после добавления четырёх портретов и настройки выбора внешности.");
-container.appendChild(note);
+const riley = people.find(person => person.id === "riley-pierce");
+const selectedLookId = localStorage.getItem("waterlily-riley-look") || "";
+const selectedLook = (riley?.looks || []).find(look => look.id === selectedLookId);
+container.appendChild(createElement("h3","riley-look-heading","Внешность Райли"));
+container.appendChild(createElement("p","dossier-note","Выбери один из четырёх вариантов. Выбор сохранится в этом браузере и будет использоваться в карточке Райли."));
+const choices = createElement("div","riley-look-choices");
+(riley?.looks || []).forEach(look => {
+const choice = document.createElement("button");
+choice.type = "button";
+choice.className = "riley-look-choice" + (look.id === selectedLookId ? " selected" : "");
+choice.setAttribute("aria-pressed",String(look.id === selectedLookId));
+const image = document.createElement("img");
+image.src = look.image;
+image.alt = "";
+image.loading = "lazy";
+image.decoding = "async";
+choice.append(image,createElement("span","",look.label));
+choice.addEventListener("click",() => {
+localStorage.setItem("waterlily-riley-look",look.id);
+renderDossier();
+render(document.getElementById("search")?.value || "");
+});
+choices.appendChild(choice);
+});
+container.appendChild(choices);
+if (selectedLook) container.appendChild(createElement("p","riley-look-selected","Выбрана: " + selectedLook.label));
 }
 function renderPolls(container) {
 const selectedEpisode = getSelectedEpisode();
