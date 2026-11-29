@@ -112,7 +112,7 @@ input::placeholder {color: #8b8b78;}
 /* ---------- 17. Подвал ---------- */
 footer {padding: 24px;border-top: 1px solid var(--line);color: var(--ink-light);font: 12px Arial, sans-serif;text-align: center;}
 /* ---------- 18. Адаптация для телефона ---------- */
-max-width: 700px {
+@media (max-width: 700px) {
 .site-header {padding: 30px 15px 25px;}
 .site-header::before,
 .site-header::after {font-size: 35px;}
