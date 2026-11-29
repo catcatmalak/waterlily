@@ -7,6 +7,7 @@ const grid = document.getElementById("peopleGrid");
 const cluesGrid = document.getElementById("clues-container");
 const storyGrid = document.getElementById("story-container");
 const theoriesContainer = document.getElementById("theories-container");
+const discussionContainer = document.getElementById("discussion-container");
 function getSelectedEpisode() {
 const savedEpisode = Number(localStorage.getItem("waterlilyLastEpisode"));
 if (Number.isInteger(savedEpisode) &&savedEpisode >= 1 &&savedEpisode <= 23){
@@ -204,14 +205,32 @@ createElement(
 "tag",
 "Связанные серии: " + visibleEpisodes.join(", ")));}}
 section.appendChild(card);});}
-// Темы для обсуждения
-const topics = (theoriesData.discussionTopics || []).filter(item => item.revealEpisode <= selectedEpisode);
-if (topics.length) {const section = addSection("Темы для обсуждения");topics.forEach(item => addCard(section, item));}
 // Опросы
 const polls = (theoriesData.polls || []).filter(item => item.revealEpisode <= selectedEpisode);
 if (polls.length) {const section = addSection("Опросы");
 polls.forEach(item => {
-const card = createElement("article", "card");card.appendChild(createElement("h3", "", item.title));appendList(card, "Варианты ответа", item.options);section.appendChild(card);});}
+const card = createElement("article", "card poll-card");
+card.appendChild(createElement("h3", "", item.title));
+const group = createElement("div","poll-options");
+const savedVote = localStorage.getItem("waterlily-poll-"+item.id) || "";
+item.options.forEach((option,index) => {
+const label = createElement("label","poll-option");
+const radio = document.createElement("input");
+radio.type = "radio"; radio.name = "poll-"+item.id; radio.value = String(index);
+radio.checked = savedVote === String(index);
+label.append(radio,createElement("span","",option)); group.appendChild(label);
+});
+const voteButton = createElement("button","poll-vote","Сохранить ответ");
+voteButton.type = "button";
+const voteStatus = createElement("span","poll-vote-status",savedVote ? "Ваш выбор сохранён в этом браузере." : "");
+voteButton.addEventListener("click",() => {
+const chosen = group.querySelector('input[type="radio"]:checked');
+if(!chosen){voteStatus.textContent="Сначала выберите вариант.";return;}
+localStorage.setItem("waterlily-poll-"+item.id,chosen.value);
+voteStatus.textContent="Ответ сохранён в этом браузере.";
+renderDossier();
+});
+card.append(group,voteButton,voteStatus);section.appendChild(card);});}
 
 // Материалы расследования
 const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
@@ -230,6 +249,57 @@ createElement("span", "tag", "До серии " + item.throughEpisode));section.
 const notes = theoriesData.interpretationNotes || [];
 if (notes.length) {const section = addSection("Как читать материалы расследования");appendList(section, "Важные замечания", notes);}
 if (!theoriesContainer.children.length) {theoriesContainer.textContent = "Пока нет доступных материалов.";}}
+// Самостоятельный раздел тем для обсуждения
+function renderDiscussionTopics() {
+if (!discussionContainer) return;
+const selectedEpisode = getSelectedEpisode();
+discussionContainer.innerHTML = "";
+const topics = (theoriesData.discussionTopics || []).filter(item => Number(item.revealEpisode) <= selectedEpisode);
+topics.forEach(item => {
+const card = createElement("article","card discussion-card");
+card.appendChild(createElement("span","tag","ТЕМА ДЛЯ ОБСУЖДЕНИЯ"));
+card.appendChild(createElement("h3","",item.title));
+card.appendChild(createElement("p","",item.description));
+card.appendChild(createElement("span","tag","Доступно с серии "+item.revealEpisode));
+discussionContainer.appendChild(card);
+});
+if (!topics.length) discussionContainer.textContent = "Темы откроются по мере прохождения серий.";
+}
+// Индикатор активного уровня спойлеров
+function renderSpoilerLevel() {
+const indicator = document.getElementById("spoiler-level-indicator");
+if (!indicator) return;
+const episode = getSelectedEpisode();
+let title = "СВЕТЛАЯ ЗОНА · 01–07";
+if (episode >= 8 && episode <= 15) title = "ГЛУБОКАЯ ВОДА · 08–15";
+if (episode >= 16) title = "ЗАПЕРТАЯ БИБЛИОТЕКА · 16–23";
+indicator.textContent = "СПОЙЛЕРЫ · " + title;
+indicator.setAttribute("aria-label","Текущий уровень спойлеров: "+title);
+}
+// Личное досье читателя
+function renderDossier() {
+const container = document.getElementById("reader-dossier");
+if (!container) return;
+const episode = getSelectedEpisode();
+const level = episode <= 7 ? "Светлая зона" : episode <= 15 ? "Глубокая вода" : "Запертая библиотека";
+const polls = theoriesData.polls || [];
+const completed = polls.filter(item => localStorage.getItem("waterlily-poll-"+item.id) !== null).length;
+container.innerHTML = "";
+container.appendChild(createElement("span","tag","ДОСЬЕ № WL—READER"));
+container.appendChild(createElement("h3","","Читательский профиль"));
+const rows = [
+["Последняя прочитанная серия",String(episode).padStart(2,"0")+" / 23"],
+["Уровень спойлеров",level],
+["Пройдено опросов",completed+" из "+polls.length]
+];
+rows.forEach(([label,value]) => {
+const row = createElement("div","dossier-row");
+row.append(createElement("span","",label),createElement("strong","",value));
+container.appendChild(row);
+});
+const note = createElement("p","dossier-note","Выбранный образ Райли появится здесь после добавления четырёх портретов и настройки выбора внешности.");
+container.appendChild(note);
+}
 // Отдельный интерактивный раздел для вопросов читателям
 function renderReaderQuestions() {
 const container = document.getElementById("reader-questions-container");
@@ -300,6 +370,9 @@ renderClues();
 renderTimeline();
 renderStory();
 renderTheories();
+renderDiscussionTopics();
+renderSpoilerLevel();
+renderDossier();
 renderReaderQuestions();
 renderDocuments();
 // Поиск персонажей
@@ -349,6 +422,9 @@ renderClues();
 renderStory();
 renderTimeline();
 renderTheories();
+renderDiscussionTopics();
+renderSpoilerLevel();
+renderDossier();
 renderReaderQuestions();
 renderEpisodeDescription();
 renderDocuments();}
@@ -427,6 +503,8 @@ initialGate.hidden = hasSavedEpisode;
 initialGate.classList.toggle("is-hidden", hasSavedEpisode);
 }
 if (hasSavedEpisode) {selectEpisode(savedEpisode);}
+const episodeSelector = document.querySelector(".episode-selector");
+if (episodeSelector) episodeSelector.scrollLeft = 0;
 
 
 
