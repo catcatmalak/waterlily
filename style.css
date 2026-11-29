@@ -241,3 +241,10 @@
 @media(max-width:760px){.episode-selector{padding-left:8px;padding-right:8px;}.episode-selector>[data-view-episode]{flex-basis:38px;width:38px;height:38px;}}
 
 .theory-note{margin:18px 0 0;padding:0;color:#91a096;font-size:11px;line-height:1.6;font-style:italic;}
+
+/* Опросы перенесены в раздел «Вопросы читателям» */
+.reader-polls-heading{margin:8px 0 18px;font:500 34px 'Cormorant Garamond';color:#d8c797}
+.reader-polls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 34px}
+.reader-polls-grid .poll-card{min-width:0}
+.reader-questions-locked-note{color:#aab5ae;font-size:13px;margin:18px 0}
+@media(max-width:760px){.reader-polls-grid{grid-template-columns:1fr}}
