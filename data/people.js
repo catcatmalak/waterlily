@@ -61,7 +61,7 @@ firstEpisode: 1,
 facts: [{ episode: 1, text: "Жених Амелии Фэйрчайлд." },{ episode: 1, text: "Имеет британское происхождение." },{ episode: 13, text: "Появляется у урны и пытается заменить её." }]},
 {id: "vivien-fairchild",
 
-image: "https://static.wikia.nocookie.net/romanceclub/images/8/85/%D0%92%D0%9B_%D0%92%D0%B8%D0%B2%D1%8C%D0%B5%D0%BD_%D0%A4%D1%8D%D0%B9%D1%80%D1%87%D0%B0%D0%B9%D0%BB%D0%B4_1.png/revision/latest/scale-to-width-down/280?cb=20260830002730&path-prefix=ru",name: "Вивьен Фэйрчайлд",
+image: "https://static.wikia.nocookie.net/romance-club/images/0/06/WL-Vivienne.jpg/revision/latest/scale-to-width-down/280?cb=20260323145203",name: "Вивьен Фэйрчайлд",
 role: "Мать Лили и Амелии",
 firstEpisode: 1,
 facts: [{ episode: 1, text: "Мать Лили и Амелии." },{ episode: 1, text: "Следит за репутацией семьи и строго относится к Лили." },{ episode: 1, text: "Тепло относится к Райли." },{ episode: 7, text: "Просит Райли сыграть на арфе и надеть платье Лили." },{ episode: 12, text: "Выясняется, что она покидает дом по ночам." }]},
