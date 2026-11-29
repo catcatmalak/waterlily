@@ -219,9 +219,22 @@ createElement(
 "tag",
 "Связанные серии: " + visibleEpisodes.join(", ")));}}
 section.appendChild(card);});}
-// Материалы расследования
+// Материалы расследования: переходы в существующие разделы и отдельные страницы карт
 const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
-if (materials.length) {const section = addSection("Материалы расследования");materials.forEach(item => addCard(section, {...item, revealEpisode: null}));}
+if (materials.length) {
+ const section = addSection("Материалы расследования");
+ const destinations = {"chronology":"timeline","letters-register":"archive","clue-map":"clue-map","locations-map":"locations-map"};
+ materials.forEach(item => {
+  const card = createElement("article","card material-link");
+  card.dataset.openPanel = destinations[item.id] || "";
+  card.tabIndex = 0;
+  card.setAttribute("role","link");
+  card.setAttribute("aria-label","Открыть: " + item.title);
+  card.appendChild(createElement("h3","",item.title));
+  if (item.description) card.appendChild(createElement("p","",item.description));
+  section.appendChild(card);
+ });
+}
 // Короткое примечание вместо отдельной крупной плашки
 const note = createElement("p","theory-note","Примечание: факты, выводы и гипотезы — разные уровни достоверности. Отсутствие сведений само по себе не доказывает конкретную версию.");
 theoriesContainer.appendChild(note);
@@ -403,16 +416,37 @@ renderDocuments();
 // Поиск персонажей
 const searchInput = document.getElementById("search");
 if (searchInput) {searchInput.addEventListener("input", event => {render(event.target.value);});}
+// Единый переход между внутренними страницами архива
+function showPanel(panelId) {
+ document.querySelectorAll(".main-nav button").forEach(item => item.classList.remove("active"));
+ document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+ const page = document.getElementById(panelId);
+ if (!page) return;
+ page.classList.add("active");
+ const navButton = document.querySelector('.main-nav button[data-tab="' + panelId + '"]');
+ if (navButton) navButton.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 // Переключение вкладок
 document.querySelectorAll(".main-nav button").forEach(button => {
-button.addEventListener("click", () => {
-document.querySelectorAll(".main-nav button").forEach(item => {
-item.classList.remove("active");});
-document.querySelectorAll(".panel").forEach(panel => {
-panel.classList.remove("active");});
-button.classList.add("active");
-const page = document.getElementById(button.dataset.tab);
-if (page) {page.classList.add("active");}});});
+ button.addEventListener("click", () => showPanel(button.dataset.tab));
+});
+// Переходы из карточек материалов расследования
+theoriesContainer?.addEventListener("click", event => {
+ const card = event.target.closest("[data-open-panel]");
+ if (card?.dataset.openPanel) showPanel(card.dataset.openPanel);
+});
+theoriesContainer?.addEventListener("keydown", event => {
+ const card = event.target.closest("[data-open-panel]");
+ if (card && (event.key === "Enter" || event.key === " ")) {
+  event.preventDefault();
+  showPanel(card.dataset.openPanel);
+ }
+});
+// Возврат с отдельных страниц карт к материалам расследования
+document.querySelectorAll("[data-back-to-materials]").forEach(button => {
+ button.addEventListener("click", () => showPanel("questions"));
+});
 // Переходы с главной страницы
 document.querySelectorAll(".home-card").forEach(button => {button.addEventListener("click", () => {document.querySelectorAll(".main-nav button").forEach(item => {item.classList.remove("active");});
 document.querySelectorAll(".panel").forEach(panel => {panel.classList.remove("active");});
