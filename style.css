@@ -361,3 +361,26 @@
 .timeline-expand-button,.clue-expand-button,.question-card .theory-expand-button{min-height:44px;font-size:11px}
 .timeline-details p,.clue-details p{font-size:12px;line-height:1.75}
 }
+
+/* Краткий обзор дела открывается отдельным окном, не занимает место у ленты */
+.story-layout{display:block}
+.story-overview-open{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;padding:12px 18px;background:linear-gradient(145deg,#263a34,#192723);border:1px solid #b98f91;color:#eadbd3;font:11px Manrope;letter-spacing:.07em;cursor:pointer}
+.story-overview-open:before{content:"✦";color:#d8b2b1;font-size:14px}
+.story-overview-open:hover{background:#30483e;border-color:#d8b2b1}
+.story-overview-modal[hidden]{display:none}
+.story-overview-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:#080e0ddd;backdrop-filter:blur(5px)}
+.story-overview-modal-panel{width:min(680px,100%);max-height:min(82vh,760px);overflow:auto;padding:26px;background:linear-gradient(145deg,#263a34,#192723);border:1px solid #b98f91;box-shadow:0 24px 80px #0009}
+.story-overview-modal-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #b98f9166}
+.story-overview-modal-header h3{margin:0;color:#eadbd3;font:32px 'Cormorant Garamond'}
+.story-overview-close{flex:none;padding:9px 13px;background:transparent;border:1px solid #b98f9188;color:#e8dfc9;font:10px Manrope;cursor:pointer}
+.story-overview-close:hover{background:#b98f91;color:#171817}
+.story-overview-modal .story-overview-intro{margin:15px 0}
+.story-overview-modal .story-overview-list{margin:18px 0 0;padding-left:22px}
+.story-overview-modal .story-overview-item{padding:0 0 15px 4px}
+@media(max-width:560px){
+.story-overview-open{width:100%;justify-content:center;margin-bottom:18px;min-height:46px}
+.story-overview-modal{padding:12px;align-items:flex-end}
+.story-overview-modal-panel{max-height:88dvh;padding:19px 16px;border-radius:10px 10px 0 0}
+.story-overview-modal-header h3{font-size:27px}
+.story-overview-close{min-height:40px}
+}
