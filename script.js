@@ -252,7 +252,7 @@ localStorage.setItem("waterlilyLastEpisode", episode);
 document.querySelectorAll("[data-view-episode]").forEach(button => {
 button.classList.toggle("active",Number(button.dataset.viewEpisode) === episode);});
 const gate = document.getElementById("episode-gate");
-if (gate) {gate.classList.add("is-hidden");}
+if (gate) {gate.hidden = true; gate.classList.add("is-hidden");}
 closeEpisodeModal();
 render(document.getElementById("search")?.value || "");
 renderClues();
@@ -296,20 +296,40 @@ const episodeDetailsToggle = document.getElementById("episode-details-toggle");
 const episodeDescription = document.getElementById("episode-description");
 const episodeModalClose = document.getElementById("episode-modal-close");
 function closeEpisodeModal() {
-if (!episodeDescription) return;episodeDescription.classList.remove("open");
+if (!episodeDescription) return;
+episodeDescription.classList.remove("open");
+episodeDescription.hidden = true;
+episodeDescription.setAttribute("aria-hidden", "true");
 if (episodeDetailsToggle) {
+episodeDetailsToggle.setAttribute("aria-expanded", "false");
 const span = episodeDetailsToggle.querySelector("span");
-if (span) span.textContent = "⌄";}}
-if (episodeDetailsToggle && episodeDescription) {episodeDetailsToggle.addEventListener("click", () => {episodeDescription.classList.add("open");
+if (span) span.textContent = "⌄";
+}}
+if (episodeDetailsToggle && episodeDescription) {
+episodeDetailsToggle.setAttribute("aria-controls", "episode-description");
+episodeDetailsToggle.setAttribute("aria-expanded", "false");
+episodeDetailsToggle.addEventListener("click", () => {
+episodeDescription.hidden = false;
+episodeDescription.setAttribute("aria-hidden", "false");
+episodeDescription.classList.add("open");
+episodeDetailsToggle.setAttribute("aria-expanded", "true");
 const span = episodeDetailsToggle.querySelector("span");
-if (span) span.textContent = "⌃";});}
+if (span) span.textContent = "⌃";
+});
+}
 if (episodeModalClose) {episodeModalClose.addEventListener("click", closeEpisodeModal);}
 if (episodeDescription) {episodeDescription.addEventListener("click", event => {
 if (event.target === episodeDescription) {closeEpisodeModal();}});}document.addEventListener("keydown", event => {
 if (event.key === "Escape") {closeEpisodeModal();}});
 // Восстановление последней выбранной серии
 const savedEpisode = Number(localStorage.getItem("waterlilyLastEpisode"));
-if (savedEpisode >= 1 && savedEpisode <= 23) {selectEpisode(savedEpisode);}
+const hasSavedEpisode = Number.isInteger(savedEpisode) && savedEpisode >= 1 && savedEpisode <= 23;
+const initialGate = document.getElementById("episode-gate");
+if (initialGate) {
+initialGate.hidden = hasSavedEpisode;
+initialGate.classList.toggle("is-hidden", hasSavedEpisode);
+}
+if (hasSavedEpisode) {selectEpisode(savedEpisode);}
 
 
 
