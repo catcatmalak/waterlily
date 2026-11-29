@@ -242,7 +242,7 @@ fact => fact.episode <= selectedEpisode);
 const selectedLookId = person.id === "riley-pierce" ? localStorage.getItem("waterlily-riley-look") : null;
 const selectedLook = person.id === "riley-pierce" ? (person.looks || []).find(look => look.id === selectedLookId) : null;
 if (person.id === "riley-pierce") {
-if (selectedLook) {
+if (selectedLook && selectedLook.image) {
 const portrait = document.createElement("img");
 portrait.className = "people-portrait riley-portrait";
 portrait.src = selectedLook.image;
@@ -434,13 +434,17 @@ const choice = document.createElement("button");
 choice.type = "button";
 choice.className = "riley-look-choice" + (look.id === selectedLookId ? " selected" : "");
 choice.setAttribute("aria-pressed",String(look.id === selectedLookId));
+if (look.image) {
 const image = document.createElement("img");
 image.src = look.image;
 image.alt = "";
 image.loading = "eager";
-image.referrerPolicy = "no-referrer";
 image.decoding = "async";
-choice.append(image,createElement("span","",look.label));
+choice.append(image);
+} else {
+choice.appendChild(createElement("span","riley-look-image-placeholder","Фото добавим позже"));
+}
+choice.appendChild(createElement("span","",look.label));
 choice.addEventListener("click",() => {
 localStorage.setItem("waterlily-riley-look",look.id);
 renderDossier();
