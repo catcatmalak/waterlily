@@ -82,10 +82,23 @@ past: "Прошлое",
 "after-death": "После гибели Лили",
 present: "Возвращение Райли и настоящее"
 };
-const overview = createElement("aside", "story-overview");
-overview.appendChild(createElement("span", "story-overview-kicker", "КРАТКО О ДЕЛЕ"));
-overview.appendChild(createElement("h3", "", "Что уже известно"));
-overview.appendChild(createElement("p", "story-overview-intro", "Краткий обзор обновляется вместе с выбранной серией и включает только уже открытые события."));
+const overviewButton = createElement("button", "story-overview-open", "Кратко о деле · Что уже известно");
+overviewButton.type = "button";
+overviewButton.setAttribute("aria-haspopup", "dialog");
+const overviewModal = createElement("div", "story-overview-modal");
+overviewModal.hidden = true;
+overviewModal.setAttribute("role", "dialog");
+overviewModal.setAttribute("aria-modal", "true");
+overviewModal.setAttribute("aria-label", "Кратко о деле");
+const modalPanel = createElement("div", "story-overview-modal-panel");
+const modalHeader = createElement("div", "story-overview-modal-header");
+const modalTitle = createElement("h3", "", "Кратко о деле");
+const closeOverview = createElement("button", "story-overview-close", "Закрыть");
+closeOverview.type = "button";
+closeOverview.setAttribute("aria-label", "Закрыть краткий обзор дела");
+modalHeader.append(modalTitle, closeOverview);
+modalPanel.append(modalHeader);
+modalPanel.appendChild(createElement("p", "story-overview-intro", "Краткий обзор обновляется вместе с выбранной серией и включает только уже открытые события."));
 const overviewList = createElement("ol", "story-overview-list");
 visible.forEach(event => {
 const item = createElement("li", "story-overview-item");
@@ -93,7 +106,17 @@ item.appendChild(createElement("strong", "", event.title));
 item.appendChild(createElement("span", "", getStorySummary(event.description)));
 overviewList.appendChild(item);
 });
-overview.appendChild(overviewList);
+modalPanel.appendChild(overviewList);
+overviewModal.appendChild(modalPanel);
+function closeOverviewModal() {
+overviewModal.hidden = true;
+overviewButton.focus();
+}
+overviewButton.addEventListener("click", () => { overviewModal.hidden = false; closeOverview.focus(); });
+closeOverview.addEventListener("click", closeOverviewModal);
+overviewModal.addEventListener("click", event => { if (event.target === overviewModal) closeOverviewModal(); });
+overviewModal.addEventListener("keydown", event => { if (event.key === "Escape") closeOverviewModal(); });
+storyGrid.append(overviewButton, overviewModal);
 const main = createElement("div", "story-events");
 const groups = [
 {key:"past", title:"Прошлое"},
@@ -137,7 +160,7 @@ list.appendChild(card);
 section.appendChild(list);
 main.appendChild(section);
 });
-storyGrid.append(overview, main);
+storyGrid.append(main);
 }
 function renderTimeline() {
 const timelineContainer = document.getElementById("timeline-container");
