@@ -247,7 +247,8 @@ const portrait = document.createElement("img");
 portrait.className = "people-portrait riley-portrait";
 portrait.src = selectedLook.image;
 portrait.alt = "Райли — " + selectedLook.label + " внешность";
-portrait.loading = "lazy";
+portrait.loading = "eager";
+portrait.referrerPolicy = "no-referrer";
 portrait.decoding = "async";
 card.appendChild(portrait);
 } else {
@@ -258,7 +259,8 @@ const portrait = document.createElement("img");
 portrait.className = "people-portrait";
 portrait.src = person.image;
 portrait.alt = "Портрет: " + person.name;
-portrait.loading = "lazy";
+portrait.loading = "eager";
+portrait.referrerPolicy = "no-referrer";
 portrait.decoding = "async";
 card.appendChild(portrait);
 }
@@ -435,7 +437,8 @@ choice.setAttribute("aria-pressed",String(look.id === selectedLookId));
 const image = document.createElement("img");
 image.src = look.image;
 image.alt = "";
-image.loading = "lazy";
+image.loading = "eager";
+image.referrerPolicy = "no-referrer";
 image.decoding = "async";
 choice.append(image,createElement("span","",look.label));
 choice.addEventListener("click",() => {
