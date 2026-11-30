@@ -10,9 +10,13 @@ This folder contains the database setup for the shared community features.
 - Anonymous reader sessions, so the site does not need to collect email addresses.
 - Basic posting cooldown and a report queue for moderation.
 
+## Account ownership
+
+If the site maintainer is under 18, a parent or legal guardian should create and own the Supabase project and accept the service terms. The maintainer can help configure the project with their supervision.
+
 ## Setup sequence
 
-1. Create a Supabase project.
+1. Have the adult project owner create a Supabase project.
 2. In Authentication settings, enable **Anonymous Sign-Ins**.
 3. Open SQL Editor and run the complete `setup.sql` file.
 4. Copy the project URL and the **publishable key** from the project API settings.
