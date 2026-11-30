@@ -942,7 +942,7 @@ attachEasterEggTriggers();
 updateEasterEggCounter();
 // Поиск персонажей
 const searchInput = document.getElementById("search");
-if (searchInput) {searchInput.addEventListener("input", event => {render(event.target.value);});}
+if (searchInput) {searchInput.addEventListener("input", event => {render(event.target.value);attachEasterEggTriggers();});}
 
 // Интерактивные карты Уиндроуз-Бей и поместья Фэйрчайлдов
 function renderLocationMap() {
@@ -1161,6 +1161,7 @@ document.querySelectorAll(".dashboard-tile[data-tab]").forEach(button => {
 });
 // Кнопка личного досье в верхней строке архива
 document.querySelector(".archive-dossier-link")?.addEventListener("click", () => showPanel("dossier"));
+document.getElementById("archive-easter-link")?.addEventListener("click", () => openEasterModal());
 // Выбор серии
 const episodeGate = document.getElementById("episode-gate");
 function selectEpisode(episode) {storySliderIndex = 0; episode = Number(episode);
@@ -1183,6 +1184,9 @@ renderReaderQuestions();
 renderEpisodeDescription();
 renderDocuments();
 renderLocationMap();
+attachEasterEggTriggers();
+updateEasterEggCounter();
+showEasterWelcome();
 syncPageState();}
 // Кнопки серий под меню
 document.querySelectorAll("[data-view-episode]").forEach(button => {
