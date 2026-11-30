@@ -10,6 +10,8 @@ if (["town","manor"].includes(initialPageState.get("map"))) activeLocationMap = 
 selectedLocationId = initialPageState.get("place") || null;
 const grid = document.getElementById("peopleGrid");
 const cluesGrid = document.getElementById("clues-container");
+const clueMapRoot = document.getElementById("clue-map-root");
+let selectedClueId = null;
 const storyGrid = document.getElementById("story-container");
 const theoriesContainer = document.getElementById("theories-container");
 const discussionContainer = document.getElementById("discussion-container");
@@ -56,6 +58,79 @@ card.classList.toggle("is-expanded", opening);
 card.append(toggle, details);
 cluesGrid.appendChild(card);
 });
+}
+function renderClueMap() {
+ if (!clueMapRoot) return;
+ const episode = getSelectedEpisode();
+ const available = clues
+  .filter(clue => Number(clue.revealEpisode) <= episode)
+  .sort((a,b) => Number(a.firstEpisode)-Number(b.firstEpisode) || Number(a.revealEpisode)-Number(b.revealEpisode));
+ clueMapRoot.innerHTML = "";
+ const shell = createElement("div","clue-board-shell");
+ const boardTop = createElement("div","clue-board-topline");
+ const boardTitle = createElement("div","clue-board-caption");
+ boardTitle.appendChild(createElement("span","clue-board-kicker","АРХИВ РАССЛЕДОВАНИЯ · ДОСКА МАТЕРИАЛОВ"));
+ boardTitle.appendChild(createElement("h3","","Собранные улики"));
+ boardTitle.appendChild(createElement("p","","Каждая отметка открывает отдельный материал дела."));
+ const count = createElement("div","clue-board-count");
+ count.appendChild(createElement("strong","",String(available.length).padStart(2,"0")));
+ count.appendChild(createElement("span","","ИЗ " + String(clues.length).padStart(2,"0") + " МАТЕРИАЛОВ"));
+ boardTop.append(boardTitle,count);
+ shell.appendChild(boardTop);
+ if (!available.length) {
+  const empty = createElement("div","clue-board-empty");
+  empty.appendChild(createElement("span","clue-board-empty-mark","✧"));
+  empty.appendChild(createElement("h3","","Пока нет открытых материалов"));
+  empty.appendChild(createElement("p","","Первые улики появятся по мере прохождения истории."));
+  shell.appendChild(empty);
+  clueMapRoot.appendChild(shell);
+  return;
+ }
+ if (!available.some(item => item.id === selectedClueId)) selectedClueId = available[0].id;
+ const board = createElement("div","clue-board-surface");
+ const boardStamp = createElement("div","clue-board-stamp");
+ boardStamp.appendChild(createElement("span","","W.B."));
+ boardStamp.appendChild(createElement("small","","CASE FILE"));
+ board.appendChild(boardStamp);
+ const pinGrid = createElement("div","clue-board-grid");
+ available.forEach((item,index) => {
+  const card = createElement("button","clue-evidence-card clue-kind-" + String(item.type || "other").toLowerCase().replace(/[^a-zа-яё0-9]+/gi,"-") + (item.id === selectedClueId ? " selected" : ""));
+  card.type = "button";
+  card.setAttribute("aria-pressed",String(item.id === selectedClueId));
+  card.setAttribute("aria-label","Открыть улику: " + item.name);
+  card.appendChild(createElement("span","clue-evidence-pin",""));
+  const meta = createElement("span","clue-evidence-meta");
+  meta.append(createElement("span","clue-evidence-number","МАТЕРИАЛ № " + String(index+1).padStart(2,"0")),createElement("span","clue-evidence-episode","СЕРИЯ " + item.firstEpisode));
+  card.appendChild(meta);
+  card.appendChild(createElement("strong","clue-evidence-name",item.name));
+  card.appendChild(createElement("span","clue-evidence-type",item.type));
+  card.appendChild(createElement("span","clue-evidence-open","ИЗУЧИТЬ МАТЕРИАЛ ↗"));
+  card.addEventListener("click",() => {selectedClueId = item.id;renderClueMap();});
+  pinGrid.appendChild(card);
+ });
+ board.appendChild(pinGrid);
+ const boardNote = createElement("p","clue-board-note","Материалы расположены по серии первого появления. Линии между уликами не проставляются автоматически: совпадение связанных персонажей само по себе не доказывает прямую связь.");
+ board.appendChild(boardNote);
+ shell.appendChild(board);
+ const selected = available.find(item => item.id === selectedClueId);
+ const detail = createElement("article","clue-evidence-detail");
+ const detailHead = createElement("div","clue-evidence-detail-head");
+ detailHead.appendChild(createElement("span","clue-evidence-detail-kicker","КАРТОЧКА МАТЕРИАЛА"));
+ detailHead.appendChild(createElement("span","clue-evidence-detail-status",selected.status));
+ detail.appendChild(detailHead);
+ detail.appendChild(createElement("h3","",selected.name));
+ const facts = createElement("div","clue-evidence-facts");
+ facts.append(createElement("span","","Тип: " + selected.type),createElement("span","","Первое появление: серия " + selected.firstEpisode),createElement("span","","Раскрытие: серия " + selected.revealEpisode));
+ detail.appendChild(facts);
+ detail.appendChild(createElement("p","clue-evidence-description",selected.description));
+ if (selected.relatedPeople?.length) {
+  const people = createElement("div","clue-evidence-people");
+  people.appendChild(createElement("span","","СВЯЗАННЫЕ ПЕРСОНАЖИ"));
+  selected.relatedPeople.forEach(person => people.appendChild(createElement("span","clue-evidence-person",person)));
+  detail.appendChild(people);
+ }
+ shell.appendChild(detail);
+ clueMapRoot.appendChild(shell);
 }
 function getStorySummary(description) {
 const text = String(description || "").trim();
@@ -530,6 +605,7 @@ if (!documents.length) {container.textContent = "В архиве пока нет
 // Первоначальная отрисовка
 render();
 renderClues();
+renderClueMap();
 renderTimeline();
 renderStory();
 renderTheories();
@@ -770,6 +846,7 @@ if (gate) {gate.hidden = true; gate.classList.add("is-hidden");}
 closeEpisodeModal();
 render(document.getElementById("search")?.value || "");
 renderClues();
+renderClueMap();
 renderStory();
 renderTimeline();
 renderTheories();
