@@ -428,3 +428,38 @@
 .story-event-marker{left:-18px}
 }
 
+
+
+/* Единый квадратный формат портретов, включая все варианты Райли */
+#peopleGrid .people-card .people-portrait{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  object-position:center 20%;
+  max-width:100%;
+  margin:0 0 18px;
+  image-rendering:auto;
+  filter:none;
+}
+#peopleGrid .people-card .people-portrait.riley-portrait{
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  object-position:center 18%;
+  filter:none;
+  background:#101817;
+}
+@media(max-width:560px){
+  #peopleGrid .people-card .people-portrait{
+    width:100%;
+    aspect-ratio:1 / 1;
+    object-fit:cover;
+    object-position:center 20%;
+    margin-bottom:14px;
+  }
+  #peopleGrid .people-card .people-portrait.riley-portrait{
+    aspect-ratio:1 / 1;
+    object-position:center 18%;
+  }
+}
