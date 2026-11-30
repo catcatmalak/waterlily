@@ -1018,3 +1018,43 @@
 .story-chapter-index{display:block;margin:0 0 5px;color:#c9b18a;font-family:Georgia,serif;font-size:13px;letter-spacing:.12em;line-height:1.2}
 .story-line-chapter .tag{display:inline-block;margin-bottom:4px}
 @media(max-width:600px){.story-line-chapter{margin-left:5px;padding:12px 8px 14px 17px}}
+
+
+/* История дела — единая цветовая палитра и оформление главы как в хронологии */
+.story-line-card{color:#bdc8bc!important}
+.story-line-card>.tag{color:#d4c18b!important}
+.story-line-card>h3{color:#f0e6cf!important}
+.story-line-summary{color:#bdc8bc!important}
+.story-line-details{border-top-color:#b9ad8b44}
+.story-line-chapter{
+ position:relative;
+ margin:0 0 0 18px;
+ padding:14px 14px 18px 30px;
+ border-left:2px solid #bca56e;
+ border-bottom:0;
+ color:#bdc8bc!important;
+}
+.story-line-chapter:before{
+ content:"";
+ position:absolute;
+ left:-7px;
+ top:20px;
+ width:10px;height:10px;
+ border:2px solid #d4c18b;
+ border-radius:50%;
+ background:#17221f;
+ box-shadow:0 0 0 5px #b9ad8b18;
+}
+.story-chapter-index{
+ display:block;
+ color:#d4c18b!important;
+ font:600 11px Manrope,sans-serif;
+ letter-spacing:.08em;
+ margin:0 0 7px;
+}
+.story-line-chapter .tag{color:#e0c987!important}
+.story-line-chapter h4{color:#f0e6cf!important}
+.story-line-chapter p{color:#bdc8bc!important}
+@media(max-width:600px){
+ .story-line-chapter{margin-left:10px;padding:12px 8px 15px 22px}
+}
