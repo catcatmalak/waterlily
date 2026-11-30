@@ -614,7 +614,7 @@ function renderLocationMap() {
  const layout = createElement("div","location-map-layout");
  const visual = createElement("div","location-map-visual");
  const surface = createElement("div","location-map-surface " + (activeLocationMap === "manor" ? "manor-surface" : "town-surface"));
- surface.setAttribute("role","img");
+ surface.setAttribute("role","region");
  surface.setAttribute("aria-label",mapData.title + ". Схематическая карта с отметками доступных мест.");
  const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
  svg.setAttribute("viewBox","0 0 1000 650");
