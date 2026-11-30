@@ -105,7 +105,7 @@ function renderClueMap() {
   card.appendChild(createElement("strong","clue-evidence-name",item.name));
   card.appendChild(createElement("span","clue-evidence-type",item.type));
   card.appendChild(createElement("span","clue-evidence-open","ИЗУЧИТЬ МАТЕРИАЛ ↗"));
-  card.addEventListener("click",() => {selectedClueId = item.id;renderClueMap();});
+  card.addEventListener("click",() => {selectedClueId = item.id;renderClueMap();if(window.matchMedia("(max-width: 760px)").matches){clueMapRoot.querySelector(".clue-evidence-detail")?.scrollIntoView({behavior:"smooth",block:"nearest"});}});
   pinGrid.appendChild(card);
  });
  board.appendChild(pinGrid);
@@ -115,7 +115,7 @@ function renderClueMap() {
  const selected = available.find(item => item.id === selectedClueId);
  const detail = createElement("article","clue-evidence-detail");
  const detailHead = createElement("div","clue-evidence-detail-head");
- detailHead.appendChild(createElement("span","clue-evidence-detail-kicker","КАРТОЧКА МАТЕРИАЛА"));
+ detailHead.appendChild(createElement("span","clue-evidence-detail-kicker","ВЫБРАННЫЙ МАТЕРИАЛ"));
  detailHead.appendChild(createElement("span","clue-evidence-detail-status",selected.status));
  detail.appendChild(detailHead);
  detail.appendChild(createElement("h3","",selected.name));
