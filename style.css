@@ -1008,3 +1008,13 @@
 .timeline-card{padding:22px 26px}
 .timeline-index{position:static;display:block;width:max-content;max-width:100%;margin:0 0 9px;line-height:1.4}
 @media(max-width:760px){.timeline-card{padding:18px 16px}.timeline-index{position:static;left:auto;top:auto;margin:0 0 9px}}
+
+
+/* История дела: контраст текста и нумерованная вертикальная линия */
+.story-line-card{color:var(--paper,#e5d5be)}
+.story-line-card h3,.story-line-card h4,.story-line-card p{color:inherit}
+.story-line-summary{color:var(--paper,#e5d5be)}
+.story-line-chapter{position:relative;margin-left:10px;padding:14px 12px 16px 24px;border-left:2px solid rgba(185,143,145,.72)}
+.story-chapter-index{display:block;margin:0 0 5px;color:#c9b18a;font-family:Georgia,serif;font-size:13px;letter-spacing:.12em;line-height:1.2}
+.story-line-chapter .tag{display:inline-block;margin-bottom:4px}
+@media(max-width:600px){.story-line-chapter{margin-left:5px;padding:12px 8px 14px 17px}}
