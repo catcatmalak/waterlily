@@ -1102,3 +1102,92 @@
  .story-line-chapter.timeline-card:before{left:-27px}
  .story-line-chapter.timeline-card .timeline-index{left:12px;top:21px}
 }
+
+
+/* История дела: вертикальная линия проходит по сюжетным линиям, а не по главам */
+.story-layout{
+ position:relative;
+ display:grid;
+ grid-template-columns:1fr;
+ gap:18px;
+ padding-left:34px;
+}
+.story-layout:before{
+ content:"";
+ position:absolute;
+ left:10px;
+ top:18px;
+ bottom:18px;
+ width:2px;
+ background:linear-gradient(to bottom,transparent,#bca56e 4%,#bca56e 96%,transparent);
+}
+.story-line-card{
+ position:relative;
+ width:100%;
+ padding:22px 26px;
+ background:linear-gradient(110deg,#202e2b,#182320);
+ border:1px solid #b9ad8b44;
+ border-left:2px solid #bca56e;
+ box-shadow:none;
+ color:#bdc8bc!important;
+}
+.story-line-card:before{
+ content:"";
+ position:absolute;
+ left:-34px;
+ top:29px;
+ width:11px;
+ height:11px;
+ border:2px solid #d4c18b;
+ border-radius:50%;
+ background:#17221f;
+ box-shadow:0 0 0 5px #b9ad8b18;
+ transition:background .2s,box-shadow .2s;
+}
+.story-line-card.is-expanded:before{
+ background:#e0c987;
+ box-shadow:0 0 0 6px #b9ad8b35,0 0 14px #e0c98788;
+}
+.story-line-index{
+ display:block;
+ margin:0 0 8px;
+ color:#d4c18b;
+ font:600 11px Manrope,sans-serif;
+ letter-spacing:.08em;
+}
+.story-line-card>.tag{color:#e0c987!important}
+.story-line-card>h3{
+ margin:8px 0 10px;
+ color:#f0e6cf!important;
+ font:500 clamp(23px,2.4vw,30px) 'Cormorant Garamond',Georgia,serif;
+}
+.story-line-summary{max-width:900px;color:#bdc8bc!important;line-height:1.7}
+.story-line-card>.story-expand-button{margin-top:12px}
+.story-line-details{
+ display:grid;
+ gap:10px;
+ margin-top:16px;
+ padding-top:14px;
+ border-top:1px solid #b9ad8b44;
+}
+.story-line-chapter{
+ margin:0;
+ padding:12px 16px;
+ border-left:1px solid #bca56e88;
+ border-bottom:1px solid #b9ad8b22;
+ background:#17252188;
+}
+.story-line-chapter .tag{color:#e0c987!important}
+.story-line-chapter h4{
+ margin:5px 0;
+ color:#f0e6cf!important;
+ font:500 21px 'Cormorant Garamond',Georgia,serif;
+}
+.story-line-chapter p{margin:4px 0 0;color:#bdc8bc!important;line-height:1.7}
+@media(max-width:760px){
+ .story-layout{padding-left:27px;gap:14px}
+ .story-layout:before{left:7px}
+ .story-line-card{padding:18px 16px}
+ .story-line-card:before{left:-28px;top:25px}
+ .story-line-chapter{padding:10px 11px}
+}
