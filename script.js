@@ -623,79 +623,81 @@ function renderLocationMap() {
  svg.setAttribute("viewBox","0 0 1000 650");
  svg.setAttribute("class","location-map-drawing");
  svg.setAttribute("aria-hidden","true");
+
  if (activeLocationMap === "town") {
   svg.innerHTML = `
    <defs>
-    <linearGradient id="town-land-wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eadfc4"/><stop offset=".48" stop-color="#d8d1ad"/><stop offset="1" stop-color="#c5c6a4"/></linearGradient>
-    <linearGradient id="town-sea-wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8eb8b2"/><stop offset=".55" stop-color="#a8c9c0"/><stop offset="1" stop-color="#6f9c99"/></linearGradient>
-    <pattern id="town-wave" width="54" height="26" patternUnits="userSpaceOnUse"><path d="M2 12q8-6 16 0t16 0t16 0" fill="none" stroke="#f1ead4" stroke-width="1.3" opacity=".55"/></pattern>
-    <pattern id="town-paper-grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#887b5d" stroke-width="1" opacity=".12"/></pattern>
-    <pattern id="town-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#8b8064" stroke-width="1" opacity=".2"/></pattern>
+    <linearGradient id="bay-water" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6e9a9b"/><stop offset=".55" stop-color="#9bb9b0"/><stop offset="1" stop-color="#557f82"/></linearGradient>
+    <linearGradient id="bay-land" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#d9d0ad"/><stop offset=".48" stop-color="#c5c6a0"/><stop offset="1" stop-color="#9daa83"/></linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7e7770"/><stop offset="1" stop-color="#414d4a"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0dfc0"/><stop offset="1" stop-color="#b99d7c"/></linearGradient>
+    <pattern id="waves" width="70" height="34" patternUnits="userSpaceOnUse"><path d="M4 13q12-8 24 0t24 0" fill="none" stroke="#e9e3ca" stroke-width="2" opacity=".45"/></pattern>
+    <pattern id="paper" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#796d50" opacity=".12"/></pattern>
+    <g id="bay-house"><rect x="-18" y="-13" width="36" height="26" rx="2" fill="url(#wall)" stroke="#75634e" stroke-width="2"/><path d="M-22-12L0-28 22-12Z" fill="url(#roof)" stroke="#4b514c" stroke-width="2"/><path d="M-10-5h7v9h-7zM4-5h7v9H4z" fill="#78918c" stroke="#eee0c2" stroke-width="1.5"/><path d="M-3 13V3h6v10" fill="#6b5544"/></g>
+    <g id="bay-tree"><circle r="13" fill="#71896b" stroke="#506b58" stroke-width="2"/><circle cx="-5" cy="-5" r="6" fill="#a4ad7e" opacity=".8"/><path d="M0 10v12" stroke="#725f47" stroke-width="3"/></g>
+    <g id="bay-pine"><path d="M0-24L-16 5H-7L-20 18H20L7 5H16Z" fill="#526f5c" stroke="#3d5a4d" stroke-width="2"/><path d="M0 16v13" stroke="#715e45" stroke-width="4"/></g>
    </defs>
-   <rect width="1000" height="650" fill="url(#town-land-wash)"/>
-   <rect width="1000" height="650" fill="url(#town-paper-grid)"/>
-   <path class="map-water-shape" d="M0 0H194C225 70 168 132 207 208S181 331 224 408 174 540 211 650H0Z" style="fill:url(#town-sea-wash)"/>
-   <path d="M0 0H194C225 70 168 132 207 208S181 331 224 408 174 540 211 650H0Z" fill="url(#town-wave)" opacity=".8"/>
-   <path d="M228 70q38 25 15 67t18 70M231 250q34 23 8 58t22 66M235 450q32 22 5 54t20 65" fill="none" stroke="#f5ecd4" stroke-width="5" opacity=".5"/>
-   <path class="map-coast-shadow" d="M184 0C215 76 159 131 198 210S172 331 215 408 165 541 202 650"/>
-   <path class="map-coastline" d="M194 0C225 70 168 132 207 208S181 331 224 408 174 540 211 650"/>
-   <path class="map-contour" d="M260 40C350 15 430 35 495 88S640 140 735 108 900 78 970 118M252 62C340 40 430 58 492 110S640 162 738 132 900 102 982 143M270 555C370 510 450 530 520 570S690 620 790 585 900 550 980 580"/>
-   <path class="map-contour" d="M300 190C365 150 420 165 468 205S570 245 625 215 760 170 825 200M310 210C370 175 420 188 465 226S570 265 630 238 760 192 830 222"/>
-   <path class="map-road" d="M390 -25C420 100 380 160 500 245S620 360 550 470 510 570 610 680"/>
-   <path class="map-road-center" d="M390 -25C420 100 380 160 500 245S620 360 550 470 510 570 610 680"/>
-   <path class="map-road map-road-secondary" d="M255 180C390 220 520 190 690 250S850 340 1030 320"/>
-   <path class="map-road-center" d="M255 180C390 220 520 190 690 250S850 340 1030 320" opacity=".38"/>
-   <path class="map-road map-road-secondary" d="M320 480C450 420 660 450 820 560"/>
-   <path class="map-road-center" d="M320 480C450 420 660 450 820 560" opacity=".38"/>
-   <path class="map-river" d="M900 -20C840 90 910 170 840 260S900 410 820 520 850 610 790 680"/>
-   <path class="map-river-edge" d="M900 -20C840 90 910 170 840 260S900 410 820 520 850 610 790 680"/>
-   <g class="map-town-blocks">
-    <path d="M350 270l45-17 20 32-44 20zM410 300l42-16 20 33-43 18zM460 340l40-14 18 31-40 16zM600 290l48-15 17 34-48 18zM665 325l42-15 20 33-43 18zM720 385l45-16 18 34-45 18zM350 390l40-15 17 30-42 17zM405 440l42-16 18 32-43 17zM650 475l44-17 19 32-44 18z"/>
+   <rect width="1000" height="650" fill="url(#bay-land)"/><rect width="1000" height="650" fill="url(#paper)"/>
+   <path d="M0 0H250Q230 80 275 130T250 260Q310 330 260 405T285 530Q245 600 275 650H0Z" fill="url(#bay-water)"/>
+   <path d="M0 0H250Q230 80 275 130T250 260Q310 330 260 405T285 530Q245 600 275 650H0Z" fill="url(#waves)"/>
+   <path d="M246 0Q225 80 270 130T245 260Q305 330 255 405T280 530Q240 600 270 650" fill="none" stroke="#f1e5c7" stroke-width="13" opacity=".7"/>
+   <path d="M250 0Q230 80 275 130T250 260Q310 330 260 405T285 530Q245 600 275 650" fill="none" stroke="#788c77" stroke-width="3"/>
+   <path d="M300 75Q440 5 580 55T900 90M300 95Q445 28 580 78T930 112M315 570Q455 520 580 570T920 585" fill="none" stroke="#8e9674" stroke-width="2" opacity=".45"/>
+   <path d="M385-20Q420 85 390 160T490 275Q590 340 560 440T700 670" fill="none" stroke="#a98c65" stroke-width="25" opacity=".75"/><path d="M385-20Q420 85 390 160T490 275Q590 340 560 440T700 670" fill="none" stroke="#f2e5c8" stroke-width="4" stroke-dasharray="12 10"/>
+   <path d="M280 215Q430 190 550 240T900 250M300 490Q460 430 650 475T940 520" fill="none" stroke="#b18f67" stroke-width="15" opacity=".7"/><path d="M280 215Q430 190 550 240T900 250M300 490Q460 430 650 475T940 520" fill="none" stroke="#f0e2c5" stroke-width="3" stroke-dasharray="9 9"/>
+   <path d="M0 500Q80 455 150 490T270 470" fill="none" stroke="#e8d7b4" stroke-width="8" opacity=".6"/>
+   <g opacity=".95">
+    <use href="#bay-house" x="345" y="185"/><use href="#bay-house" x="405" y="205"/><use href="#bay-house" x="465" y="180"/><use href="#bay-house" x="530" y="205"/><use href="#bay-house" x="600" y="190"/><use href="#bay-house" x="660" y="220"/><use href="#bay-house" x="720" y="200"/><use href="#bay-house" x="780" y="230"/>
+    <use href="#bay-house" x="350" y="285"/><use href="#bay-house" x="415" y="300"/><use href="#bay-house" x="485" y="290"/><use href="#bay-house" x="550" y="315"/><use href="#bay-house" x="625" y="295"/><use href="#bay-house" x="695" y="320"/><use href="#bay-house" x="760" y="300"/>
+    <use href="#bay-house" x="390" y="390"/><use href="#bay-house" x="455" y="405"/><use href="#bay-house" x="525" y="390"/><use href="#bay-house" x="600" y="410"/><use href="#bay-house" x="675" y="390"/><use href="#bay-house" x="745" y="415"/>
    </g>
-   <g class="map-woodland">
-    <path d="M760 75q25-35 50 0q28-28 48 10q30-18 46 18q-15 28-45 17q-28 25-53 2q-31 13-46-17z"/>
-    <path d="M280 535q25-30 47-3q28-23 45 12q-10 26-40 20q-26 20-48-4q-22 4-28-14z"/>
+   <g>
+    <use href="#bay-tree" x="315" y="105"/><use href="#bay-tree" x="350" y="90"/><use href="#bay-tree" x="385" y="105"/><use href="#bay-tree" x="815" y="130"/><use href="#bay-tree" x="850" y="145"/><use href="#bay-tree" x="890" y="120"/><use href="#bay-tree" x="310" y="545"/><use href="#bay-tree" x="350" y="570"/><use href="#bay-tree" x="390" y="550"/><use href="#bay-pine" x="915" y="370"/><use href="#bay-pine" x="880" y="400"/><use href="#bay-pine" x="930" y="430"/><use href="#bay-pine" x="320" y="440"/>
    </g>
-   <g class="map-tree-dots"><circle cx="790" cy="93" r="7"/><circle cx="825" cy="112" r="6"/><circle cx="856" cy="91" r="8"/><circle cx="885" cy="118" r="6"/><circle cx="316" cy="544" r="6"/><circle cx="345" cy="562" r="7"/><circle cx="370" cy="541" r="5"/></g>
-   <text x="55" y="315" class="map-svg-label map-water-label">ПОБЕРЕЖЬЕ</text>
-   <text x="505" y="112" class="map-svg-label">УИНДРОУЗ-БЕЙ</text>
-   <text x="300" y="160" class="map-svg-small">СЕВЕРНЫЕ УТЁСЫ</text>
-   <text x="720" y="610" class="map-svg-small">ПРИБРЕЖНЫЕ ДОРОГИ</text>
-   <text x="265" y="625" class="map-svg-small">АТЛАС МЕСТНОСТИ · УСЛОВНАЯ СХЕМА</text>
+   <g class="bay-church"><path d="M485 245h70v75h-70z" fill="#e7d9bb" stroke="#665a4c" stroke-width="3"/><path d="M475 248l45-40 45 40z" fill="#5b6561" stroke="#46524d" stroke-width="3"/><path d="M510 208v-48l10-20 10 20v48" fill="#e5d7b7" stroke="#665a4c" stroke-width="3"/><path d="M515 275h10v45h-10zM495 260h12v18h-12zM535 260h12v18h-12z" fill="#78928b" stroke="#f0e1c4" stroke-width="2"/></g>
+   <g class="bay-cemetery" fill="none" stroke="#887d68" stroke-width="3"><path d="M790 115v70M775 135h30M825 130v62M812 149h26M855 115v67M842 136h26M885 138v55M873 155h24"/><path d="M760 190h145" stroke="#a99a78" stroke-width="5"/></g>
+   <g class="bay-resort"><rect x="790" y="35" width="150" height="48" rx="4" fill="#d9c9a8" stroke="#766b58" stroke-width="3"/><path d="M780 35l85-30 85 30z" fill="#59645f" stroke="#45534e" stroke-width="3"/><rect x="805" y="45" width="120" height="28" fill="#eee0c4" stroke="#8c7c63" stroke-width="2"/><g fill="#78918b" stroke="#f3e5c9" stroke-width="2"><rect x="814" y="49" width="13" height="18"/><rect x="839" y="49" width="13" height="18"/><rect x="864" y="49" width="13" height="18"/><rect x="889" y="49" width="13" height="18"/></g><path d="M855 35V20h20v15" fill="#c7b18d" stroke="#766b58" stroke-width="2"/></g>
+   <g class="bay-garage"><rect x="770" y="340" width="105" height="55" fill="#b9a17f" stroke="#75634d" stroke-width="3"/><path d="M760 340l60-30 65 30z" fill="#59615c" stroke="#4b554f" stroke-width="3"/><rect x="790" y="355" width="30" height="40" fill="#7b8176" stroke="#5d5c4d" stroke-width="2"/><rect x="832" y="354" width="28" height="18" fill="#829a93"/></g>
+   <g class="bay-port"><path d="M400 535l180 30 55-18 20 18-58 28-200-30z" fill="#9b7d5d" stroke="#6b5b48" stroke-width="3"/><path d="M470 542v-75M540 552v-80M610 559v-60" stroke="#876d50" stroke-width="9"/><path d="M470 467l30 25h-30zM540 472l28 22h-28z" fill="#f2e5c8" stroke="#8c7b61" stroke-width="2"/></g>
+   <g class="bay-beach"><path d="M0 570Q70 530 135 560T270 570L270 650H0Z" fill="#e6d3a9" opacity=".9"/><path d="M5 590q55-22 105 0t105 0" fill="none" stroke="#f5ebd2" stroke-width="5"/></g>
+   <g class="bay-estate"><rect x="640" y="105" width="120" height="54" rx="3" fill="#d8c6a3" stroke="#6d604d" stroke-width="3"/><path d="M628 106l72-35 72 35z" fill="#515d59" stroke="#46524e" stroke-width="3"/><g fill="#78928b" stroke="#f2e2c5" stroke-width="2"><rect x="655" y="118" width="17" height="25"/><rect x="692" y="118" width="17" height="25"/><rect x="729" y="118" width="17" height="25"/></g></g>
+   <text x="60" y="320" fill="#e9e2c9" font-size="24" font-style="italic" letter-spacing="5">ЗАЛИВ</text>
+   <text x="455" y="625" fill="#6b684f" font-size="13" letter-spacing="4">УИНДРОУЗ-БЕЙ · ИЛЛЮСТРИРОВАННЫЙ АТЛАС</text>
   `;
  } else {
   svg.innerHTML = `
    <defs>
-    <linearGradient id="manor-meadow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d8b2"/><stop offset=".5" stop-color="#b9c49c"/><stop offset="1" stop-color="#a9b894"/></linearGradient>
-    <linearGradient id="manor-roof-wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8064"/><stop offset="1" stop-color="#665b4c"/></linearGradient>
-    <radialGradient id="manor-flower"><stop offset="0" stop-color="#f0d7b4"/><stop offset=".55" stop-color="#d4a9a0"/><stop offset="1" stop-color="#b27e83"/></radialGradient>
-    <pattern id="manor-paper-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#887b5d" stroke-width="1" opacity=".13"/></pattern>
-    <pattern id="manor-garden-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#71806a" stroke-width="1" opacity=".2"/></pattern>
+    <linearGradient id="estate-lawn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6d5aa"/><stop offset=".5" stop-color="#b7c398"/><stop offset="1" stop-color="#8fa17d"/></linearGradient>
+    <linearGradient id="estate-stone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8d7b8"/><stop offset="1" stop-color="#b69a79"/></linearGradient>
+    <linearGradient id="estate-roof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6c7772"/><stop offset="1" stop-color="#394943"/></linearGradient>
+    <pattern id="estate-grass" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M3 30l5-8m8 10l4-7m8 6l3-6" stroke="#718568" stroke-width="1" opacity=".35"/></pattern>
+    <g id="estate-tree"><circle r="22" fill="#6f8969" stroke="#4f6b55" stroke-width="3"/><circle cx="-7" cy="-7" r="9" fill="#a6b084" opacity=".75"/><circle cx="8" cy="5" r="7" fill="#879b70"/><path d="M0 18v12" stroke="#725e45" stroke-width="4"/></g>
+    <g id="estate-window"><rect width="19" height="29" rx="8" fill="#718d88" stroke="#f1e0c2" stroke-width="3"/><path d="M9.5 0v29M0 14h19" stroke="#e9d8b8" stroke-width="2"/></g>
    </defs>
-   <rect width="1000" height="650" fill="#e1d6b8"/>
-   <rect width="1000" height="650" fill="url(#manor-paper-grid)"/>
-   <path class="map-estate-boundary" d="M70 65Q480 35 920 65L950 570Q520 615 70 590Z"/>
-   <path class="map-manor-lawn" style="fill:url(#manor-meadow)" d="M110 100Q270 55 380 115T650 95Q850 90 895 220L900 480Q760 575 570 540T160 555Q95 400 110 100Z"/>
-   <path class="map-garden-bed" d="M130 125Q270 75 370 135T640 120Q830 115 870 225L875 455Q760 525 575 505T180 520Q125 390 130 125Z"/>
-   <path class="map-garden-path" d="M500 320C420 250 300 230 190 300S160 450 270 490 440 450 500 390"/>
-   <path class="map-garden-path" d="M540 320C660 250 780 250 840 330S800 470 680 500 560 440 540 390"/>
-   <path class="map-garden-path" d="M500 310L500 120M540 350L830 350M500 390L500 540"/>
-   <path class="map-garden-path" d="M185 165Q310 205 365 250M635 410Q735 465 835 485"/>
-   <g class="map-manor-trees"><circle cx="160" cy="170" r="22"/><circle cx="205" cy="145" r="17"/><circle cx="250" cy="170" r="20"/><circle cx="800" cy="150" r="23"/><circle cx="850" cy="190" r="17"/><circle cx="830" cy="470" r="22"/><circle cx="770" cy="510" r="18"/><circle cx="240" cy="480" r="20"/><circle cx="180" cy="440" r="16"/></g>
-   <rect class="map-building" x="380" y="230" width="260" height="170" rx="3"/>
-   <rect class="map-building-detail" x="405" y="250" width="210" height="130" rx="2"/>
-   <path class="map-house-roof" d="M380 230L510 170 640 230Z"/>
-   <path class="map-house-wing" d="M445 270H575V360H445Z"/>
-   <path class="map-house-door" d="M493 360V315Q510 290 527 315V360Z"/>
-   <rect class="map-guest-house" x="130" y="390" width="100" height="65" rx="2"/>
-   <g fill="url(#manor-flower)" stroke="#9e7b6d" stroke-width="1" opacity=".9"><circle cx="290" cy="145" r="7"/><circle cx="315" cy="155" r="6"/><circle cx="340" cy="145" r="7"/><circle cx="700" cy="160" r="7"/><circle cx="725" cy="172" r="6"/><circle cx="750" cy="160" r="7"/><circle cx="300" cy="500" r="7"/><circle cx="325" cy="510" r="6"/><circle cx="350" cy="500" r="7"/></g>
-   <g fill="none" stroke="#7b8d6d" stroke-width="2" opacity=".7"><path d="M270 130q38-20 78 0M680 145q38-20 78 0M280 485q38-20 78 0"/></g>
-   <path d="M710 390q30-18 60 0t60 0" fill="none" stroke="#e6f0df" stroke-width="3" opacity=".7"/>
-   <ellipse class="map-pool" cx="790" cy="395" rx="55" ry="30"/>
-   <text x="510" y="210" text-anchor="middle" class="map-svg-label">ГЛАВНЫЙ ДОМ</text>
-   <text x="510" y="345" text-anchor="middle" class="map-svg-small">ПОМЕСТЬЕ</text>
-   <text x="100" y="115" class="map-svg-small">УСЛОВНАЯ ГРАНИЦА ТЕРРИТОРИИ</text>
-   <text x="710" y="555" class="map-svg-small">СХЕМА · НЕ АРХИТЕКТУРНЫЙ ПЛАН</text>
+   <rect width="1000" height="650" fill="url(#estate-lawn)"/><rect width="1000" height="650" fill="url(#estate-grass)"/>
+   <path d="M0 0H1000V650H0Z" fill="none" stroke="#8d7b58" stroke-width="12" opacity=".55"/>
+   <path d="M60 75Q230 20 450 75T930 80L950 570Q720 625 500 570T70 575Z" fill="#9aab84" opacity=".35" stroke="#6f8569" stroke-width="4" stroke-dasharray="10 9"/>
+   <path d="M500 390C420 300 290 280 180 360S170 500 300 535 510 480 530 410M520 385C650 285 790 300 860 380S830 500 700 540" fill="none" stroke="#b99a70" stroke-width="25" opacity=".85"/><path d="M500 390C420 300 290 280 180 360S170 500 300 535 510 480 530 410M520 385C650 285 790 300 860 380S830 500 700 540" fill="none" stroke="#f0e3c7" stroke-width="4" stroke-dasharray="12 10"/>
+   <path d="M510 370V100M540 400V575M470 385H110M575 385H900" stroke="#d7c49c" stroke-width="12" opacity=".65"/>
+   <g opacity=".95"><use href="#estate-tree" x="110" y="130"/><use href="#estate-tree" x="165" y="105"/><use href="#estate-tree" x="220" y="130"/><use href="#estate-tree" x="800" y="120"/><use href="#estate-tree" x="860" y="150"/><use href="#estate-tree" x="900" y="205"/><use href="#estate-tree" x="120" y="490"/><use href="#estate-tree" x="175" y="535"/><use href="#estate-tree" x="840" y="525"/><use href="#estate-tree" x="900" y="485"/><use href="#estate-tree" x="735" y="85"/></g>
+   <g class="estate-main-house">
+    <rect x="315" y="220" width="370" height="190" rx="4" fill="url(#estate-stone)" stroke="#6e5d49" stroke-width="6"/>
+    <rect x="350" y="250" width="300" height="140" fill="#d9c6a4" stroke="#8c7557" stroke-width="3"/>
+    <path d="M295 225L375 150 455 225ZM430 225L500 130 575 225ZM555 225L635 155 710 225Z" fill="url(#estate-roof)" stroke="#3f514a" stroke-width="5"/>
+    <path d="M365 158l10-25 10 25M490 140l10-32 10 32M625 165l10-26 10 26" fill="#8d8a78" stroke="#6c5a48" stroke-width="4"/>
+    <path d="M480 390V325Q500 295 520 325V390Z" fill="#705b47" stroke="#e9d8b8" stroke-width="4"/>
+    <g><use href="#estate-window" x="365" y="270"/><use href="#estate-window" x="410" y="270"/><use href="#estate-window" x="555" y="270"/><use href="#estate-window" x="600" y="270"/><use href="#estate-window" x="365" y="330"/><use href="#estate-window" x="420" y="330"/><use href="#estate-window" x="550" y="330"/><use href="#estate-window" x="605" y="330"/></g>
+    <path d="M450 410H550L570 430H430Z" fill="#a78b69" stroke="#745f49" stroke-width="3"/>
+    <path d="M390 220v-28h28v28M585 220v-28h28v28" fill="#7a8178" stroke="#4d5c53" stroke-width="3"/>
+   </g>
+   <g class="estate-terrace"><path d="M345 420H655L700 465H300Z" fill="#c7b28d" stroke="#8d7758" stroke-width="4"/><path d="M330 430H670M350 447H650" stroke="#8b7557" stroke-width="3"/><path d="M365 420v30M635 420v30" stroke="#f0e2c4" stroke-width="5"/></g>
+   <g class="estate-pool"><rect x="735" y="365" width="155" height="82" rx="14" fill="#d6c6a5" stroke="#79694e" stroke-width="6"/><rect x="748" y="377" width="129" height="58" rx="10" fill="#6fa3a0" stroke="#e6ddc4" stroke-width="4"/><path d="M760 395q20-10 40 0t40 0t25 0" fill="none" stroke="#d9eee0" stroke-width="3" opacity=".8"/></g>
+   <g class="estate-guest-house"><rect x="105" y="345" width="125" height="92" fill="url(#estate-stone)" stroke="#6e5d49" stroke-width="4"/><path d="M92 347l75-55 76 55z" fill="url(#estate-roof)" stroke="#43534d" stroke-width="4"/><use href="#estate-window" x="125" y="365"/><use href="#estate-window" x="185" y="365"/></g>
+   <g class="estate-library"><rect x="730" y="125" width="145" height="100" fill="#d6c3a2" stroke="#71604b" stroke-width="4"/><path d="M715 128l88-50 88 50z" fill="url(#estate-roof)" stroke="#43534d" stroke-width="4"/><use href="#estate-window" x="750" y="155"/><use href="#estate-window" x="795" y="155"/><use href="#estate-window" x="840" y="155"/></g>
+   <g class="estate-gardens"><path d="M270 100H420V160H270ZM580 480H730V545H580ZM260 480H390V540H260Z" fill="#8b9b70" stroke="#687d5c" stroke-width="5"/><path d="M280 115H410V145H280ZM595 495H715V530H595ZM275 495H375V525H275Z" fill="#d5b99b" stroke="#9c7d68" stroke-width="2"/><g fill="#c88f91"><circle cx="292" cy="130" r="5"/><circle cx="320" cy="130" r="5"/><circle cx="348" cy="130" r="5"/><circle cx="610" cy="510" r="5"/><circle cx="640" cy="510" r="5"/><circle cx="670" cy="510" r="5"/></g></g>
+   <g class="estate-flowers" fill="#c88e91" stroke="#f0d7bc" stroke-width="2"><circle cx="290" cy="210" r="8"/><circle cx="270" cy="225" r="7"/><circle cx="710" cy="250" r="8"/><circle cx="730" cy="265" r="7"/><circle cx="300" cy="455" r="8"/><circle cx="700" cy="465" r="8"/><circle cx="770" cy="340" r="7"/></g>
+   <text x="500" y="95" text-anchor="middle" fill="#59674f" font-size="22" letter-spacing="5">ПОМЕСТЬЕ ФЭЙРЧАЙЛДОВ</text>
+   <text x="500" y="610" text-anchor="middle" fill="#6c684e" font-size="13" letter-spacing="4">САДЫ · ДОРОЖКИ · ГЛАВНЫЙ ДОМ</text>
   `;
  }
  surface.appendChild(svg);
