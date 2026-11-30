@@ -1805,3 +1805,54 @@
  .clue-board-surface{width:100%}
  .clue-evidence-detail{position:relative;top:auto;width:100%;margin:0;scroll-margin-top:18px}
 }
+
+
+/* Mobile clue board: compact evidence grid and a readable detail sheet */
+@media(max-width:760px){
+ .clue-board-shell{gap:12px}
+ .clue-board-topline{padding-bottom:10px}
+ .clue-board-caption h3{font-size:25px}
+ .clue-board-caption p{font-size:11px;max-width:240px}
+ .clue-board-surface{padding:12px 10px 10px;border-width:6px}
+ .clue-board-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px 8px;
+  padding:26px 0 12px;
+ }
+ .clue-evidence-card{min-height:112px;padding:12px 8px 9px}
+ .clue-evidence-card:before{width:26px;left:calc(50% - 13px);height:11px;top:-6px}
+ .clue-evidence-pin{width:7px;height:7px;top:7px;right:7px}
+ .clue-evidence-meta{display:block;margin:6px 0 7px;padding-bottom:5px;font-size:6px;line-height:1.35}
+ .clue-evidence-episode{display:block;margin-top:2px}
+ .clue-evidence-name{font-size:14px;line-height:1.08;margin-bottom:5px;overflow-wrap:anywhere}
+ .clue-evidence-type{font-size:10px}
+ .clue-evidence-open{font-size:6px;margin-top:7px;letter-spacing:.07em}
+ .clue-board-stamp{width:38px;height:38px;right:7px;top:7px}
+ .clue-board-stamp span{font-size:11px}
+ .clue-board-stamp small{font-size:5px}
+ .clue-board-note{font-size:10px;padding-top:7px}
+ .clue-evidence-detail{display:none}
+ .clue-evidence-detail.mobile-open{
+  display:block;
+  position:fixed;
+  z-index:10050;
+  left:12px;right:12px;bottom:12px;
+  width:auto;max-width:none;
+  max-height:min(72vh,620px);
+  overflow-y:auto;
+  margin:0;
+  padding:22px 18px 18px;
+  box-shadow:0 0 0 100vmax #101914b8,0 12px 38px #0009;
+ }
+ .clue-evidence-detail:before{left:28px}
+ .clue-evidence-detail-close{
+  display:block;margin-left:auto;padding:5px 10px;
+  border:1px solid #9c875d;background:#e4d7b9;color:#46503e;
+  font:9px Manrope;letter-spacing:.08em;cursor:pointer;
+ }
+ .clue-evidence-detail-head{margin-top:10px}
+ .clue-evidence-detail h3{font-size:27px}
+ .clue-evidence-description{font-size:12px;line-height:1.7}
+ .clue-evidence-detail:after{display:none}
+}
+@media(min-width:761px){.clue-evidence-detail-close{display:none}}
