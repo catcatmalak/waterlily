@@ -1,0 +1,226 @@
+[
+  {
+    "source": "word/media/image1.jpeg",
+    "file": "portrait-01.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 132642
+  },
+  {
+    "source": "word/media/image2.jpeg",
+    "file": "portrait-02.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 104268
+  },
+  {
+    "source": "word/media/image3.jpeg",
+    "file": "portrait-03.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 150672
+  },
+  {
+    "source": "word/media/image4.jpeg",
+    "file": "portrait-04.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 116772
+  },
+  {
+    "source": "word/media/image5.jpeg",
+    "file": "portrait-05.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 121520
+  },
+  {
+    "source": "word/media/image6.jpeg",
+    "file": "portrait-06.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 102150
+  },
+  {
+    "source": "word/media/image7.jpeg",
+    "file": "portrait-07.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 94480
+  },
+  {
+    "source": "word/media/image8.jpeg",
+    "file": "portrait-08.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 79642
+  },
+  {
+    "source": "word/media/image9.jpeg",
+    "file": "portrait-09.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 99808
+  },
+  {
+    "source": "word/media/image10.jpeg",
+    "file": "portrait-10.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 111756
+  },
+  {
+    "source": "word/media/image11.jpeg",
+    "file": "portrait-11.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 105706
+  },
+  {
+    "source": "word/media/image12.jpeg",
+    "file": "portrait-12.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 95984
+  },
+  {
+    "source": "word/media/image13.jpeg",
+    "file": "portrait-13.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 156112
+  },
+  {
+    "source": "word/media/image14.jpeg",
+    "file": "portrait-14.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 72234
+  },
+  {
+    "source": "word/media/image15.jpeg",
+    "file": "portrait-15.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 101476
+  },
+  {
+    "source": "word/media/image16.jpeg",
+    "file": "portrait-16.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 118246
+  },
+  {
+    "source": "word/media/image17.jpeg",
+    "file": "portrait-17.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 97704
+  },
+  {
+    "source": "word/media/image18.jpeg",
+    "file": "portrait-18.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 138304
+  },
+  {
+    "source": "word/media/image19.jpeg",
+    "file": "portrait-19.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 66854
+  },
+  {
+    "source": "word/media/image20.jpeg",
+    "file": "portrait-20.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 104260
+  },
+  {
+    "source": "word/media/image21.jpeg",
+    "file": "portrait-21.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 118888
+  },
+  {
+    "source": "word/media/image22.jpeg",
+    "file": "portrait-22.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 131836
+  },
+  {
+    "source": "word/media/image23.jpeg",
+    "file": "portrait-23.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 142324
+  },
+  {
+    "source": "word/media/image24.jpeg",
+    "file": "portrait-24.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 116912
+  },
+  {
+    "source": "word/media/image25.jpeg",
+    "file": "portrait-25.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 115442
+  },
+  {
+    "source": "word/media/image26.jpeg",
+    "file": "portrait-26.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 62748
+  },
+  {
+    "source": "word/media/image27.jpeg",
+    "file": "portrait-27.webp",
+    "original_px": "280x280",
+    "output_px": "1120x1120",
+    "bytes": 154638
+  },
+  {
+    "source": "word/media/image28.jpeg",
+    "file": "portrait-28.webp",
+    "original_px": "280x281",
+    "output_px": "1120x1124",
+    "bytes": 134812
+  },
+  {
+    "source": "word/media/image29.jpeg",
+    "file": "portrait-29.webp",
+    "original_px": "214x499",
+    "output_px": "856x1996",
+    "bytes": 207062
+  },
+  {
+    "source": "word/media/image30.jpeg",
+    "file": "portrait-30.webp",
+    "original_px": "214x499",
+    "output_px": "856x1996",
+    "bytes": 208638
+  },
+  {
+    "source": "word/media/image31.jpeg",
+    "file": "portrait-31.webp",
+    "original_px": "490x1143",
+    "output_px": "1960x4572",
+    "bytes": 1051050
+  },
+  {
+    "source": "word/media/image32.jpeg",
+    "file": "portrait-32.webp",
+    "original_px": "214x499",
+    "output_px": "856x1996",
+    "bytes": 210876
+  }
+]
