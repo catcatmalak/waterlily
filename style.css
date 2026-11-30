@@ -1058,3 +1058,47 @@
 @media(max-width:600px){
  .story-line-chapter{margin-left:10px;padding:12px 8px 15px 22px}
 }
+
+
+/* История дела: карточки глав повторяют геометрию хронологии */
+.story-line-details{display:grid;gap:14px;border:0;padding:14px 0 0;margin-top:12px}
+.story-line-chapter.timeline-card{
+ position:relative;
+ width:min(100%,980px);
+ margin:0;
+ padding:22px 26px 22px 62px;
+ background:linear-gradient(110deg,#202e2b,#182320);
+ border:1px solid #b9ad8b44;
+ border-left:2px solid #bca56e;
+ box-shadow:none;
+}
+.story-line-chapter.timeline-card:before{
+ content:"";
+ position:absolute;
+ left:-33px;
+ top:30px;
+ width:11px;height:11px;
+ border:2px solid #d4c18b;
+ border-radius:50%;
+ background:#17221f;
+ box-shadow:0 0 0 5px #b9ad8b18;
+}
+.story-line-chapter.timeline-card .timeline-index{
+ position:absolute;
+ left:18px;top:23px;
+ color:#d4c18b;
+ font:600 11px Manrope,sans-serif;
+ letter-spacing:.08em;
+}
+.story-line-chapter.timeline-card h3{
+ margin:8px 0;
+ font:28px 'Cormorant Garamond',Georgia,serif;
+ color:#f0e6cf!important;
+}
+.story-line-chapter.timeline-card p{max-width:780px;color:#bdc8bc!important;line-height:1.7}
+.story-line-chapter.timeline-card>.tag{color:#e0c987!important}
+@media(max-width:760px){
+ .story-line-chapter.timeline-card{padding:20px 18px 20px 48px}
+ .story-line-chapter.timeline-card:before{left:-27px}
+ .story-line-chapter.timeline-card .timeline-index{left:12px;top:21px}
+}
