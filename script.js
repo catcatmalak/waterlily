@@ -68,12 +68,11 @@ function renderStory(){
  const root=document.getElementById("story-container");if(!root)return;
  const episode=getSelectedEpisode(),lines=(window.storyLinesData||[]).filter(x=>Number(x.revealEpisode)<=episode);
  root.innerHTML="";if(!lines.length){root.textContent="Пока нет доступных сюжетных линий.";return;}
- root.appendChild(createElement("p","story-slider-note","История персонажей: их прошлое, отношения, конфликты и перемены. Подробности открываются по мере прохождения серий."));
  lines.forEach(line=>{
   const card=createElement("article","story-line-card");card.appendChild(createElement("span","tag",line.category));card.appendChild(createElement("h3","",line.title));card.appendChild(createElement("p","story-line-summary",line.summary));
   const btn=createElement("button","story-expand-button","Развернуть историю");btn.type="button";btn.setAttribute("aria-expanded","false");
   const details=createElement("div","story-line-details");details.hidden=true;
-  (line.chapters||[]).filter(ch=>Number(ch.episode)<=episode).forEach(ch=>{const part=createElement("section","story-line-chapter");part.appendChild(createElement("span","tag","Серия "+ch.episode));part.appendChild(createElement("h4","",ch.title));part.appendChild(createElement("p","",ch.text));details.appendChild(part);});
+  (line.chapters||[]).filter(ch=>Number(ch.episode)<=episode).forEach((ch,index)=>{const part=createElement("section","story-line-chapter");part.appendChild(createElement("span","story-chapter-index",String(index+1).padStart(2,"0")));part.appendChild(createElement("span","tag","Серия "+ch.episode));part.appendChild(createElement("h4","",ch.title));part.appendChild(createElement("p","",ch.text));details.appendChild(part);});
   btn.addEventListener("click",()=>{const opening=details.hidden;details.hidden=!opening;btn.textContent=opening?"Свернуть историю":"Развернуть историю";btn.setAttribute("aria-expanded",String(opening));});
   card.append(btn,details);root.appendChild(card);
  });
@@ -82,7 +81,7 @@ function renderTimeline() {
 const timelineContainer = document.getElementById("timeline-container");
 if (!timelineContainer) return;
 const selectedEpisode = getSelectedEpisode();
-const investigationIds=new Set(["past-04","past-08","past-11","past-12","now-04","now-09","now-10","now-11","now-12","now-17","now-18","now-20","now-25","now-26","now-27","now-31","now-32","now-33","now-34","now-35","now-36","now-38","now-40","now-41","now-42","now-44","now-45","now-46","now-47","now-48","now-49","now-53","now-54","now-60","now-63","now-64","now-65","now-66","now-69","now-70","now-72","open-01","open-02","open-03","open-07","open-08"]);
+const investigationIds=new Set(["now-04","now-09","now-10","now-11","now-12","now-17","now-18","now-20","now-25","now-26","now-27","now-31","now-32","now-33","now-34","now-35","now-36","now-38","now-40","now-41","now-42","now-44","now-45","now-46","now-47","now-48","now-49","now-53","now-54","now-60","now-63","now-64","now-65","now-66","now-69","now-70","now-72","open-01","open-02","open-03","open-07","open-08"]);
 const events=(window.timelineData||[]).filter(event=>investigationIds.has(event.id)&&Number(event.revealEpisode)<=selectedEpisode);
 timelineContainer.innerHTML = "";
 if (!events.length) {timelineContainer.textContent = "Пока нет доступных событий.";return;}
