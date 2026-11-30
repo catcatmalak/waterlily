@@ -606,6 +606,20 @@ function renderLocationMap() {
    <g class="bay-port"><path d="M400 535l180 30 55-18 20 18-58 28-200-30z" fill="#9b7d5d" stroke="#6b5b48" stroke-width="3"/><path d="M470 542v-75M540 552v-80M610 559v-60" stroke="#876d50" stroke-width="9"/><path d="M470 467l30 25h-30zM540 472l28 22h-28z" fill="#f2e5c8" stroke="#8c7b61" stroke-width="2"/></g>
    <g class="bay-beach"><path d="M0 570Q70 530 135 560T270 570L270 650H0Z" fill="#e6d3a9" opacity=".9"/><path d="M5 590q55-22 105 0t105 0" fill="none" stroke="#f5ebd2" stroke-width="5"/></g>
    <g class="bay-estate"><rect x="640" y="105" width="120" height="54" rx="3" fill="#d8c6a3" stroke="#6d604d" stroke-width="3"/><path d="M628 106l72-35 72 35z" fill="#515d59" stroke="#46524e" stroke-width="3"/><g fill="#78928b" stroke="#f2e2c5" stroke-width="2"><rect x="655" y="118" width="17" height="25"/><rect x="692" y="118" width="17" height="25"/><rect x="729" y="118" width="17" height="25"/></g></g>
+   <defs>
+    <linearGradient id="bay-evening" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142d32" stop-opacity=".16"/><stop offset=".48" stop-color="#273b39" stop-opacity=".02"/><stop offset="1" stop-color="#172b2a" stop-opacity=".25"/></linearGradient>
+    <linearGradient id="bay-mist" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e4e6d2" stop-opacity="0"/><stop offset=".48" stop-color="#e4e6d2" stop-opacity=".55"/><stop offset="1" stop-color="#e4e6d2" stop-opacity="0"/></linearGradient>
+    <pattern id="bay-contours" width="180" height="130" patternUnits="userSpaceOnUse"><path d="M-20 45Q25 5 78 34T180 22M-30 65Q25 25 80 54T190 42M-20 88Q25 48 78 77T180 65M-10 110Q35 70 88 99T190 87" fill="none" stroke="#586d59" stroke-width="1.2" opacity=".23"/></pattern>
+    <filter id="bay-grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="23"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .40 0 0 0 0 .29 0 0 0 .16 0"/></filter>
+   </defs>
+   <rect width="1000" height="650" fill="url(#bay-contours)" opacity=".55"/>
+   <path d="M-40 145Q100 110 250 155T540 150M-50 170Q110 135 260 180T550 175M-30 470Q120 430 280 475T560 470" fill="none" stroke="#f3e8cd" stroke-width="18" opacity=".13"/>
+   <path d="M-30 115Q110 80 260 125T550 120M-30 135Q110 100 260 145T550 140" fill="none" stroke="url(#bay-mist)" stroke-width="22" opacity=".7"/>
+   <path d="M280 35Q450 5 610 42T970 30M295 55Q460 25 620 62T980 50M290 600Q460 565 640 605T990 590" fill="none" stroke="#e8e0c7" stroke-width="1.5" stroke-dasharray="2 8" opacity=".42"/>
+   <rect width="1000" height="650" fill="url(#bay-evening)"/>
+   <rect width="1000" height="650" filter="url(#bay-grain)" opacity=".24"/>
+   <g fill="none" stroke="#eee3c9" stroke-width="2" opacity=".58"><path d="M18 18h42M18 18v42M982 18h-42M982 18v42M18 632h42M18 632v-42M982 632h-42M982 632v-42"/></g>
+   <g fill="#4d6257" opacity=".55"><circle cx="300" cy="70" r="2"/><circle cx="320" cy="70" r="2"/><circle cx="340" cy="70" r="2"/><circle cx="360" cy="70" r="2"/><circle cx="380" cy="70" r="2"/></g>
   `;
  } else {
   svg.innerHTML = `
@@ -639,6 +653,19 @@ function renderLocationMap() {
    <g class="estate-library"><rect x="730" y="125" width="145" height="100" fill="#d6c3a2" stroke="#71604b" stroke-width="4"/><path d="M715 128l88-50 88 50z" fill="url(#estate-roof)" stroke="#43534d" stroke-width="4"/><use href="#estate-window" x="750" y="155"/><use href="#estate-window" x="795" y="155"/><use href="#estate-window" x="840" y="155"/></g>
    <g class="estate-gardens"><path d="M270 100H420V160H270ZM580 480H730V545H580ZM260 480H390V540H260Z" fill="#8b9b70" stroke="#687d5c" stroke-width="5"/><path d="M280 115H410V145H280ZM595 495H715V530H595ZM275 495H375V525H275Z" fill="#d5b99b" stroke="#9c7d68" stroke-width="2"/><g fill="#c88f91"><circle cx="292" cy="130" r="5"/><circle cx="320" cy="130" r="5"/><circle cx="348" cy="130" r="5"/><circle cx="610" cy="510" r="5"/><circle cx="640" cy="510" r="5"/><circle cx="670" cy="510" r="5"/></g></g>
    <g class="estate-flowers" fill="#c88e91" stroke="#f0d7bc" stroke-width="2"><circle cx="290" cy="210" r="8"/><circle cx="270" cy="225" r="7"/><circle cx="710" cy="250" r="8"/><circle cx="730" cy="265" r="7"/><circle cx="300" cy="455" r="8"/><circle cx="700" cy="465" r="8"/><circle cx="770" cy="340" r="7"/></g>
+   <defs>
+    <radialGradient id="estate-dusk" cx="50%" cy="35%" r="75%"><stop stop-color="#f0d9aa" stop-opacity=".12"/><stop offset=".55" stop-color="#34483c" stop-opacity=".04"/><stop offset="1" stop-color="#17231f" stop-opacity=".38"/></radialGradient>
+    <linearGradient id="estate-haze" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6dfc6" stop-opacity="0"/><stop offset=".5" stop-color="#e6dfc6" stop-opacity=".22"/><stop offset="1" stop-color="#e6dfc6" stop-opacity="0"/></linearGradient>
+    <pattern id="estate-plan-lines" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M0 18Q24 4 46 18T90 18M0 42Q24 28 46 42T90 42M0 66Q24 52 46 66T90 66" fill="none" stroke="#4d6852" stroke-width="1" opacity=".18"/></pattern>
+    <filter id="estate-paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .13 0"/></filter>
+   </defs>
+   <rect width="1000" height="650" fill="url(#estate-plan-lines)" opacity=".7"/>
+   <path d="M70 95Q220 35 360 95T650 95M55 120Q210 60 355 120T650 120M650 555Q800 500 950 555" fill="none" stroke="#e8d8b8" stroke-width="2" opacity=".3"/>
+   <path d="M40 280Q160 230 280 280T520 280M500 580Q670 530 950 580" fill="none" stroke="url(#estate-haze)" stroke-width="30" opacity=".7"/>
+   <rect width="1000" height="650" fill="url(#estate-dusk)"/>
+   <rect width="1000" height="650" filter="url(#estate-paper-grain)" opacity=".22"/>
+   <g fill="#e9c98b" opacity=".55"><circle cx="374" cy="282" r="5"/><circle cx="419" cy="282" r="5"/><circle cx="564" cy="282" r="5"/><circle cx="609" cy="282" r="5"/><circle cx="374" cy="342" r="4"/><circle cx="424" cy="342" r="4"/><circle cx="559" cy="342" r="4"/><circle cx="614" cy="342" r="4"/></g>
+   <g fill="none" stroke="#eee0bf" stroke-width="2" opacity=".48"><path d="M18 18h42M18 18v42M982 18h-42M982 18v42M18 632h42M18 632v-42M982 632h-42M982 632v-42"/></g>
   `;
  }
  const mapTitle = createElement("div","location-map-heading");
