@@ -990,3 +990,16 @@
 .location-map-footer{background:#eee2c6e8;border-color:#9c875d;color:#5a5d46}
 .location-map-sidebar{background:linear-gradient(145deg,#28382f,#182620);border-color:#bca77677}
 .location-map-detail{background:linear-gradient(145deg,#192922,#24352b);border-color:#b9a77d66}
+
+/* История дела: сюжетные линии персонажей */
+.story-layout{display:grid;grid-template-columns:1fr;gap:18px}
+.story-line-card{padding:22px 24px;border:1px solid rgba(185,143,145,.35);background:rgba(22,39,39,.72);box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.story-line-card>h3{margin:8px 0 10px;font-family:Georgia,serif;font-size:clamp(21px,2.4vw,29px);font-weight:500}
+.story-line-summary{max-width:900px;line-height:1.75;color:var(--paper,#e5d5be)}
+.story-line-card>.story-expand-button{margin-top:12px}
+.story-line-details{margin-top:16px;border-top:1px solid rgba(185,143,145,.28);padding-top:10px}
+.story-line-chapter{padding:13px 0;border-bottom:1px solid rgba(185,143,145,.18)}
+.story-line-chapter h4{margin:7px 0;font-family:Georgia,serif;font-size:19px;font-weight:500}
+.story-line-chapter p{line-height:1.7;margin:5px 0 0}
+.story-line-chapter .tag{font-size:10px}
+@media(max-width:600px){.story-line-card{padding:16px 14px}.story-line-card>h3{font-size:22px}}
