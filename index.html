@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Водяная Лилия — Досье расследования</title>
-<link rel="stylesheet" href="style.css?v=20261130bg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261130bh"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body><header class="archive-topline"><b>WATER LILY / PRIVATE ARCHIVE</b><span>ДЕЛО № WL—023 · УИНДРОУЗ-БЕЙ</span><button class="archive-dossier-link" type="button" data-tab="dossier">Личное досье</button><span>ДОСТУПНО ДЛЯ ЧИТАТЕЛЕЙ</span></header>
 <nav class="main-nav">
@@ -136,9 +136,11 @@
 </p>
 <div id="documents-container" class="grid"></div>
 </section>
-<section id="clue-map" class="panel map-placeholder">
+<section id="clue-map" class="panel clue-map-panel">
 <button class="map-back" type="button" data-back-to-materials>← Назад к материалам расследования</button>
 <h2>Карта улик</h2>
+<p class="intro">Материалы, обнаруженные в ходе расследования. Открывай карточки, чтобы изучить обстоятельства находки, статус и связанные имена.</p>
+<div id="clue-map-root" class="clue-map-root" aria-live="polite"></div>
 </section>
 <section id="locations-map" class="panel location-map-panel">
 <button class="map-back" type="button" data-back-to-materials>← Назад к материалам расследования</button>
@@ -175,7 +177,7 @@
 <script src="data/theories.js?v=20261130t"></script>
 <script src="data/documents.js?v=20261130t"></script>
 <script src="data/locations.js?v=20261130a"></script>
-<script src="script.js?v=20261130bb"></script>
+<script src="script.js?v=20261130bh"></script>
 </main>
 </body>
 </html>
