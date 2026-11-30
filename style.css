@@ -21,7 +21,7 @@
 
 /* Портреты в карточках персонажей */
 .people-card{overflow:hidden}
-.people-portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;margin:0 0 18px;border:1px solid var(--line);filter:saturate(.82) contrast(.96)}
+.people-portrait{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:center;margin:0 0 18px;border:1px solid var(--line);filter:none;background:#101817}
 
 
 /* Модальное окно содержания серии: поверх страницы, а не в потоке документа */
