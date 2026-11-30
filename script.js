@@ -82,7 +82,8 @@ function renderTimeline() {
 const timelineContainer = document.getElementById("timeline-container");
 if (!timelineContainer) return;
 const selectedEpisode = getSelectedEpisode();
-const investigationIds=new Set(["past-04","past-08","past-11","past-12","now-04","now-09","now-10","now-11","now-12","now-17","now-18","now-20","now-25","now-26","now-27","now-31","now-32","now-33","now-34","now-35","now-36","now-38","now-40","now-41","now-42","now-44","now-45","now-46","now-47","now-48","now-49","now-53","now-54","now-60","now-63","now-64","now-65","now-66","now-69","now-70","now-72","open-01","open-02","open-03","open-07","open-08"]);\nconst events=(window.timelineData||[]).filter(event=>investigationIds.has(event.id)&&Number(event.revealEpisode)<=selectedEpisode);
+const investigationIds=new Set(["past-04","past-08","past-11","past-12","now-04","now-09","now-10","now-11","now-12","now-17","now-18","now-20","now-25","now-26","now-27","now-31","now-32","now-33","now-34","now-35","now-36","now-38","now-40","now-41","now-42","now-44","now-45","now-46","now-47","now-48","now-49","now-53","now-54","now-60","now-63","now-64","now-65","now-66","now-69","now-70","now-72","open-01","open-02","open-03","open-07","open-08]);
+const events=(window.timelineData||[]).filter(event=>investigationIds.has(event.id)&&Number(event.revealEpisode)<=selectedEpisode);
 timelineContainer.innerHTML = "";
 if (!events.length) {timelineContainer.textContent = "Пока нет доступных событий.";return;}
 const groups = [
