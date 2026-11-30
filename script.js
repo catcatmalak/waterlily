@@ -606,8 +606,6 @@ function renderLocationMap() {
    <g class="bay-port"><path d="M400 535l180 30 55-18 20 18-58 28-200-30z" fill="#9b7d5d" stroke="#6b5b48" stroke-width="3"/><path d="M470 542v-75M540 552v-80M610 559v-60" stroke="#876d50" stroke-width="9"/><path d="M470 467l30 25h-30zM540 472l28 22h-28z" fill="#f2e5c8" stroke="#8c7b61" stroke-width="2"/></g>
    <g class="bay-beach"><path d="M0 570Q70 530 135 560T270 570L270 650H0Z" fill="#e6d3a9" opacity=".9"/><path d="M5 590q55-22 105 0t105 0" fill="none" stroke="#f5ebd2" stroke-width="5"/></g>
    <g class="bay-estate"><rect x="640" y="105" width="120" height="54" rx="3" fill="#d8c6a3" stroke="#6d604d" stroke-width="3"/><path d="M628 106l72-35 72 35z" fill="#515d59" stroke="#46524e" stroke-width="3"/><g fill="#78928b" stroke="#f2e2c5" stroke-width="2"><rect x="655" y="118" width="17" height="25"/><rect x="692" y="118" width="17" height="25"/><rect x="729" y="118" width="17" height="25"/></g></g>
-   <text x="60" y="320" fill="#e9e2c9" font-size="24" font-style="italic" letter-spacing="5">ЗАЛИВ</text>
-   <text x="455" y="625" fill="#6b684f" font-size="13" letter-spacing="4">УИНДРОУЗ-БЕЙ · ИЛЛЮСТРИРОВАННЫЙ АТЛАС</text>
   `;
  } else {
   svg.innerHTML = `
@@ -641,14 +639,12 @@ function renderLocationMap() {
    <g class="estate-library"><rect x="730" y="125" width="145" height="100" fill="#d6c3a2" stroke="#71604b" stroke-width="4"/><path d="M715 128l88-50 88 50z" fill="url(#estate-roof)" stroke="#43534d" stroke-width="4"/><use href="#estate-window" x="750" y="155"/><use href="#estate-window" x="795" y="155"/><use href="#estate-window" x="840" y="155"/></g>
    <g class="estate-gardens"><path d="M270 100H420V160H270ZM580 480H730V545H580ZM260 480H390V540H260Z" fill="#8b9b70" stroke="#687d5c" stroke-width="5"/><path d="M280 115H410V145H280ZM595 495H715V530H595ZM275 495H375V525H275Z" fill="#d5b99b" stroke="#9c7d68" stroke-width="2"/><g fill="#c88f91"><circle cx="292" cy="130" r="5"/><circle cx="320" cy="130" r="5"/><circle cx="348" cy="130" r="5"/><circle cx="610" cy="510" r="5"/><circle cx="640" cy="510" r="5"/><circle cx="670" cy="510" r="5"/></g></g>
    <g class="estate-flowers" fill="#c88e91" stroke="#f0d7bc" stroke-width="2"><circle cx="290" cy="210" r="8"/><circle cx="270" cy="225" r="7"/><circle cx="710" cy="250" r="8"/><circle cx="730" cy="265" r="7"/><circle cx="300" cy="455" r="8"/><circle cx="700" cy="465" r="8"/><circle cx="770" cy="340" r="7"/></g>
-   <text x="500" y="95" text-anchor="middle" fill="#59674f" font-size="22" letter-spacing="5">ПОМЕСТЬЕ ФЭЙРЧАЙЛДОВ</text>
-   <text x="500" y="610" text-anchor="middle" fill="#6c684e" font-size="13" letter-spacing="4">САДЫ · ДОРОЖКИ · ГЛАВНЫЙ ДОМ</text>
   `;
  }
- surface.appendChild(svg);
  const mapTitle = createElement("div","location-map-heading");
  mapTitle.append(createElement("strong","",mapData.title),createElement("span","",mapData.subtitle));
- surface.appendChild(mapTitle);
+ visual.appendChild(mapTitle);
+ surface.appendChild(svg);
  available.forEach((item,index) => {
   const pin = createElement("button","location-map-pin" + (item.id === selectedLocationId ? " selected" : ""),String(index+1).padStart(2,"0"));
   pin.type = "button";
@@ -659,9 +655,9 @@ function renderLocationMap() {
   pin.addEventListener("click",() => {selectedLocationId = item.id;renderLocationMap();syncPageState("locations-map");});
   surface.appendChild(pin);
  });
- const mapFooter = createElement("div","location-map-footer","ОТМЕТКИ ПОЯВЛЯЮТСЯ ПО МЕРЕ ОТКРЫТИЯ СЕРИЙ");
- surface.appendChild(mapFooter);
  visual.appendChild(surface);
+ const mapFooter = createElement("div","location-map-footer","НОВЫЕ ОТМЕТКИ ОТКРЫВАЮТСЯ ПО МЕРЕ ПРОХОЖДЕНИЯ СЕРИЙ");
+ visual.appendChild(mapFooter);
  visual.appendChild(createElement("p","location-map-note",mapData.note));
  const sidebar = createElement("aside","location-map-sidebar");
  sidebar.appendChild(createElement("h3","","Места на карте"));
