@@ -1347,19 +1347,19 @@
  width:38px;
  height:38px;
  border:1px solid #f1e2bd;
- border-radius:50% 50% 50% 4px;
+ border-radius:50%;
  background:linear-gradient(145deg,#536c59,#263f35);
  color:#f2e4c3;
  box-shadow:0 3px 9px #302c1f88,inset 0 0 0 3px #263f35,inset 0 0 0 4px #c9b37d;
- transform:translate(-50%,-50%) rotate(-45deg);
+ transform:translate(-50%,-50%);
  font:700 9px Manrope,sans-serif;
 }
-.location-map-pin::first-line{transform:rotate(45deg)}
+.location-map-pin:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid #f1e2bd;border-bottom:1px solid #f1e2bd;transform:translateX(-50%) rotate(45deg);z-index:-1}
 .location-map-pin:hover,.location-map-pin.selected{
  background:linear-gradient(145deg,#f0e3c3,#c7a96d);
  color:#34443a;
  border-color:#fff1cf;
- transform:translate(-50%,-50%) rotate(-45deg) scale(1.18);
+ transform:translate(-50%,-50%) scale(1.18);
  box-shadow:0 0 0 5px #d4c39455,0 0 18px #f0d99a99,inset 0 0 0 3px #e8d8b5;
 }
 .location-map-footer{
