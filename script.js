@@ -436,58 +436,150 @@ function renderDossier() {
 const container = document.getElementById("reader-dossier");
 if (!container) return;
 const episode = getSelectedEpisode();
-const level = episode <= 7 ? "Светлая зона" : episode <= 15 ? "Глубокая вода" : "Запертая библиотека";
 const polls = theoriesData.polls || [];
-const completed = polls.filter(item => localStorage.getItem("waterlily-poll-"+item.id) !== null).length;
-container.innerHTML = "";
-container.appendChild(createElement("span","tag dossier-tag","ДОСЬЕ № WL—READER"));
-
-const profile = createElement("section","dossier-profile");
-profile.appendChild(createElement("h3","","Читательский профиль"));
-const rows = [
-["Последняя прочитанная серия",String(episode).padStart(2,"0")+" / 23"],
-["Уровень спойлеров",level],
-["Пройдено опросов",completed+" из "+polls.length]
-];
-rows.forEach(([label,value]) => {
-const row = createElement("div","dossier-row");
-row.append(createElement("span","",label),createElement("strong","",value));
-profile.appendChild(row);
+const visiblePolls = polls.filter(item => item.revealEpisode <= episode);
+const completedPolls = visiblePolls.filter(item => localStorage.getItem("waterlily-poll-"+item.id) !== null).length;
+const availablePeople = people.filter(person => (person.firstEpisode || 1) <= episode);
+const availableClues = clues.filter(item => item.revealEpisode <= episode);
+const allDocuments = window.documentsData || [];
+const availableDocuments = allDocuments.filter(item => {
+const match = String(item.episode || "").match(/(?:1x)?(\d{1,2})/);
+return !match || Number(match[1]) <= episode;
 });
-
-const appearance = createElement("section","dossier-appearance");
-appearance.appendChild(createElement("h3","riley-look-heading","Внешность Райли"));
-appearance.appendChild(createElement("p","dossier-note","Выбери один из четырёх вариантов. Выбор сохранится в этом браузере и будет использоваться в карточке Райли."));
-const riley = people.find(person => person.id === "riley-pierce");
-const selectedLookId = localStorage.getItem("waterlily-riley-look") || "";
-const selectedLook = (riley?.looks || []).find(look => look.id === selectedLookId);
-const choices = createElement("div","riley-look-choices");
-(riley?.looks || []).forEach(look => {
-const choice = document.createElement("button");
-choice.type = "button";
-choice.className = "riley-look-choice" + (look.id === selectedLookId ? " selected" : "");
-choice.setAttribute("aria-pressed",String(look.id === selectedLookId));
-if (look.image) {
-const image = document.createElement("img");
-image.src = look.image;
-image.alt = "";
-image.loading = "eager";
-image.decoding = "async";
-choice.append(image);
-} else {
-choice.appendChild(createElement("span","riley-look-image-placeholder","Фото добавим позже"));
+const theories = (theoriesData.theories || []).filter(item => item.revealEpisode <= episode);
+const level = episode <= 7 ? "Светлая зона" : episode <= 15 ? "Глубокая вода" : "Запертая библиотека";
+const getStored = key => { try { return localStorage.getItem(key) || ""; } catch(error) { return ""; } };
+const setStored = (key,value) => { try { localStorage.setItem(key,value); return true; } catch(error) { return false; } };
+const createdKey = "waterlily-reader-created";
+let created = getStored(createdKey);
+if (!created) {
+created = new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"long",year:"numeric"});
+setStored(createdKey,created);
 }
-choice.appendChild(createElement("span","",look.label));
-choice.addEventListener("click",() => {
-localStorage.setItem("waterlily-riley-look",look.id);
-renderDossier();
-render(document.getElementById("search")?.value || "");
+container.innerHTML = "";
+container.classList.add("dossier-card");
+const masthead = createElement("div","dossier-masthead");
+masthead.append(createElement("span","dossier-tag tag","ЛИЧНОЕ ДЕЛО · WL—READER"),createElement("span","dossier-file-number","АРХИВ ЧИТАТЕЛЯ / 001"));
+const mastheadTitle = createElement("div","dossier-masthead-title");
+mastheadTitle.append(createElement("span","dossier-kicker","PRIVATE READER RECORD"),createElement("h3","","Личное дело читателя"),createElement("p","","Записи, наблюдения и отметки по мере изучения дела «Водяная Лилия»."));
+masthead.appendChild(mastheadTitle);
+container.appendChild(masthead);
+
+const spread = createElement("div","dossier-spread");
+const passport = createElement("section","dossier-section dossier-passport");
+passport.append(createElement("span","dossier-section-kicker","01 / IDENTIFICATION"),createElement("h3","","Паспорт читателя"));
+const passportRows = [
+["Номер дела","WL—READER / 001"],
+["Дата открытия",created],
+["Последняя прочитанная серия",String(episode).padStart(2,"0")+" / 23"],
+["Уровень доступа",level]
+];
+passportRows.forEach(([label,value]) => {
+const row=createElement("div","dossier-row");
+row.append(createElement("span","",label),createElement("strong","",value));
+passport.appendChild(row);
 });
+const progress = createElement("div","dossier-progress");
+const progressHead=createElement("div","dossier-progress-head");
+progressHead.append(createElement("span","","Путь по истории"),createElement("strong","",Math.round(episode/23*100)+"%"));
+const progressTrack=createElement("div","dossier-progress-track");
+const progressFill=createElement("span","dossier-progress-fill");
+progressFill.style.width=(episode/23*100)+"%";
+progressTrack.appendChild(progressFill);
+progress.append(progressHead,progressTrack,createElement("small","","Отмечено "+episode+" из 23 серий"));
+passport.appendChild(progress);
+
+const statistics = createElement("section","dossier-section dossier-statistics");
+statistics.append(createElement("span","dossier-section-kicker","02 / CASE ACTIVITY"),createElement("h3","","Статистика расследования"));
+const statsGrid=createElement("div","dossier-stats-grid");
+[
+[availablePeople.length,"Персонажей открыто"],
+[availableClues.length,"Материалов доступно"],
+[availableDocuments.length,"Документов в архиве"],
+[completedPolls+" / "+visiblePolls.length,"Опросов пройдено"]
+].forEach(([value,label])=>{
+const tile=createElement("div","dossier-stat-tile");
+tile.append(createElement("strong","",String(value)),createElement("span","",label));
+statsGrid.appendChild(tile);
+});
+statistics.appendChild(statsGrid);
+
+const notes = createElement("section","dossier-section dossier-notebook");
+notes.append(createElement("span","dossier-section-kicker","03 / FIELD NOTES"),createElement("h3","","Личный блокнот"),createElement("p","dossier-note","Записывай наблюдения, догадки и вопросы. Эти заметки сохраняются только в этом браузере."));
+const notebook=document.createElement("textarea");
+notebook.className="dossier-notebook-input";
+notebook.rows=7;
+notebook.maxLength=8000;
+notebook.placeholder="Что показалось подозрительным? Какие детали не сходятся? Кому ты пока доверяешь — и почему?";
+notebook.value=getStored("waterlily-reader-notes");
+const noteStatus=createElement("span","dossier-save-status","Заметки сохраняются автоматически.");
+notebook.addEventListener("input",()=>{
+const ok=setStored("waterlily-reader-notes",notebook.value);
+noteStatus.textContent=ok?"Сохранено в этом браузере.":"Не удалось сохранить заметку в этом браузере.";
+});
+notes.append(notebook,noteStatus);
+
+const collection = createElement("section","dossier-section dossier-collection");
+collection.append(createElement("span","dossier-section-kicker","04 / ARCHIVE SEALS"),createElement("h3","","Коллекция отметок"),createElement("p","dossier-note","Печати появляются за реальные действия в архиве. Закрытые достижения пока остаются под грифом."));
+const achievements=[
+{id:"first-record",title:"Первая запись",desc:"Личное дело заведено.",unlocked:true,seal:"I"},
+{id:"deep-reader",title:"Глубже в историю",desc:"Открыто не менее 10 серий.",unlocked:episode>=10,seal:"II"},
+{id:"witness-list",title:"Круг свидетелей",desc:"Открыто не менее 10 персонажей.",unlocked:availablePeople.length>=10,seal:"III"},
+{id:"evidence-reader",title:"Внимательный исследователь",desc:"Доступно не менее 8 материалов расследования.",unlocked:availableClues.length>=8,seal:"IV"},
+{id:"archive-keeper",title:"Хранитель архива",desc:"Изучено не менее 8 документов.",unlocked:availableDocuments.length>=8,seal:"V"},
+{id:"voice-heard",title:"Собственное мнение",desc:"Сохранён ответ хотя бы в одном опросе.",unlocked:completedPolls>=1,seal:"VI"},
+{id:"all-polls",title:"Голос читателя",desc:"Пройдены все доступные опросы.",unlocked:visiblePolls.length>0&&completedPolls===visiblePolls.length,seal:"VII"},
+{id:"portrait-choice",title:"Личный штрих",desc:"Выбран образ Райли.",unlocked:!!getStored("waterlily-riley-look"),seal:"VIII"},
+{id:"final-file",title:"Дело прочитано",desc:"Отмечена 23-я серия.",unlocked:episode>=23,seal:"IX"}
+];
+const achievementGrid=createElement("div","dossier-achievements");
+achievements.forEach(item=>{
+const badge=createElement("article","dossier-achievement"+(item.unlocked?" unlocked":" locked"));
+badge.append(createElement("span","dossier-achievement-seal",item.unlocked?"✦":"·"),createElement("strong","",item.title),createElement("small","",item.desc),createElement("em","",item.unlocked?"ОТМЕТКА ПОЛУЧЕНА":"ЗАПИСЬ ЗАКРЫТА"));
+achievementGrid.appendChild(badge);
+});
+collection.appendChild(achievementGrid);
+
+const preferences = createElement("section","dossier-section dossier-preferences");
+preferences.append(createElement("span","dossier-section-kicker","05 / PERSONAL INDEX"),createElement("h3","","Личные ориентиры"));
+const riley=people.find(person=>person.id==="riley-pierce");
+const selectedLookId=getStored("waterlily-riley-look");
+const selectedLook=(riley?.looks||[]).find(look=>look.id===selectedLookId);
+preferences.append(createElement("h4","","Образ Райли"));
+preferences.appendChild(createElement("p","dossier-note","Выбери один из четырёх вариантов. Он сохранится в этом браузере и будет использоваться в карточке Райли."));
+const choices=createElement("div","riley-look-choices");
+(riley?.looks||[]).forEach(look=>{
+const choice=document.createElement("button");
+choice.type="button";
+choice.className="riley-look-choice"+(look.id===selectedLookId?" selected":"");
+choice.setAttribute("aria-pressed",String(look.id===selectedLookId));
+if(look.image){const image=document.createElement("img");image.src=look.image;image.alt="";image.loading="eager";image.decoding="async";choice.appendChild(image);}
+choice.appendChild(createElement("span","",look.label));
+choice.addEventListener("click",()=>{setStored("waterlily-riley-look",look.id);renderDossier();render(document.getElementById("search")?.value||"");});
 choices.appendChild(choice);
 });
-appearance.appendChild(choices);
-if (selectedLook) appearance.appendChild(createElement("p","riley-look-selected","Выбрана: " + selectedLook.label));
-container.append(profile,appearance);
+preferences.appendChild(choices);
+const personLabel=createElement("label","dossier-select-label","Любимый персонаж");
+const personSelect=document.createElement("select");
+personSelect.className="dossier-select";
+personSelect.appendChild(new Option("Пока не выбрано",""));
+availablePeople.forEach(person=>personSelect.appendChild(new Option(person.name,person.id)));
+personSelect.value=getStored("waterlily-favorite-person");
+personSelect.addEventListener("change",()=>setStored("waterlily-favorite-person",personSelect.value));
+personLabel.appendChild(personSelect);
+const theoryLabel=createElement("label","dossier-select-label","Главная версия читателя");
+const theorySelect=document.createElement("select");
+theorySelect.className="dossier-select";
+theorySelect.appendChild(new Option("Пока не выбрана",""));
+theories.forEach(theory=>theorySelect.appendChild(new Option(theory.title,theory.id)));
+theorySelect.value=getStored("waterlily-reader-theory");
+theorySelect.addEventListener("change",()=>setStored("waterlily-reader-theory",theorySelect.value));
+theoryLabel.appendChild(theorySelect);
+preferences.append(personLabel,theoryLabel);
+const preferenceNote=createElement("p","dossier-save-status","Выбранные ориентиры сохраняются в этом браузере.");
+preferences.appendChild(preferenceNote);
+spread.append(passport,statistics,notes,collection,preferences);
+container.appendChild(spread);
 }
 function renderPolls(container) {
 const selectedEpisode = getSelectedEpisode();
