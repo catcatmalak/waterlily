@@ -1191,3 +1191,9 @@
  .story-line-card:before{left:-28px;top:25px}
  .story-line-chapter{padding:10px 11px}
 }
+
+
+/* Не позволяем display:grid переопределять встроенное скрытие раскрываемого блока */
+.story-line-details[hidden]{
+ display:none!important;
+}
