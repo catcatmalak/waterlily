@@ -384,3 +384,5 @@
 .story-overview-modal-header h3{font-size:27px}
 .story-overview-close{min-height:40px}
 }
+
+.story-event-image{display:block;width:min(100%,520px);max-height:340px;object-fit:cover;object-position:center;border:1px solid #b9ad8b66;margin:14px 0 18px;box-shadow:0 12px 30px #0005;}
