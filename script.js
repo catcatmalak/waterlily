@@ -5,6 +5,9 @@ const story = window.storyData || [];
 const theoriesData = window.theoriesData || {};
 let activeLocationMap = "town";
 let selectedLocationId = null;
+const initialPageState = new URLSearchParams(window.location.hash.slice(1));
+if (["town","manor"].includes(initialPageState.get("map"))) activeLocationMap = initialPageState.get("map");
+selectedLocationId = initialPageState.get("place") || null;
 const grid = document.getElementById("peopleGrid");
 const cluesGrid = document.getElementById("clues-container");
 const storyGrid = document.getElementById("story-container");
@@ -636,7 +639,7 @@ function renderLocationMap() {
   pin.style.top = item.y + "%";
   pin.setAttribute("aria-label","Открыть место: " + item.title);
   pin.setAttribute("aria-pressed",String(item.id === selectedLocationId));
-  pin.addEventListener("click",() => {selectedLocationId = item.id;renderLocationMap();});
+  pin.addEventListener("click",() => {selectedLocationId = item.id;renderLocationMap();syncPageState("locations-map");});
   surface.appendChild(pin);
  });
  const mapFooter = createElement("div","location-map-footer","ОТМЕТКИ ПОЯВЛЯЮТСЯ ПО МЕРЕ ОТКРЫТИЯ СЕРИЙ");
@@ -651,7 +654,7 @@ function renderLocationMap() {
   button.type = "button";
   button.append(createElement("span","location-map-list-number",String(index+1).padStart(2,"0")),createElement("span","location-map-list-title",item.title),createElement("span","location-map-list-arrow","↗"));
   button.setAttribute("aria-pressed",String(item.id === selectedLocationId));
-  button.addEventListener("click",() => {selectedLocationId = item.id;renderLocationMap();});
+  button.addEventListener("click",() => {selectedLocationId = item.id;renderLocationMap();syncPageState("locations-map");});
   list.appendChild(button);
  });
  sidebar.appendChild(list);
@@ -684,10 +687,21 @@ document.querySelectorAll("[data-map-view]").forEach(button => {
   activeLocationMap = button.dataset.mapView;
   selectedLocationId = null;
   renderLocationMap();
+  syncPageState("locations-map");
  });
 });
 
 // Единый переход между внутренними страницами архива
+function syncPageState(panelId) {
+ const activePanel = panelId || document.querySelector(".panel.active")?.id || "home";
+ const params = new URLSearchParams();
+ params.set("panel", activePanel);
+ if (activePanel === "locations-map" || activePanel === "clue-map") {
+  params.set("map", activeLocationMap);
+  if (activePanel === "locations-map" && selectedLocationId) params.set("place", selectedLocationId);
+ }
+ history.replaceState(null, "", window.location.pathname + window.location.search + "#" + params.toString());
+}
 function showPanel(panelId) {
  document.querySelectorAll(".main-nav button").forEach(item => item.classList.remove("active"));
  document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
@@ -696,6 +710,7 @@ function showPanel(panelId) {
  page.classList.add("active");
  const navButton = document.querySelector('.main-nav button[data-tab="' + panelId + '"]');
  if (navButton) navButton.classList.add("active");
+ syncPageState(panelId);
  window.scrollTo({top:0,behavior:"smooth"});
 }
 // Переключение вкладок
@@ -763,7 +778,8 @@ renderDossier();
 renderReaderQuestions();
 renderEpisodeDescription();
 renderDocuments();
-renderLocationMap();}
+renderLocationMap();
+syncPageState();}
 // Кнопки серий под меню
 document.querySelectorAll("[data-view-episode]").forEach(button => {
 button.addEventListener("click", () => {
@@ -839,6 +855,15 @@ initialGate.hidden = hasSavedEpisode;
 initialGate.classList.toggle("is-hidden", hasSavedEpisode);
 }
 if (hasSavedEpisode) {selectEpisode(savedEpisode);}
+const requestedPanel = initialPageState.get("panel");
+if (requestedPanel && document.getElementById(requestedPanel)?.classList.contains("panel")) {
+ if (requestedPanel === "locations-map" && window.locationsData?.[activeLocationMap]) {
+  const validPlace = window.locationsData[activeLocationMap].locations.some(item => item.id === selectedLocationId && Number(item.episode) <= getSelectedEpisode());
+  if (!validPlace) selectedLocationId = null;
+  renderLocationMap();
+ }
+ showPanel(requestedPanel);
+}
 const episodeSelector = document.querySelector(".episode-selector");
 if (episodeSelector) episodeSelector.scrollLeft = 0;
 
