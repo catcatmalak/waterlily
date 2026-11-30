@@ -686,10 +686,10 @@ function syncPageState(panelId) {
  history.replaceState(null, "", window.location.pathname + window.location.search + "#" + params.toString());
 }
 function showPanel(panelId) {
+ const page = document.getElementById(panelId);
+ if (!page || !page.classList.contains("panel")) return;
  document.querySelectorAll(".main-nav button").forEach(item => item.classList.remove("active"));
  document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
- const page = document.getElementById(panelId);
- if (!page) return;
  page.classList.add("active");
  const navButton = document.querySelector('.main-nav button[data-tab="' + panelId + '"]');
  if (navButton) navButton.classList.add("active");
@@ -717,30 +717,16 @@ document.querySelectorAll("[data-back-to-materials]").forEach(button => {
  button.addEventListener("click", () => showPanel("questions"));
 });
 // Переходы с главной страницы
-document.querySelectorAll(".home-card").forEach(button => {button.addEventListener("click", () => {document.querySelectorAll(".main-nav button").forEach(item => {item.classList.remove("active");});
-document.querySelectorAll(".panel").forEach(panel => {panel.classList.remove("active");});
-const page = document.getElementById(button.dataset.tab);
-if (page) {page.classList.add("active");}
-const navButton = document.querySelector('.main-nav button[data-tab="' + button.dataset.tab + '"]');
-if (navButton) {navButton.classList.add("active");}});});
+document.querySelectorAll(".home-card[data-tab]").forEach(button => {
+ button.addEventListener("click", () => showPanel(button.dataset.tab));
+});
 
 // Плитки рабочего стола расследования
 document.querySelectorAll(".dashboard-tile[data-tab]").forEach(button => {
-button.addEventListener("click", () => {
-document.querySelectorAll(".main-nav button").forEach(item => item.classList.remove("active"));
-document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
-const page = document.getElementById(button.dataset.tab);
-if (page) page.classList.add("active");
-const navButton = document.querySelector('.main-nav button[data-tab="' + button.dataset.tab + '"]');
-if (navButton) navButton.classList.add("active");
-});
+ button.addEventListener("click", () => showPanel(button.dataset.tab));
 });
 // Кнопка личного досье в верхней строке архива
-document.querySelector(".archive-dossier-link")?.addEventListener("click", () => {
-document.querySelectorAll(".main-nav button").forEach(item => item.classList.remove("active"));
-document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
-document.getElementById("dossier")?.classList.add("active");
-});
+document.querySelector(".archive-dossier-link")?.addEventListener("click", () => showPanel("dossier"));
 // Выбор серии
 const episodeGate = document.getElementById("episode-gate");
 function selectEpisode(episode) {storySliderIndex = 0; episode = Number(episode);
