@@ -585,22 +585,23 @@ function openPreferencePicker(kind) {
  reset.type="button";
  reset.addEventListener("click",()=>{setStored(key,"");overlay.remove();renderDossier();});
  actions.appendChild(reset);
- const grid=createElement("div","dossier-picker-grid"+(isPerson?" people-picker-grid":" theory-picker-grid"));
+ const grid=createElement("div","dossier-picker-grid"+(isPerson?" people-picker-grid":" dossier-picker-theory-grid"));
  items.forEach(item=>{
   const id=isPerson?item.id:item.id;
   const title=isPerson?item.name:item.title;
   const card=createElement("button","dossier-picker-card"+(id===selectedValue?" selected":""));
   card.type="button";card.setAttribute("aria-pressed",String(id===selectedValue));
   if(isPerson&&Array.isArray(item.looks)&&item.looks.length){
-   const lookGrid=createElement("span","dossier-picker-riley-looks");
-   const activeLook=getStored("waterlily-riley-look");
-   item.looks.forEach(look=>{
-    const image=document.createElement("img");
-    image.src=look.image;image.alt=look.label;image.title=look.label;image.loading="lazy";image.decoding="async";
-    if(look.id===activeLook)image.classList.add("active-look");
-    lookGrid.appendChild(image);
-   });
-   card.appendChild(lookGrid);
+   const selectedLookId=getStored("waterlily-riley-look");
+   const selectedLook=item.looks.find(look=>look.id===selectedLookId)||item.looks[0];
+   const image=document.createElement("img");
+   image.className="dossier-picker-selected-portrait";
+   image.src=selectedLook.image;
+   image.alt="Райли — "+selectedLook.label+" внешность";
+   image.title=selectedLook.label;
+   image.loading="lazy";
+   image.decoding="async";
+   card.appendChild(image);
   } else if(isPerson&&item.image){
    const image=document.createElement("img");image.src=item.image;image.alt="";image.loading="lazy";image.decoding="async";card.appendChild(image);
   } else if(isPerson) {
