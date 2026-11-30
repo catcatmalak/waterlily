@@ -832,17 +832,18 @@ function attachEasterEggTriggers() {
   }
   targets.forEach(target => {
    const existingTrigger=target.querySelector('[data-easter-trigger="'+egg.id+'"]');
-   if (existingTrigger) {
-    existingTrigger.textContent=isEasterEggFound(egg.id)?"✦":"✧";
-    existingTrigger.title=isEasterEggFound(egg.id)?"Найдено: "+egg.title:"Здесь спрятана деталь";
-    return;
-   }
-   const trigger = createElement("button","easter-trigger",isEasterEggFound(egg.id)?"✦":"✧");
+   if (existingTrigger) return;
+   const existingCount=target.querySelectorAll(".easter-hotspot").length;
+   const trigger=createElement("button","easter-hotspot");
    trigger.type="button";
    trigger.dataset.easterTrigger=egg.id;
-   trigger.setAttribute("aria-label",(isEasterEggFound(egg.id)?"Открыть найденную пасхалку: ":"Обнаружить пасхалку: ")+egg.title);
-   trigger.title=isEasterEggFound(egg.id)?"Найдено: "+egg.title:"Здесь спрятана деталь";
-   trigger.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();openEasterModal(egg.id,true);});
+   trigger.setAttribute("aria-label","Исследовать деталь в архиве");
+   trigger.style.right=(10+existingCount*25)+"px";
+   trigger.addEventListener("click",event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    openEasterModal(egg.id,true);
+   });
    target.appendChild(trigger);
    target.classList.add("has-easter-trigger");
   });
@@ -927,7 +928,7 @@ function showEasterWelcome() {
  const overlay=createElement("div","easter-overlay");
  const dialog=createElement("section","easter-dialog easter-welcome");
  dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");
- dialog.append(createElement("span","easter-kicker","WATER LILY · PRIVATE ARCHIVE"),createElement("h2","","В архиве есть скрытые отметки"),createElement("p","","Некоторые детали можно обнаружить самостоятельно. Обращай внимание на маленькие символы ✧ рядом с материалами, персонажами и локациями. Найденное сохранится в коллекции пасхалок и в личном досье."));
+ dialog.append(createElement("span","easter-kicker","WATER LILY · PRIVATE ARCHIVE"),createElement("h2","","В архиве есть скрытые отметки"),createElement("p","","Не всё в этом архиве лежит на поверхности. Иногда стоит задержаться на фотографии, документе или знакомом месте. Некоторые детали откроются только тем, кто внимательно изучает материалы. Найденное сохранится в личном досье."));
  const button=createElement("button","easter-save","Понятно");button.type="button";button.addEventListener("click",()=>overlay.remove());dialog.appendChild(button);overlay.appendChild(dialog);document.body.appendChild(overlay);
 }
 
