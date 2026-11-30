@@ -1765,3 +1765,43 @@
 @media(max-width:900px){.clue-board-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}}
 @media(max-width:620px){.clue-board-topline{align-items:flex-start}.clue-board-count{gap:5px}.clue-board-count strong{font-size:29px}.clue-board-count span{max-width:70px;font-size:7px;line-height:1.4}.clue-board-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:28px 2px 20px}.clue-evidence-card{min-height:165px;padding:16px 11px 12px}.clue-evidence-name{font-size:17px}.clue-evidence-meta{font-size:7px}.clue-board-stamp{width:45px;height:45px;right:10px;top:10px}.clue-board-stamp span{font-size:13px}.clue-evidence-detail-head{flex-direction:column;gap:7px}.clue-evidence-detail-status{max-width:100%;text-align:left}}
 @media(max-width:380px){.clue-board-grid{gap:14px 9px}.clue-evidence-card{min-height:158px}.clue-evidence-name{font-size:16px}}
+
+
+/* Clue board: keep the selected material visible beside the evidence */
+.clue-board-shell{
+ display:grid;
+ grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);
+ column-gap:26px;
+ align-items:start;
+}
+.clue-board-topline{grid-column:1/-1}
+.clue-board-surface{grid-column:1;grid-row:2}
+.clue-evidence-detail{
+ grid-column:2;
+ grid-row:2;
+ position:sticky;
+ top:24px;
+ margin:0;
+ max-width:none;
+ min-width:0;
+}
+.clue-evidence-detail-kicker{color:#806b45}
+.clue-evidence-detail:after{
+ content:"Выберите другую карточку на доске, чтобы просмотреть следующий материал.";
+ display:block;
+ margin-top:18px;
+ padding-top:12px;
+ border-top:1px dashed #9c875d88;
+ color:#77694e;
+ font:italic 11px/1.5 'Cormorant Garamond',serif;
+}
+@media(max-width:900px){
+ .clue-board-shell{grid-template-columns:minmax(0,1fr) minmax(240px,.85fr);column-gap:16px}
+ .clue-board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .clue-board-shell{display:flex;flex-direction:column;gap:18px}
+ .clue-board-topline{width:100%;margin-bottom:0}
+ .clue-board-surface{width:100%}
+ .clue-evidence-detail{position:relative;top:auto;width:100%;margin:0;scroll-margin-top:18px}
+}
