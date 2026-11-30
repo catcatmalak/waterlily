@@ -624,9 +624,68 @@ function renderLocationMap() {
  svg.setAttribute("class","location-map-drawing");
  svg.setAttribute("aria-hidden","true");
  if (activeLocationMap === "town") {
-  svg.innerHTML = '<path class="map-water-shape" d="M0 0H190C220 80 165 130 205 210S180 330 225 410 170 540 210 650H0Z"/><path class="map-coastline" d="M190 0C220 80 165 130 205 210S180 330 225 410 170 540 210 650"/><path class="map-road" d="M390 -20C420 100 380 160 500 245S620 360 550 470 510 570 610 680"/><path class="map-road map-road-secondary" d="M260 180C390 220 520 190 690 250S850 340 1030 320"/><path class="map-road map-road-secondary" d="M320 480C450 420 660 450 820 560"/><path class="map-river" d="M900 -20C840 90 910 170 840 260S900 410 820 520 850 610 790 680"/><text x="65" y="310" class="map-svg-label map-water-label">ОКЕАН</text><text x="510" y="115" class="map-svg-label">УИНДРОУЗ-БЕЙ</text><text x="710" y="620" class="map-svg-small">СХЕМА • НЕ В МАСШТАБЕ</text>';
+  svg.innerHTML = `
+   <defs>
+    <pattern id="town-paper-grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#887b5d" stroke-width="1" opacity=".12"/></pattern>
+    <pattern id="town-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#8b8064" stroke-width="1" opacity=".2"/></pattern>
+   </defs>
+   <rect width="1000" height="650" fill="#dfd2b5"/>
+   <rect width="1000" height="650" fill="url(#town-paper-grid)"/>
+   <path class="map-water-shape" d="M0 0H194C225 70 168 132 207 208S181 331 224 408 174 540 211 650H0Z"/>
+   <path class="map-coast-shadow" d="M184 0C215 76 159 131 198 210S172 331 215 408 165 541 202 650"/>
+   <path class="map-coastline" d="M194 0C225 70 168 132 207 208S181 331 224 408 174 540 211 650"/>
+   <path class="map-contour" d="M260 40C350 15 430 35 495 88S640 140 735 108 900 78 970 118M252 62C340 40 430 58 492 110S640 162 738 132 900 102 982 143M270 555C370 510 450 530 520 570S690 620 790 585 900 550 980 580"/>
+   <path class="map-contour" d="M300 190C365 150 420 165 468 205S570 245 625 215 760 170 825 200M310 210C370 175 420 188 465 226S570 265 630 238 760 192 830 222"/>
+   <path class="map-road" d="M390 -25C420 100 380 160 500 245S620 360 550 470 510 570 610 680"/>
+   <path class="map-road-center" d="M390 -25C420 100 380 160 500 245S620 360 550 470 510 570 610 680"/>
+   <path class="map-road map-road-secondary" d="M255 180C390 220 520 190 690 250S850 340 1030 320"/>
+   <path class="map-road-center" d="M255 180C390 220 520 190 690 250S850 340 1030 320" opacity=".38"/>
+   <path class="map-road map-road-secondary" d="M320 480C450 420 660 450 820 560"/>
+   <path class="map-road-center" d="M320 480C450 420 660 450 820 560" opacity=".38"/>
+   <path class="map-river" d="M900 -20C840 90 910 170 840 260S900 410 820 520 850 610 790 680"/>
+   <path class="map-river-edge" d="M900 -20C840 90 910 170 840 260S900 410 820 520 850 610 790 680"/>
+   <g class="map-town-blocks">
+    <path d="M350 270l45-17 20 32-44 20zM410 300l42-16 20 33-43 18zM460 340l40-14 18 31-40 16zM600 290l48-15 17 34-48 18zM665 325l42-15 20 33-43 18zM720 385l45-16 18 34-45 18zM350 390l40-15 17 30-42 17zM405 440l42-16 18 32-43 17zM650 475l44-17 19 32-44 18z"/>
+   </g>
+   <g class="map-woodland">
+    <path d="M760 75q25-35 50 0q28-28 48 10q30-18 46 18q-15 28-45 17q-28 25-53 2q-31 13-46-17z"/>
+    <path d="M280 535q25-30 47-3q28-23 45 12q-10 26-40 20q-26 20-48-4q-22 4-28-14z"/>
+   </g>
+   <g class="map-tree-dots"><circle cx="790" cy="93" r="7"/><circle cx="825" cy="112" r="6"/><circle cx="856" cy="91" r="8"/><circle cx="885" cy="118" r="6"/><circle cx="316" cy="544" r="6"/><circle cx="345" cy="562" r="7"/><circle cx="370" cy="541" r="5"/></g>
+   <text x="55" y="315" class="map-svg-label map-water-label">ПОБЕРЕЖЬЕ</text>
+   <text x="505" y="112" class="map-svg-label">УИНДРОУЗ-БЕЙ</text>
+   <text x="300" y="160" class="map-svg-small">СЕВЕРНЫЕ УТЁСЫ</text>
+   <text x="720" y="610" class="map-svg-small">ПРИБРЕЖНЫЕ ДОРОГИ</text>
+   <text x="265" y="625" class="map-svg-small">АТЛАС МЕСТНОСТИ · УСЛОВНАЯ СХЕМА</text>
+  `;
  } else {
-  svg.innerHTML = '<path class="map-estate-boundary" d="M70 65L920 65 950 570 70 590Z"/><path class="map-garden-path" d="M500 320C420 250 300 230 190 300S160 450 270 490 440 450 500 390"/><path class="map-garden-path" d="M540 320C660 250 780 250 840 330S800 470 680 500 560 440 540 390"/><path class="map-garden-path" d="M500 310L500 120M540 350L830 350M500 390L500 540"/><rect class="map-building" x="380" y="230" width="260" height="170" rx="3"/><rect class="map-building-detail" x="445" y="270" width="130" height="90"/><text x="510" y="215" text-anchor="middle" class="map-svg-label">ГЛАВНЫЙ ДОМ</text><text x="500" y="335" text-anchor="middle" class="map-svg-small">ПОМЕСТЬЕ</text><text x="100" y="115" class="map-svg-small">УСЛОВНАЯ ГРАНИЦА ТЕРРИТОРИИ</text><text x="710" y="555" class="map-svg-small">СХЕМА • НЕ ПЛАН ПОСТРОЕК</text>';
+  svg.innerHTML = `
+   <defs>
+    <pattern id="manor-paper-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#887b5d" stroke-width="1" opacity=".13"/></pattern>
+    <pattern id="manor-garden-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#71806a" stroke-width="1" opacity=".2"/></pattern>
+   </defs>
+   <rect width="1000" height="650" fill="#dfd2b5"/>
+   <rect width="1000" height="650" fill="url(#manor-paper-grid)"/>
+   <path class="map-estate-boundary" d="M70 65Q480 35 920 65L950 570Q520 615 70 590Z"/>
+   <path class="map-manor-lawn" d="M110 100Q270 55 380 115T650 95Q850 90 895 220L900 480Q760 575 570 540T160 555Q95 400 110 100Z"/>
+   <path class="map-garden-bed" d="M130 125Q270 75 370 135T640 120Q830 115 870 225L875 455Q760 525 575 505T180 520Q125 390 130 125Z"/>
+   <path class="map-garden-path" d="M500 320C420 250 300 230 190 300S160 450 270 490 440 450 500 390"/>
+   <path class="map-garden-path" d="M540 320C660 250 780 250 840 330S800 470 680 500 560 440 540 390"/>
+   <path class="map-garden-path" d="M500 310L500 120M540 350L830 350M500 390L500 540"/>
+   <path class="map-garden-path" d="M185 165Q310 205 365 250M635 410Q735 465 835 485"/>
+   <g class="map-manor-trees"><circle cx="160" cy="170" r="22"/><circle cx="205" cy="145" r="17"/><circle cx="250" cy="170" r="20"/><circle cx="800" cy="150" r="23"/><circle cx="850" cy="190" r="17"/><circle cx="830" cy="470" r="22"/><circle cx="770" cy="510" r="18"/><circle cx="240" cy="480" r="20"/><circle cx="180" cy="440" r="16"/></g>
+   <rect class="map-building" x="380" y="230" width="260" height="170" rx="3"/>
+   <rect class="map-building-detail" x="405" y="250" width="210" height="130" rx="2"/>
+   <path class="map-house-roof" d="M380 230L510 170 640 230Z"/>
+   <path class="map-house-wing" d="M445 270H575V360H445Z"/>
+   <path class="map-house-door" d="M493 360V315Q510 290 527 315V360Z"/>
+   <rect class="map-guest-house" x="130" y="390" width="100" height="65" rx="2"/>
+   <ellipse class="map-pool" cx="790" cy="395" rx="55" ry="30"/>
+   <text x="510" y="210" text-anchor="middle" class="map-svg-label">ГЛАВНЫЙ ДОМ</text>
+   <text x="510" y="345" text-anchor="middle" class="map-svg-small">ПОМЕСТЬЕ</text>
+   <text x="100" y="115" class="map-svg-small">УСЛОВНАЯ ГРАНИЦА ТЕРРИТОРИИ</text>
+   <text x="710" y="555" class="map-svg-small">СХЕМА · НЕ АРХИТЕКТУРНЫЙ ПЛАН</text>
+  `;
  }
  surface.appendChild(svg);
  const mapTitle = createElement("div","location-map-heading");
