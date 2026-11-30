@@ -1197,3 +1197,34 @@
 .story-line-details[hidden]{
  display:none!important;
 }
+
+
+/* Общий маркер раскрытия для всех карточек с кнопкой подробностей */
+.has-expand-indicator{
+ position:relative;
+}
+.has-expand-indicator:not(.timeline-card):before{
+ content:"";
+ position:absolute;
+ left:-8px;
+ top:22px;
+ width:11px;
+ height:11px;
+ border:2px solid #d4c18b;
+ border-radius:50%;
+ background:#17221f;
+ box-shadow:0 0 0 5px #b9ad8b18;
+ transition:background .2s,box-shadow .2s;
+ pointer-events:none;
+}
+.has-expand-indicator.is-expanded:not(.timeline-card):before{
+ background:#e0c987;
+ box-shadow:0 0 0 6px #b9ad8b35,0 0 14px #e0c98788;
+}
+.timeline-card.is-expanded:before{
+ background:#e0c987;
+ box-shadow:0 0 0 6px #b9ad8b35,0 0 14px #e0c98788;
+}
+@media(max-width:760px){
+ .has-expand-indicator:not(.timeline-card):before{left:-7px;top:19px}
+}
