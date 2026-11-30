@@ -33,7 +33,7 @@ if (!cluesGrid) return;
 const selectedEpisode = getSelectedEpisode();
 cluesGrid.innerHTML = "";
 clues.filter(clue => Number(clue.revealEpisode) <= selectedEpisode).forEach(clue => {
-const card = createElement("article", "card clue-card");
+const card = createElement("article", "card clue-card has-expand-indicator");
 card.appendChild(createElement("span", "tag", clue.status));
 card.appendChild(createElement("h3", "", clue.name));
 const details = createElement("div", "clue-details");
@@ -51,6 +51,7 @@ const opening = details.hidden;
 details.hidden = !opening;
 toggle.textContent = opening ? "Свернуть улику" : "Развернуть улику";
 toggle.setAttribute("aria-expanded", String(opening));
+card.classList.toggle("is-expanded", opening);
 });
 card.append(toggle, details);
 cluesGrid.appendChild(card);
@@ -122,7 +123,7 @@ const groups = [
 ];
 const usedEvents = new Set();
 function addEventCard(event, index) {
-const card = createElement("article", "card timeline-card");
+const card = createElement("article", "card timeline-card has-expand-indicator");
 card.appendChild(createElement("span", "timeline-index", String(index).padStart(2,"0")));
 card.appendChild(createElement("span", "tag", event.category || "Событие"));
 const dateText = [event.period,event.when,event.precision].filter(Boolean).join(" · ");
@@ -143,6 +144,7 @@ const opening = details.hidden;
 details.hidden = !opening;
 toggle.textContent = opening ? "Свернуть событие" : "Развернуть событие";
 toggle.setAttribute("aria-expanded", String(opening));
+card.classList.toggle("is-expanded", opening);
 });
 card.append(toggle, details);
 return card;
@@ -181,7 +183,7 @@ person.firstEpisode <= selectedEpisode &&
 .toLowerCase()
 .includes(q.toLowerCase()))
 .forEach(person => {
-const card = createElement("article", "card people-card");
+const card = createElement("article", "card people-card has-expand-indicator");
 const visibleFacts = person.facts.filter(
 fact => fact.episode <= selectedEpisode);
 const selectedLookId = person.id === "riley-pierce" ? localStorage.getItem("waterlily-riley-look") : null;
@@ -227,6 +229,7 @@ const isOpening = details.hidden;
 details.hidden = !isOpening;
 button.setAttribute("aria-expanded", String(isOpening));
 button.textContent = isOpening ? "Свернуть" : "Подробнее";
+card.classList.toggle("is-expanded", isOpening);
 });
 card.append(button, details);
 grid.appendChild(card);});}
@@ -244,7 +247,7 @@ section.appendChild(cards);
 theoriesContainer.appendChild(section);
 return cards;}
 function addCard(parent, item, category) {
-const card = createElement("article", "card theory-card");
+const card = createElement("article", "card theory-card has-expand-indicator");
 if (category) card.appendChild(createElement("span", "tag", category));
 if (item.status) card.appendChild(createElement("span", "tag", item.status));
 card.appendChild(createElement("h3", "", item.title));
@@ -270,6 +273,7 @@ const opening = details.hidden;
 details.hidden = !opening;
 toggle.textContent = opening ? "Свернуть теорию" : "Развернуть теорию";
 toggle.setAttribute("aria-expanded", String(opening));
+card.classList.toggle("is-expanded", opening);
 });
 card.append(toggle, details);
 parent.appendChild(card);
@@ -282,7 +286,7 @@ const questions = (theoriesData.questions || []).filter(item => item.revealEpiso
 if (questions.length) {
 const section = addSection("Открытые вопросы");
 questions.forEach(item => {
-const card = createElement("article", "card theory-card question-card");
+const card = createElement("article", "card theory-card question-card has-expand-indicator");
 card.appendChild(createElement("span", "tag", item.category));
 card.appendChild(createElement("h3", "", item.title));
 const details = createElement("div", "theory-details");
@@ -306,6 +310,7 @@ const opening = details.hidden;
 details.hidden = !opening;
 toggle.textContent = opening ? "Скрыть материалы" : "Развернуть материалы";
 toggle.setAttribute("aria-expanded", String(opening));
+card.classList.toggle("is-expanded", opening);
 });
 card.append(toggle, details);
 section.appendChild(card);
@@ -496,7 +501,7 @@ const matches = String(item.episode || "").match(/1x\d+/g);
 if (!matches || !matches.length) return false;
 const lastMatch = matches[matches.length - 1];revealEpisode = Number(lastMatch.replace("1x", ""));}
 return revealEpisode <= selectedEpisode;});container.innerHTML = "";documents.forEach(item => {
-const card = createElement("article", "card document-card");
+const card = createElement("article", "card document-card has-expand-indicator");
 if (item.category) card.appendChild(createElement("span", "tag", item.category));
 card.appendChild(createElement("h3", "", item.title));
 const toggle = createElement("button", "theory-expand-button document-expand-button", "Развернуть документ");
@@ -516,6 +521,7 @@ const opening = details.hidden;
 details.hidden = !opening;
 toggle.textContent = opening ? "Свернуть документ" : "Развернуть документ";
 toggle.setAttribute("aria-expanded", String(opening));
+card.classList.toggle("is-expanded", opening);
 });
 card.append(toggle, details);
 container.appendChild(card);
