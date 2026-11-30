@@ -2071,11 +2071,32 @@
 .archive-easter-link{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #b9a77988;background:#273a32;color:#e8dfc9;font:10px Manrope,sans-serif;letter-spacing:.06em;cursor:pointer}
 .archive-easter-link:hover{border-color:#d6c18a;background:#34483e}
 .easter-nav-count{padding:3px 5px;border:1px solid #c9b98666;color:#d9c99f;font-size:9px}
-.easter-trigger{position:relative;z-index:3;display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;margin:8px 8px 4px auto;border:1px solid #9a845b99;border-radius:50%;background:#e8dcc0;color:#7a6947;font:20px/1 'Cormorant Garamond',serif;cursor:pointer;box-shadow:0 2px 7px #241d1422;transition:transform .2s,background .2s}
-.easter-trigger:hover{transform:rotate(18deg) scale(1.08);background:#f4e9cf}
-.archive-hero .easter-trigger{position:absolute;right:18px;bottom:18px}
-.episode-selector .easter-trigger{margin:8px 0}
+/* Secret hotspots are deliberately invisible: the page gives no visual hint. */
 .has-easter-trigger{position:relative}
+.easter-hotspot{
+ position:absolute;
+ z-index:8;
+ right:10px;
+ bottom:10px;
+ width:20px;
+ height:20px;
+ padding:0;
+ border:0;
+ border-radius:50%;
+ background:transparent;
+ opacity:0;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+.easter-hotspot:focus-visible{
+ opacity:.72;
+ outline:1px dotted #8c7958;
+ outline-offset:2px;
+ background:#e8dcc055;
+}
+.archive-hero .easter-hotspot{bottom:14px}
+.episode-selector .easter-hotspot{bottom:8px}
+.archive-footer .easter-hotspot{bottom:4px}
 .easter-overlay{position:fixed;z-index:15000;inset:0;display:grid;place-items:center;padding:16px;background:#07110edb;backdrop-filter:blur(6px)}
 .easter-dialog{display:flex;flex-direction:column;width:min(760px,100%);max-height:min(88vh,850px);overflow:hidden;border:1px solid #b49b69;background:linear-gradient(145deg,#eee4ce,#d8c9a8);color:#354237;box-shadow:0 24px 90px #0009,inset 0 0 32px #fff5}
 .easter-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 16px;border-bottom:1px solid #9e8a6377;background:linear-gradient(110deg,#e9dfc7,#d8c9a9)}
@@ -2127,5 +2148,5 @@
  .easter-detail{padding:15px}
  .easter-detail h3{font-size:26px}
  .archive-footer{flex-direction:column}
- .archive-hero .easter-trigger{right:10px;bottom:10px}
+ .archive-hero .easter-hotspot{right:10px;bottom:10px}
 }
