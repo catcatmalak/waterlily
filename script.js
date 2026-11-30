@@ -412,8 +412,10 @@ const level = episode <= 7 ? "Светлая зона" : episode <= 15 ? "Глу
 const polls = theoriesData.polls || [];
 const completed = polls.filter(item => localStorage.getItem("waterlily-poll-"+item.id) !== null).length;
 container.innerHTML = "";
-container.appendChild(createElement("span","tag","ДОСЬЕ № WL—READER"));
-container.appendChild(createElement("h3","","Читательский профиль"));
+container.appendChild(createElement("span","tag dossier-tag","ДОСЬЕ № WL—READER"));
+
+const profile = createElement("section","dossier-profile");
+profile.appendChild(createElement("h3","","Читательский профиль"));
 const rows = [
 ["Последняя прочитанная серия",String(episode).padStart(2,"0")+" / 23"],
 ["Уровень спойлеров",level],
@@ -422,13 +424,15 @@ const rows = [
 rows.forEach(([label,value]) => {
 const row = createElement("div","dossier-row");
 row.append(createElement("span","",label),createElement("strong","",value));
-container.appendChild(row);
+profile.appendChild(row);
 });
+
+const appearance = createElement("section","dossier-appearance");
+appearance.appendChild(createElement("h3","riley-look-heading","Внешность Райли"));
+appearance.appendChild(createElement("p","dossier-note","Выбери один из четырёх вариантов. Выбор сохранится в этом браузере и будет использоваться в карточке Райли."));
 const riley = people.find(person => person.id === "riley-pierce");
 const selectedLookId = localStorage.getItem("waterlily-riley-look") || "";
 const selectedLook = (riley?.looks || []).find(look => look.id === selectedLookId);
-container.appendChild(createElement("h3","riley-look-heading","Внешность Райли"));
-container.appendChild(createElement("p","dossier-note","Выбери один из четырёх вариантов. Выбор сохранится в этом браузере и будет использоваться в карточке Райли."));
 const choices = createElement("div","riley-look-choices");
 (riley?.looks || []).forEach(look => {
 const choice = document.createElement("button");
@@ -453,8 +457,9 @@ render(document.getElementById("search")?.value || "");
 });
 choices.appendChild(choice);
 });
-container.appendChild(choices);
-if (selectedLook) container.appendChild(createElement("p","riley-look-selected","Выбрана: " + selectedLook.label));
+appearance.appendChild(choices);
+if (selectedLook) appearance.appendChild(createElement("p","riley-look-selected","Выбрана: " + selectedLook.label));
+container.append(profile,appearance);
 }
 function renderPolls(container) {
 const selectedEpisode = getSelectedEpisode();
