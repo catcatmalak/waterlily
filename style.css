@@ -600,3 +600,272 @@
  .location-map-sidebar{padding:14px}
  .location-map-list{grid-template-columns:1fr}
 }
+
+
+/* LOCATION ATLAS — refined archival cartography */
+.location-map-panel>h2{
+  position:relative;
+  margin-bottom:8px;
+  letter-spacing:.025em;
+}
+.location-map-panel>h2:before{
+  content:"FIELD ATLAS  /  WL-01";
+  display:block;
+  margin-bottom:9px;
+  color:#b9a77d;
+  font:700 9px Manrope,sans-serif;
+  letter-spacing:.24em;
+}
+.location-map-panel>.intro{
+  max-width:760px;
+  color:#aebbb0;
+  line-height:1.75;
+}
+.location-map-switcher{
+  gap:0;
+  width:max-content;
+  max-width:100%;
+  padding:4px;
+  border:1px solid #a99a7455;
+  background:#101a18;
+  box-shadow:inset 0 1px 8px #0005;
+}
+.location-map-switcher button{
+  min-width:190px;
+  padding:13px 20px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#aeb9ad;
+  font:600 10px Manrope,sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.location-map-switcher button.active,
+.location-map-switcher button:hover{
+  border-color:#c5b48699;
+  background:linear-gradient(135deg,#d4c49b,#a99569);
+  color:#17211e;
+}
+.location-map-layout{
+  grid-template-columns:minmax(0,1.58fr) minmax(290px,.82fr);
+  gap:18px;
+}
+.location-map-surface{
+  aspect-ratio:1.48/1;
+  border:1px solid #c2b18499;
+  outline:1px solid #c2b18433;
+  outline-offset:4px;
+  background-color:#202d29;
+  background-image:
+    radial-gradient(ellipse at 18% 80%,#66847b28,transparent 34%),
+    radial-gradient(ellipse at 80% 16%,#b5a47718,transparent 32%),
+    repeating-linear-gradient(0deg,transparent 0 31px,#c5b88a0b 32px),
+    repeating-linear-gradient(90deg,transparent 0 31px,#c5b88a0b 32px),
+    radial-gradient(#d5c49a18 .7px,transparent .8px);
+  background-size:auto,auto,32px 32px,32px 32px,7px 7px;
+  box-shadow:inset 0 0 80px #080f0e99,0 16px 36px #0004;
+}
+.location-map-surface:before{
+  content:"✥";
+  position:absolute;
+  z-index:2;
+  top:20px;
+  right:24px;
+  display:grid;
+  place-items:center;
+  width:54px;
+  height:54px;
+  border:1px solid #c5b48688;
+  border-radius:50%;
+  color:#d5c49a;
+  font:30px Georgia,serif;
+  text-shadow:0 1px 6px #000;
+  background:#17231f88;
+  box-shadow:0 2px 12px #0005,inset 0 0 0 4px #17231f,inset 0 0 0 5px #c5b48655;
+}
+.location-map-surface:after{
+  inset:10px;
+  border:1px solid #c5b48677;
+  outline:1px solid #c5b48622;
+  outline-offset:4px;
+}
+.location-map-drawing{filter:drop-shadow(0 2px 2px #0b1110aa)}
+.map-water-shape{fill:#1e4141;opacity:.97}
+.map-coastline{stroke:#b5c3a5;stroke-width:3;stroke-dasharray:2 8;opacity:.9}
+.map-road{stroke:#d2bd8c;stroke-width:10;opacity:.28}
+.map-road-secondary{stroke-width:5;stroke-dasharray:5 10;opacity:.5}
+.map-river{stroke:#6f9990;stroke-width:16;opacity:.32}
+.map-svg-label{fill:#e2d3ac;font:600 24px Georgia,serif;letter-spacing:4px;opacity:.88}
+.map-water-label{fill:#a8c3b9;font-size:19px;letter-spacing:8px}
+.map-svg-small{fill:#d0c39e;font-size:10px;letter-spacing:2px;opacity:.85}
+.map-estate-boundary{fill:#b5b28a0b;stroke:#d2c49b99;stroke-width:2;stroke-dasharray:4 8}
+.map-garden-path{stroke:#d0bd8c;stroke-width:4;stroke-dasharray:3 9;opacity:.52}
+.map-building{fill:#515c4b;stroke:#e0cc98;stroke-width:3}
+.map-building-detail{fill:#263d36;stroke:#d1bd8c;stroke-width:2}
+.location-map-heading{
+  left:28px;
+  top:25px;
+  gap:5px;
+}
+.location-map-heading:before{
+  content:"КАРТОГРАФИЧЕСКИЙ АРХИВ";
+  color:#c8b98f;
+  font:700 8px Manrope,sans-serif;
+  letter-spacing:.22em;
+}
+.location-map-heading strong{
+  font:30px 'Cormorant Garamond',Georgia,serif;
+  letter-spacing:.03em;
+}
+.location-map-heading span{
+  max-width:300px;
+  font-size:9px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.location-map-pin{
+  width:36px;
+  height:36px;
+  border:1px solid #ead8a9;
+  border-radius:50% 50% 50% 8px;
+  transform:translate(-50%,-50%) rotate(-45deg);
+  background:linear-gradient(145deg,#d6c18d,#89764e);
+  color:#17211e;
+  box-shadow:0 4px 12px #0009,inset 0 0 0 3px #25342e,inset 0 0 0 4px #e0cc98;
+  font:700 9px Manrope;
+}
+.location-map-pin::first-letter{transform:rotate(45deg)}
+.location-map-pin:hover,.location-map-pin.selected{
+  transform:translate(-50%,-50%) rotate(-45deg) scale(1.13);
+  background:#f0dfb0;
+  color:#14201c;
+  box-shadow:0 0 0 6px #d4c39426,0 5px 15px #000a,inset 0 0 0 3px #25342e,inset 0 0 0 4px #fff0c4;
+}
+.location-map-footer{
+  left:26px;
+  bottom:22px;
+  padding:7px 10px;
+  border:1px solid #c5b48655;
+  background:#101a18b8;
+  color:#d0c39e;
+  font-size:8px;
+  letter-spacing:.17em;
+}
+.location-map-note{
+  padding:11px 14px;
+  border-left:2px solid #b9a77d88;
+  background:#17231f99;
+  color:#aab8ac;
+  font-size:10px;
+  line-height:1.7;
+}
+.location-map-sidebar{
+  padding:20px;
+  border:1px solid #b8a77a66;
+  background:
+    linear-gradient(135deg,#28352fdd,#17221f),
+    repeating-linear-gradient(0deg,transparent 0 28px,#c4b58a08 29px);
+  box-shadow:0 12px 30px #0003,inset 0 1px #ffffff08;
+}
+.location-map-sidebar>h3{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 15px;
+  padding-bottom:12px;
+  border-bottom:1px solid #b9ad8b55;
+  color:#e4d7b8;
+  font:28px 'Cormorant Garamond',Georgia,serif;
+}
+.location-map-sidebar>h3:before{
+  content:"";
+  width:19px;
+  height:1px;
+  background:#c7b486;
+}
+.location-map-list{gap:6px;max-height:330px}
+.location-map-list-item{
+  grid-template-columns:34px minmax(0,1fr) 18px;
+  gap:10px;
+  padding:11px 9px;
+  border:1px solid #b9ad8b1c;
+  background:#101a1877;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.location-map-list-item:hover,.location-map-list-item.selected{
+  transform:translateX(2px);
+  border-color:#c7b48688;
+  background:#344139;
+  color:#f0e4c8;
+}
+.location-map-list-number{
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border:1px solid #bba97a88;
+  border-radius:50%;
+  color:#d5c18f;
+  font:700 9px Manrope;
+}
+.location-map-list-title{font-size:10px;line-height:1.45}
+.location-map-list-arrow{font-size:15px;color:#c5b486}
+.location-map-detail{
+  margin-top:17px;
+  padding:19px;
+  border:1px solid #b9ad8b55;
+  border-top:2px solid #b9a77d;
+  background:linear-gradient(145deg,#111d1a,#1c2924);
+  box-shadow:inset 0 1px #ffffff08;
+}
+.location-map-detail h3{
+  margin:13px 0 9px;
+  color:#eee0bf;
+  font:30px 'Cormorant Garamond',Georgia,serif;
+  line-height:1.05;
+}
+.location-map-detail p{font-size:11px;line-height:1.75}
+.location-map-detail .tag{
+  border:1px solid #b9a77d66;
+  background:#b9a77d18;
+  color:#d5c49a;
+  letter-spacing:.08em;
+}
+.location-map-certainty{
+  padding-top:8px;
+  border-top:1px solid #b9ad8b33;
+  color:#d1bd8d;
+  font-size:8px;
+  letter-spacing:.12em;
+}
+.location-map-unplaced{
+  padding:15px 3px 0;
+  border-top:1px dashed #b9ad8b55;
+}
+.location-map-unplaced h4{
+  font:22px 'Cormorant Garamond',Georgia,serif;
+  color:#d9c89e;
+}
+.location-map-unplaced strong{font-size:10px;letter-spacing:.03em}
+.location-map-unplaced p{font-size:10px;line-height:1.65}
+@media(max-width:900px){
+ .location-map-layout{grid-template-columns:1fr;gap:22px}
+ .location-map-surface{aspect-ratio:1.42/1}
+ .location-map-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .location-map-switcher{display:grid;width:100%;grid-template-columns:1fr 1fr}
+ .location-map-switcher button{min-width:0;padding:12px 7px;font-size:8px;letter-spacing:.08em}
+ .location-map-surface{aspect-ratio:1/1}
+ .location-map-surface:before{top:15px;right:17px;width:42px;height:42px;font-size:24px}
+ .location-map-heading{left:18px;top:18px}
+ .location-map-heading strong{font-size:23px}
+ .location-map-heading span{max-width:205px;font-size:7px;line-height:1.5}
+ .location-map-pin{width:31px;height:31px;font-size:8px}
+ .location-map-footer{left:16px;bottom:15px;padding:5px 7px;font-size:6px}
+ .location-map-sidebar{padding:15px}
+ .location-map-list{grid-template-columns:1fr}
+ .location-map-detail{padding:15px}
+ .location-map-detail h3{font-size:27px}
+}
