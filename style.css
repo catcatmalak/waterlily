@@ -1003,3 +1003,8 @@
 .story-line-chapter p{line-height:1.7;margin:5px 0 0}
 .story-line-chapter .tag{font-size:10px}
 @media(max-width:600px){.story-line-card{padding:16px 14px}.story-line-card>h3{font-size:22px}}
+
+/* Исправление наложения порядковых номеров на текст в хронологии */
+.timeline-card{padding:22px 26px}
+.timeline-index{position:static;display:block;width:max-content;max-width:100%;margin:0 0 9px;line-height:1.4}
+@media(max-width:760px){.timeline-card{padding:18px 16px}.timeline-index{position:static;left:auto;top:auto;margin:0 0 9px}}
