@@ -626,12 +626,17 @@ function renderLocationMap() {
  if (activeLocationMap === "town") {
   svg.innerHTML = `
    <defs>
+    <linearGradient id="town-land-wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eadfc4"/><stop offset=".48" stop-color="#d8d1ad"/><stop offset="1" stop-color="#c5c6a4"/></linearGradient>
+    <linearGradient id="town-sea-wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8eb8b2"/><stop offset=".55" stop-color="#a8c9c0"/><stop offset="1" stop-color="#6f9c99"/></linearGradient>
+    <pattern id="town-wave" width="54" height="26" patternUnits="userSpaceOnUse"><path d="M2 12q8-6 16 0t16 0t16 0" fill="none" stroke="#f1ead4" stroke-width="1.3" opacity=".55"/></pattern>
     <pattern id="town-paper-grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#887b5d" stroke-width="1" opacity=".12"/></pattern>
     <pattern id="town-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#8b8064" stroke-width="1" opacity=".2"/></pattern>
    </defs>
-   <rect width="1000" height="650" fill="#dfd2b5"/>
+   <rect width="1000" height="650" fill="url(#town-land-wash)"/>
    <rect width="1000" height="650" fill="url(#town-paper-grid)"/>
-   <path class="map-water-shape" d="M0 0H194C225 70 168 132 207 208S181 331 224 408 174 540 211 650H0Z"/>
+   <path class="map-water-shape" d="M0 0H194C225 70 168 132 207 208S181 331 224 408 174 540 211 650H0Z" style="fill:url(#town-sea-wash)"/>
+   <path d="M0 0H194C225 70 168 132 207 208S181 331 224 408 174 540 211 650H0Z" fill="url(#town-wave)" opacity=".8"/>
+   <path d="M228 70q38 25 15 67t18 70M231 250q34 23 8 58t22 66M235 450q32 22 5 54t20 65" fill="none" stroke="#f5ecd4" stroke-width="5" opacity=".5"/>
    <path class="map-coast-shadow" d="M184 0C215 76 159 131 198 210S172 331 215 408 165 541 202 650"/>
    <path class="map-coastline" d="M194 0C225 70 168 132 207 208S181 331 224 408 174 540 211 650"/>
    <path class="map-contour" d="M260 40C350 15 430 35 495 88S640 140 735 108 900 78 970 118M252 62C340 40 430 58 492 110S640 162 738 132 900 102 982 143M270 555C370 510 450 530 520 570S690 620 790 585 900 550 980 580"/>
@@ -661,13 +666,16 @@ function renderLocationMap() {
  } else {
   svg.innerHTML = `
    <defs>
+    <linearGradient id="manor-meadow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d8b2"/><stop offset=".5" stop-color="#b9c49c"/><stop offset="1" stop-color="#a9b894"/></linearGradient>
+    <linearGradient id="manor-roof-wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8064"/><stop offset="1" stop-color="#665b4c"/></linearGradient>
+    <radialGradient id="manor-flower"><stop offset="0" stop-color="#f0d7b4"/><stop offset=".55" stop-color="#d4a9a0"/><stop offset="1" stop-color="#b27e83"/></radialGradient>
     <pattern id="manor-paper-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#887b5d" stroke-width="1" opacity=".13"/></pattern>
     <pattern id="manor-garden-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#71806a" stroke-width="1" opacity=".2"/></pattern>
    </defs>
-   <rect width="1000" height="650" fill="#dfd2b5"/>
+   <rect width="1000" height="650" fill="#e1d6b8"/>
    <rect width="1000" height="650" fill="url(#manor-paper-grid)"/>
    <path class="map-estate-boundary" d="M70 65Q480 35 920 65L950 570Q520 615 70 590Z"/>
-   <path class="map-manor-lawn" d="M110 100Q270 55 380 115T650 95Q850 90 895 220L900 480Q760 575 570 540T160 555Q95 400 110 100Z"/>
+   <path class="map-manor-lawn" style="fill:url(#manor-meadow)" d="M110 100Q270 55 380 115T650 95Q850 90 895 220L900 480Q760 575 570 540T160 555Q95 400 110 100Z"/>
    <path class="map-garden-bed" d="M130 125Q270 75 370 135T640 120Q830 115 870 225L875 455Q760 525 575 505T180 520Q125 390 130 125Z"/>
    <path class="map-garden-path" d="M500 320C420 250 300 230 190 300S160 450 270 490 440 450 500 390"/>
    <path class="map-garden-path" d="M540 320C660 250 780 250 840 330S800 470 680 500 560 440 540 390"/>
@@ -680,6 +688,9 @@ function renderLocationMap() {
    <path class="map-house-wing" d="M445 270H575V360H445Z"/>
    <path class="map-house-door" d="M493 360V315Q510 290 527 315V360Z"/>
    <rect class="map-guest-house" x="130" y="390" width="100" height="65" rx="2"/>
+   <g fill="url(#manor-flower)" stroke="#9e7b6d" stroke-width="1" opacity=".9"><circle cx="290" cy="145" r="7"/><circle cx="315" cy="155" r="6"/><circle cx="340" cy="145" r="7"/><circle cx="700" cy="160" r="7"/><circle cx="725" cy="172" r="6"/><circle cx="750" cy="160" r="7"/><circle cx="300" cy="500" r="7"/><circle cx="325" cy="510" r="6"/><circle cx="350" cy="500" r="7"/></g>
+   <g fill="none" stroke="#7b8d6d" stroke-width="2" opacity=".7"><path d="M270 130q38-20 78 0M680 145q38-20 78 0M280 485q38-20 78 0"/></g>
+   <path d="M710 390q30-18 60 0t60 0" fill="none" stroke="#e6f0df" stroke-width="3" opacity=".7"/>
    <ellipse class="map-pool" cx="790" cy="395" rx="55" ry="30"/>
    <text x="510" y="210" text-anchor="middle" class="map-svg-label">ГЛАВНЫЙ ДОМ</text>
    <text x="510" y="345" text-anchor="middle" class="map-svg-small">ПОМЕСТЬЕ</text>
