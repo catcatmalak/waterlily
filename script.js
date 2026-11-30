@@ -139,6 +139,7 @@ marker.setAttribute("aria-hidden", "true");
 const content = createElement("div", "story-event-content");
 content.appendChild(createElement("span", "tag", event.type));
 content.appendChild(createElement("h4", "", event.title));
+if (event.image) { const image = document.createElement("img"); image.className = "story-event-image"; image.src = event.image; image.alt = "Поместье Фэйрчайлдов"; image.loading = "eager"; image.referrerPolicy = "no-referrer"; content.appendChild(image); }
 const toggle = createElement("button", "story-expand-button", "Развернуть историю");
 const details = createElement("div", "story-event-details");
 details.hidden = true;
