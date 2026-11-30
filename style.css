@@ -463,3 +463,47 @@
     object-position:center 18%;
   }
 }
+
+
+/* Мобильная сетка персонажей: две карточки в ряд */
+@media(max-width:560px){
+  #peopleGrid.grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    align-items:start;
+  }
+  #peopleGrid .people-card{
+    min-width:0;
+    padding:10px 9px;
+  }
+  #peopleGrid .people-card .people-portrait{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    margin-bottom:10px;
+  }
+  #peopleGrid .people-card .tag{
+    font-size:7px;
+    letter-spacing:.04em;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+  }
+  #peopleGrid .people-card h3{
+    font-size:20px;
+    line-height:1.05;
+    margin:9px 0 6px;
+    overflow-wrap:anywhere;
+  }
+  #peopleGrid .people-card>p{
+    font-size:10px;
+    line-height:1.45;
+    margin:5px 0;
+  }
+  #peopleGrid .people-card>button{
+    width:100%;
+    min-height:34px;
+    margin-top:8px;
+    padding:7px 5px;
+    font-size:10px;
+  }
+}
