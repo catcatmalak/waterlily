@@ -831,7 +831,12 @@ function attachEasterEggTriggers() {
    });
   }
   targets.forEach(target => {
-   if (target.querySelector('[data-easter-trigger="'+egg.id+'"]')) return;
+   const existingTrigger=target.querySelector('[data-easter-trigger="'+egg.id+'"]');
+   if (existingTrigger) {
+    existingTrigger.textContent=isEasterEggFound(egg.id)?"✦":"✧";
+    existingTrigger.title=isEasterEggFound(egg.id)?"Найдено: "+egg.title:"Здесь спрятана деталь";
+    return;
+   }
    const trigger = createElement("button","easter-trigger",isEasterEggFound(egg.id)?"✦":"✧");
    trigger.type="button";
    trigger.dataset.easterTrigger=egg.id;
@@ -1097,6 +1102,7 @@ function renderLocationMap() {
  }
  layout.append(visual,sidebar);
  root.appendChild(layout);
+ attachEasterEggTriggers();
 }
 document.querySelectorAll("[data-map-view]").forEach(button => {
  button.addEventListener("click",() => {
