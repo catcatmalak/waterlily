@@ -946,3 +946,47 @@
   .location-map-heading strong{color:#3f493e}
   .location-map-heading span{color:#655e49}
 }
+
+
+/* Watercolour illustration pass: bring the atlas closer to the story's atmosphere */
+.location-map-surface{
+  background-color:#d8c8a7;
+  background-image:
+    radial-gradient(ellipse at 18% 18%,#f6e8c7aa 0,transparent 34%),
+    radial-gradient(ellipse at 78% 78%,#a4aa83aa 0,transparent 38%),
+    radial-gradient(ellipse at 55% 42%,#c4b38a66 0,transparent 52%),
+    repeating-linear-gradient(17deg,#75644709 0 1px,transparent 1px 6px);
+}
+.location-map-drawing{filter:drop-shadow(0 1px 1px #66583b22)}
+.map-water-shape{filter:saturate(1.12)}
+.map-coast-shadow{stroke:#f2e5c7;stroke-width:16;opacity:.5}
+.map-coastline{stroke:#6f897a;stroke-width:3;opacity:1}
+.map-contour{stroke:#9b9873;stroke-width:1.35;opacity:.56}
+.map-road{stroke:#c49c69;stroke-width:17;opacity:.9}
+.map-road-center{stroke:#f4e7c9;stroke-width:2.5;stroke-dasharray:10 9}
+.map-road-secondary{stroke:#b69b70;stroke-width:10;opacity:.72}
+.map-town-blocks{fill:#c0a986;stroke:#9b8968;stroke-width:2;opacity:.58}
+.map-woodland{fill:#849b79;stroke:#647c64;stroke-width:2;opacity:.78}
+.map-tree-dots{fill:#657e62;stroke:#49654f;stroke-width:1.5;opacity:.9}
+.map-svg-label{fill:#3f5146;text-shadow:0 1px #f4e8cc;font-size:27px}
+.map-water-label{fill:#527f7c;font-size:18px;font-style:italic;letter-spacing:6px}
+.map-svg-small{fill:#756648;font-size:10px}
+.map-manor-lawn{fill:#b8c39b;stroke:#899878;stroke-width:2}
+.map-garden-bed{fill:#c9c79d;stroke:#99966f;stroke-width:1.5}
+.map-garden-path{stroke:#c29e70;stroke-width:9;opacity:.9}
+.map-manor-trees{fill:#839873;stroke:#536f58;stroke-width:2;opacity:.94}
+.map-building{fill:#c2a27a;stroke:#745d45;stroke-width:4}
+.map-building-detail{fill:#e2d0aa;stroke:#80684c;stroke-width:2}
+.map-house-roof{fill:#8e7158;stroke:#5f4e40;stroke-width:3}
+.map-house-wing{fill:#d0b58a;stroke:#80684c;stroke-width:2}
+.map-house-door{fill:#755b45;stroke:#4e4536;stroke-width:2}
+.map-guest-house{fill:#c3a47a;stroke:#796548;stroke-width:3}
+.map-pool{fill:#8fb9b5;stroke:#5e8279;stroke-width:4}
+.map-manor-trees circle:nth-child(3n){fill:#718967}
+.map-manor-trees circle:nth-child(3n + 1){fill:#9baa7f}
+.location-map-heading strong{letter-spacing:.045em}
+.location-map-pin{background:linear-gradient(145deg,#536f5d,#29493f);border-color:#806b48}
+.location-map-pin:hover,.location-map-pin.selected{background:linear-gradient(145deg,#e9d8ae,#c8a86d)}
+.location-map-footer{background:#eee2c6e8;border-color:#9c875d;color:#5a5d46}
+.location-map-sidebar{background:linear-gradient(145deg,#28382f,#182620);border-color:#bca77677}
+.location-map-detail{background:linear-gradient(145deg,#192922,#24352b);border-color:#b9a77d66}
