@@ -3,6 +3,8 @@ const episodes = window.episodesData || [];
 const clues = window.cluesData || [];
 const story = window.storyData || [];
 const theoriesData = window.theoriesData || {};
+let activeLocationMap = "town";
+let selectedLocationId = null;
 const grid = document.getElementById("peopleGrid");
 const cluesGrid = document.getElementById("clues-container");
 const storyGrid = document.getElementById("story-container");
@@ -593,8 +595,6 @@ const searchInput = document.getElementById("search");
 if (searchInput) {searchInput.addEventListener("input", event => {render(event.target.value);});}
 
 // Интерактивные карты Уиндроуз-Бей и поместья Фэйрчайлдов
-let activeLocationMap = "town";
-let selectedLocationId = null;
 function renderLocationMap() {
  const root = document.getElementById("location-map-root");
  if (!root || !window.locationsData) return;
