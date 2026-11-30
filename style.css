@@ -1632,3 +1632,48 @@
   .map-hand-title{font-size:25px}
   .map-hand-subtitle{font-size:13px}
 }
+
+
+/* Location map sidebar: warm parchment typography for contrast on the dark-green panel */
+.location-map-sidebar>h3{
+  color:#f0e5cc!important;
+  border-bottom-color:#c4ad7b66!important;
+}
+.location-map-sidebar>h3:before{color:#d5bb83!important}
+.location-map-list-item{
+  color:#eee4ce!important;
+  background:linear-gradient(100deg,#31443a,#23372f)!important;
+  border-color:#c4ad7b44!important;
+}
+.location-map-list-title{color:#eee4ce!important}
+.location-map-list-number,.location-map-list-arrow{color:#d7bd85!important}
+.location-map-list-item:hover,
+.location-map-list-item.selected{
+  color:#fff1d2!important;
+  background:linear-gradient(100deg,#596347,#35483a)!important;
+  border-color:#d9c18c!important;
+}
+.location-map-list-item:hover .location-map-list-title,
+.location-map-list-item.selected .location-map-list-title{color:#fff1d2!important}
+.location-map-detail{
+  border-color:#c5ad7b!important;
+  border-top-color:#d7bd85!important;
+  background:linear-gradient(145deg,#34483b,#22362e)!important;
+  box-shadow:inset 0 0 24px #101c1688,0 4px 12px #0004!important;
+}
+.location-map-detail .tag{
+  color:#3b4030!important;
+  background:#e3d2a9!important;
+  border:1px solid #f0dfb8!important;
+}
+.location-map-detail h3{color:#f3e7cd!important}
+.location-map-detail p{color:#d9ddca!important}
+.location-map-detail .location-map-detail-note{
+  border-top-color:#c4ad7b66!important;
+  color:#c8c3a9!important;
+}
+.location-map-certainty{color:#e0c58c!important}
+.location-map-unplaced{border-top-color:#c4ad7b66!important}
+.location-map-unplaced h4{color:#e8d6ad!important}
+.location-map-unplaced strong{color:#eee4ce!important}
+.location-map-unplaced p{color:#cbd2c1!important}
