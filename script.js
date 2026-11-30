@@ -587,9 +587,106 @@ renderDiscussionTopics();
 renderDossier();
 renderReaderQuestions();
 renderDocuments();
+renderLocationMap();
 // Поиск персонажей
 const searchInput = document.getElementById("search");
 if (searchInput) {searchInput.addEventListener("input", event => {render(event.target.value);});}
+
+// Интерактивные карты Уиндроуз-Бей и поместья Фэйрчайлдов
+let activeLocationMap = "town";
+let selectedLocationId = null;
+function renderLocationMap() {
+ const root = document.getElementById("location-map-root");
+ if (!root || !window.locationsData) return;
+ const mapData = window.locationsData[activeLocationMap];
+ if (!mapData) return;
+ const episode = getSelectedEpisode();
+ const available = mapData.locations.filter(item => Number(item.episode) <= episode);
+ if (!selectedLocationId || !available.some(item => item.id === selectedLocationId)) {
+  selectedLocationId = available[0]?.id || null;
+ }
+ document.querySelectorAll("[data-map-view]").forEach(button => {
+  const active = button.dataset.mapView === activeLocationMap;
+  button.classList.toggle("active", active);
+  button.setAttribute("aria-pressed", String(active));
+ });
+ root.innerHTML = "";
+ const layout = createElement("div","location-map-layout");
+ const visual = createElement("div","location-map-visual");
+ const surface = createElement("div","location-map-surface " + (activeLocationMap === "manor" ? "manor-surface" : "town-surface"));
+ surface.setAttribute("role","img");
+ surface.setAttribute("aria-label",mapData.title + ". Схематическая карта с отметками доступных мест.");
+ const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 1000 650");
+ svg.setAttribute("class","location-map-drawing");
+ svg.setAttribute("aria-hidden","true");
+ if (activeLocationMap === "town") {
+  svg.innerHTML = '<path class="map-water-shape" d="M0 0H190C220 80 165 130 205 210S180 330 225 410 170 540 210 650H0Z"/><path class="map-coastline" d="M190 0C220 80 165 130 205 210S180 330 225 410 170 540 210 650"/><path class="map-road" d="M390 -20C420 100 380 160 500 245S620 360 550 470 510 570 610 680"/><path class="map-road map-road-secondary" d="M260 180C390 220 520 190 690 250S850 340 1030 320"/><path class="map-road map-road-secondary" d="M320 480C450 420 660 450 820 560"/><path class="map-river" d="M900 -20C840 90 910 170 840 260S900 410 820 520 850 610 790 680"/><text x="65" y="310" class="map-svg-label map-water-label">ОКЕАН</text><text x="510" y="115" class="map-svg-label">УИНДРОУЗ-БЕЙ</text><text x="710" y="620" class="map-svg-small">СХЕМА • НЕ В МАСШТАБЕ</text>';
+ } else {
+  svg.innerHTML = '<path class="map-estate-boundary" d="M70 65L920 65 950 570 70 590Z"/><path class="map-garden-path" d="M500 320C420 250 300 230 190 300S160 450 270 490 440 450 500 390"/><path class="map-garden-path" d="M540 320C660 250 780 250 840 330S800 470 680 500 560 440 540 390"/><path class="map-garden-path" d="M500 310L500 120M540 350L830 350M500 390L500 540"/><rect class="map-building" x="380" y="230" width="260" height="170" rx="3"/><rect class="map-building-detail" x="445" y="270" width="130" height="90"/><text x="510" y="215" text-anchor="middle" class="map-svg-label">ГЛАВНЫЙ ДОМ</text><text x="500" y="335" text-anchor="middle" class="map-svg-small">ПОМЕСТЬЕ</text><text x="100" y="115" class="map-svg-small">УСЛОВНАЯ ГРАНИЦА ТЕРРИТОРИИ</text><text x="710" y="555" class="map-svg-small">СХЕМА • НЕ ПЛАН ПОСТРОЕК</text>';
+ }
+ surface.appendChild(svg);
+ const mapTitle = createElement("div","location-map-heading");
+ mapTitle.append(createElement("strong","",mapData.title),createElement("span","",mapData.subtitle));
+ surface.appendChild(mapTitle);
+ available.forEach((item,index) => {
+  const pin = createElement("button","location-map-pin" + (item.id === selectedLocationId ? " selected" : ""),String(index+1).padStart(2,"0"));
+  pin.type = "button";
+  pin.style.left = item.x + "%";
+  pin.style.top = item.y + "%";
+  pin.setAttribute("aria-label","Открыть место: " + item.title);
+  pin.setAttribute("aria-pressed",String(item.id === selectedLocationId));
+  pin.addEventListener("click",() => {selectedLocationId = item.id;renderLocationMap();});
+  surface.appendChild(pin);
+ });
+ const mapFooter = createElement("div","location-map-footer","ОТМЕТКИ ПОЯВЛЯЮТСЯ ПО МЕРЕ ОТКРЫТИЯ СЕРИЙ");
+ surface.appendChild(mapFooter);
+ visual.appendChild(surface);
+ visual.appendChild(createElement("p","location-map-note",mapData.note));
+ const sidebar = createElement("aside","location-map-sidebar");
+ sidebar.appendChild(createElement("h3","","Места на карте"));
+ const list = createElement("div","location-map-list");
+ available.forEach((item,index) => {
+  const button = createElement("button","location-map-list-item" + (item.id === selectedLocationId ? " selected" : ""));
+  button.type = "button";
+  button.append(createElement("span","location-map-list-number",String(index+1).padStart(2,"0")),createElement("span","location-map-list-title",item.title),createElement("span","location-map-list-arrow","↗"));
+  button.setAttribute("aria-pressed",String(item.id === selectedLocationId));
+  button.addEventListener("click",() => {selectedLocationId = item.id;renderLocationMap();});
+  list.appendChild(button);
+ });
+ sidebar.appendChild(list);
+ const selected = available.find(item => item.id === selectedLocationId);
+ const detail = createElement("article","location-map-detail");
+ if (selected) {
+  detail.appendChild(createElement("span","tag",selected.kind + " · впервые открывается с " + selected.episode + " серии"));
+  detail.appendChild(createElement("h3","",selected.title));
+  detail.appendChild(createElement("p","",selected.description));
+  detail.appendChild(createElement("p","location-map-detail-note",selected.details));
+  detail.appendChild(createElement("span","location-map-certainty",selected.status));
+ } else {
+  detail.appendChild(createElement("p","","Для этой серии пока нет открытых отметок на карте."));
+ }
+ sidebar.appendChild(detail);
+ if (mapData.offMap?.length) {
+  const offMap = createElement("div","location-map-unplaced");
+  offMap.appendChild(createElement("h4","","Упоминается, но не нанесено"));
+  mapData.offMap.forEach(item => {
+   offMap.appendChild(createElement("strong","",item.title));
+   offMap.appendChild(createElement("p","",item.description));
+  });
+  sidebar.appendChild(offMap);
+ }
+ layout.append(visual,sidebar);
+ root.appendChild(layout);
+}
+document.querySelectorAll("[data-map-view]").forEach(button => {
+ button.addEventListener("click",() => {
+  activeLocationMap = button.dataset.mapView;
+  selectedLocationId = null;
+  renderLocationMap();
+ });
+});
+
 // Единый переход между внутренними страницами архива
 function showPanel(panelId) {
  document.querySelectorAll(".main-nav button").forEach(item => item.classList.remove("active"));
@@ -665,7 +762,8 @@ renderDiscussionTopics();
 renderDossier();
 renderReaderQuestions();
 renderEpisodeDescription();
-renderDocuments();}
+renderDocuments();
+renderLocationMap();}
 // Кнопки серий под меню
 document.querySelectorAll("[data-view-episode]").forEach(button => {
 button.addEventListener("click", () => {
