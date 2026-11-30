@@ -2,10 +2,10 @@ window.peopleData = [
 {id: "riley-pierce",
 
 looks: [
-{ id: "european", label: "Европейская" , image: "assets/characters/waterlily_portraits_webp-1/assets/characters/portrait-29.webp"},
-{ id: "east-asian", label: "Восточноазиатская" , image: "assets/characters/waterlily_portraits_webp-1/assets/characters/portrait-30.webp"},
-{ id: "latina", label: "Латиноамериканская" , image: "assets/characters/waterlily_portraits_webp-1/assets/characters/portrait-31.webp"},
-{ id: "afro", label: "Афро" , image: "assets/characters/waterlily_portraits_webp-1/assets/characters/portrait-32.webp"}
+{ id: "european", label: "Европейская" , image: "assets/characters/waterlily_portraits_webp-1/assets/characters/portrait-31.webp"},
+{ id: "east-asian", label: "Восточноазиатская" , image: "assets/characters/waterlily_portraits_webp-1/assets/characters/portrait-32.webp"},
+{ id: "latina", label: "Латиноамериканская" , image: "assets/characters/waterlily_portraits_webp-1/assets/characters/portrait-29.webp"},
+{ id: "afro", label: "Афро" , image: "assets/characters/waterlily_portraits_webp-1/assets/characters/portrait-30.webp"}
 ],name: "Райли Пирс",
 role: "Главная героиня",
 firstEpisode: 1,
