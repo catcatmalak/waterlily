@@ -408,3 +408,23 @@
 .theory-card h3,.document-card h3{font-size:21px}
 }
 
+/* История дела: компактные строки, раскрытие только по кнопке */
+.story-event-list{gap:9px}
+.story-event-card{padding:9px 12px;gap:8px;align-items:center}
+.story-event-marker{top:50%;transform:translateY(-50%)}
+.story-event-content{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tag tag" "heading action";align-items:center;column-gap:12px;row-gap:2px}
+.story-event-content>.tag{grid-area:tag;justify-self:start;margin:0;font-size:9px;padding:2px 6px}
+.story-event-content>h4{grid-area:heading;margin:0;font-size:20px;line-height:1.15;min-width:0}
+.story-event-content>.story-event-image{grid-column:1/-1;grid-row:3;width:min(100%,520px);margin:10px 0 6px}
+.story-event-content>.story-expand-button{grid-area:action;justify-self:end;align-self:center;white-space:nowrap;margin:0;padding:6px 9px;font-size:9px;min-height:0;width:auto}
+.story-event-details{grid-column:1/-1;margin:7px 0 0;padding-top:7px}
+.story-event-details p{margin:5px 0;font-size:12px;line-height:1.6}
+@media(max-width:560px){
+.story-event-list{gap:8px;padding-left:18px}
+.story-event-card{padding:8px 9px;gap:6px}
+.story-event-content{column-gap:6px}
+.story-event-content>h4{font-size:18px}
+.story-event-content>.story-expand-button{padding:6px 7px;font-size:8px}
+.story-event-marker{left:-18px}
+}
+
