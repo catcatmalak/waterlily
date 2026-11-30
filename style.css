@@ -1512,3 +1512,27 @@
  .location-map-list{grid-template-columns:1fr}
  .location-map-detail{padding:15px 13px}
 }
+
+/* Fix: atlas title and series caption live outside the illustrated map */
+.location-map-visual{display:flex;flex-direction:column;gap:0}
+.location-map-heading{
+ position:relative!important;inset:auto!important;z-index:1;
+ display:flex;flex-direction:column;gap:5px;width:fit-content;max-width:100%;
+ margin:0 0 13px 5px;padding:10px 17px 11px;
+ border:1px solid #aa956a;background:linear-gradient(110deg,#eee4cc,#dfd1af);
+ box-shadow:0 4px 12px #0003,inset 0 0 0 3px #f7eedb88;pointer-events:auto;
+}
+.location-map-heading:before{content:"✧  АТЛАС МЕСТНОСТИ  ✧";color:#81724f;font:700 7px Manrope,sans-serif;letter-spacing:.2em}
+.location-map-heading strong{color:#34483d!important;font:600 clamp(23px,2.4vw,31px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;text-shadow:0 1px #f7eedb!important}
+.location-map-heading span{max-width:none!important;color:#6b6b52!important;font:8px/1.5 Manrope,sans-serif;letter-spacing:.13em;text-shadow:none!important}
+.location-map-footer{
+ position:relative!important;inset:auto!important;z-index:1;display:block;width:fit-content;max-width:100%;
+ margin:12px 0 0 5px;padding:7px 10px;border:1px solid #9a885f99;background:#eee3c9;
+ color:#5d6049!important;box-shadow:0 2px 8px #51472d22;font:700 7px/1.5 Manrope,sans-serif;letter-spacing:.12em;
+}
+@media(max-width:560px){
+ .location-map-heading{margin:0 0 10px 3px;padding:8px 11px}
+ .location-map-heading strong{font-size:22px}
+ .location-map-heading span{font-size:7px}
+ .location-map-footer{margin:10px 0 0 3px;font-size:6px}
+}
