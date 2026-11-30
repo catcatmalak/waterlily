@@ -559,23 +559,85 @@ choice.addEventListener("click",()=>{setStored("waterlily-riley-look",look.id);r
 choices.appendChild(choice);
 });
 preferences.appendChild(choices);
-const personLabel=createElement("label","dossier-select-label","Любимый персонаж");
-const personSelect=document.createElement("select");
-personSelect.className="dossier-select";
-personSelect.appendChild(new Option("Пока не выбрано",""));
-availablePeople.forEach(person=>personSelect.appendChild(new Option(person.name,person.id)));
-personSelect.value=getStored("waterlily-favorite-person");
-personSelect.addEventListener("change",()=>setStored("waterlily-favorite-person",personSelect.value));
-personLabel.appendChild(personSelect);
-const theoryLabel=createElement("label","dossier-select-label","Главная версия читателя");
-const theorySelect=document.createElement("select");
-theorySelect.className="dossier-select";
-theorySelect.appendChild(new Option("Пока не выбрана",""));
-theories.forEach(theory=>theorySelect.appendChild(new Option(theory.title,theory.id)));
-theorySelect.value=getStored("waterlily-reader-theory");
-theorySelect.addEventListener("change",()=>setStored("waterlily-reader-theory",theorySelect.value));
-theoryLabel.appendChild(theorySelect);
-preferences.append(personLabel,theoryLabel);
+
+function openPreferencePicker(kind) {
+ const isPerson=kind==="person";
+ const key=isPerson?"waterlily-favorite-person":"waterlily-reader-theory";
+ const items=isPerson?availablePeople:theories;
+ const selectedValue=getStored(key);
+ const overlay=createElement("div","dossier-picker-overlay");
+ overlay.setAttribute("role","presentation");
+ const dialog=createElement("section","dossier-picker-dialog");
+ dialog.setAttribute("role","dialog");
+ dialog.setAttribute("aria-modal","true");
+ dialog.setAttribute("aria-labelledby","dossier-picker-title");
+ const header=createElement("div","dossier-picker-header");
+ const heading=createElement("div","dossier-picker-heading");
+ heading.append(createElement("span","dossier-picker-kicker",isPerson?"PERSONAL INDEX / PEOPLE":"PERSONAL INDEX / THEORY"));
+ heading.appendChild(createElement("h3","",isPerson?"Выбери любимого персонажа":"Выбери главную версию"));
+ heading.appendChild(createElement("p","",isPerson?"Все персонажи, доступные на выбранной серии.":"Теории, которые уже открыты на выбранной серии."));
+ const close=createElement("button","dossier-picker-close","×");
+ close.type="button";close.setAttribute("aria-label","Закрыть окно выбора");
+ close.addEventListener("click",()=>overlay.remove());
+ header.append(heading,close);
+ const actions=createElement("div","dossier-picker-actions");
+ const reset=createElement("button","dossier-picker-reset","Сбросить выбор");
+ reset.type="button";
+ reset.addEventListener("click",()=>{setStored(key,"");overlay.remove();renderDossier();});
+ actions.appendChild(reset);
+ const grid=createElement("div","dossier-picker-grid"+(isPerson?" people-picker-grid":" theory-picker-grid"));
+ items.forEach(item=>{
+  const id=isPerson?item.id:item.id;
+  const title=isPerson?item.name:item.title;
+  const card=createElement("button","dossier-picker-card"+(id===selectedValue?" selected":""));
+  card.type="button";card.setAttribute("aria-pressed",String(id===selectedValue));
+  if(isPerson&&item.image){
+   const image=document.createElement("img");image.src=item.image;image.alt="";image.loading="lazy";image.decoding="async";card.appendChild(image);
+  } else if(isPerson) {
+   card.appendChild(createElement("span","dossier-picker-monogram",String(title||"?").trim().slice(0,1).toUpperCase()));
+  } else {
+   card.appendChild(createElement("span","dossier-picker-theory-mark","✧"));
+  }
+  const copy=createElement("span","dossier-picker-copy");
+  copy.appendChild(createElement("strong","",title));
+  if(isPerson){
+   copy.appendChild(createElement("small","",item.role||"Персонаж"));
+  } else {
+   copy.appendChild(createElement("small","",item.category||item.status||"Версия читателя"));
+   const summary=String(item.formulation||item.description||"").trim();
+   if(summary) copy.appendChild(createElement("span","dossier-picker-summary",summary.length>145?summary.slice(0,142).trim()+"…":summary));
+  }
+  card.appendChild(copy);
+  if(id===selectedValue)card.appendChild(createElement("span","dossier-picker-current","ВЫБРАНО"));
+  card.addEventListener("click",()=>{setStored(key,id);overlay.remove();renderDossier();});
+  grid.appendChild(card);
+ });
+ if(!items.length)grid.appendChild(createElement("p","dossier-picker-empty","Пока нет доступных вариантов."));
+ dialog.append(header,grid,actions);
+ overlay.appendChild(dialog);
+ overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
+ document.body.appendChild(overlay);
+ close.focus();
+}
+function addPreferencePicker(kind,title,subtitle,selectedTitle,selectedMeta) {
+ const block=createElement("div","dossier-picker-field");
+ block.appendChild(createElement("span","dossier-picker-label",title));
+ const button=createElement("button","dossier-picker-trigger");
+ button.type="button";
+ button.appendChild(createElement("span","dossier-picker-trigger-copy"));
+ const copy=button.querySelector(".dossier-picker-trigger-copy");
+ copy.append(createElement("strong","",selectedTitle||"Пока не выбрано"),createElement("small","",selectedMeta||subtitle));
+ button.appendChild(createElement("span","dossier-picker-trigger-icon","⌕"));
+ button.addEventListener("click",()=>openPreferencePicker(kind));
+ block.appendChild(button);
+ return block;
+}
+const favoriteId=getStored("waterlily-favorite-person");
+const favorite=availablePeople.find(person=>person.id===favoriteId);
+preferences.appendChild(addPreferencePicker("person","Любимый персонаж","Открыть архив персонажей",favorite?.name,favorite?.role));
+const theoryId=getStored("waterlily-reader-theory");
+const favoriteTheory=theories.find(item=>item.id===theoryId);
+preferences.appendChild(addPreferencePicker("theory","Главная версия читателя","Открыть список теорий",favoriteTheory?.title,favoriteTheory?.category||favoriteTheory?.status));
 const preferenceNote=createElement("p","dossier-save-status","Выбранные ориентиры сохраняются в этом браузере.");
 preferences.appendChild(preferenceNote);
 spread.append(passport,statistics,notes,collection,preferences);
