@@ -1944,3 +1944,56 @@
  #reader-dossier .dossier-achievement{min-height:140px;padding:11px}
  #reader-dossier .dossier-preferences .riley-look-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Archive-style modal pickers in the reader dossier */
+#reader-dossier .dossier-picker-field{margin:18px 0 22px;max-width:760px}
+#reader-dossier .dossier-picker-label{display:block;margin:0 0 8px;color:#d9c99f;font:20px 'Cormorant Garamond',serif}
+#reader-dossier .dossier-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:76px;padding:14px 18px;text-align:left;border:1px solid #b9ad8b66;background:linear-gradient(110deg,#293832,#17231f);color:#e7e1d3;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+#reader-dossier .dossier-picker-trigger:hover{border-color:#d8c797;background:linear-gradient(110deg,#35443a,#1d2b25);transform:translateY(-1px)}
+#reader-dossier .dossier-picker-trigger-copy{display:flex;min-width:0;flex-direction:column;gap:5px}
+#reader-dossier .dossier-picker-trigger-copy strong{color:#e7d8b8;font:24px 'Cormorant Garamond',serif}
+#reader-dossier .dossier-picker-trigger-copy small{color:#aab8ad;font:10px Manrope;line-height:1.5}
+#reader-dossier .dossier-picker-trigger-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #c7b78388;border-radius:50%;color:#e0cc94;font:25px 'Cormorant Garamond'}
+.dossier-picker-overlay{position:fixed;z-index:11000;inset:0;display:grid;place-items:center;padding:22px;background:#07110edb;backdrop-filter:blur(5px)}
+.dossier-picker-dialog{display:flex;flex-direction:column;width:min(920px,100%);max-height:min(86vh,900px);overflow:hidden;border:1px solid #b9a779;background:linear-gradient(145deg,#e9dfc6,#d5c6a5);color:#344237;box-shadow:0 22px 80px #0009,inset 0 0 35px #fff5}
+.dossier-picker-header{display:flex;justify-content:space-between;gap:18px;padding:22px 26px 18px;border-bottom:1px solid #9d895f77;background:linear-gradient(110deg,#e8ddc1,#d9c9a7)}
+.dossier-picker-heading{min-width:0}
+.dossier-picker-kicker{color:#7d765d;font:9px Manrope;letter-spacing:.18em}
+.dossier-picker-heading h3{margin:7px 0;color:#304136;font:36px 'Cormorant Garamond',serif}
+.dossier-picker-heading p{margin:0;color:#67654f;font:11px/1.6 Manrope}
+.dossier-picker-close{flex:0 0 38px;width:38px;height:38px;border:1px solid #9e895f;background:#e9dfc6;color:#4a5140;font:28px/1 'Cormorant Garamond';cursor:pointer}
+.dossier-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 24px;overflow:auto;overscroll-behavior:contain}
+.dossier-picker-card{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:92px;padding:10px;text-align:left;border:1px solid #9f906f88;background:linear-gradient(145deg,#f1e8d2,#e3d6b8);color:#354237;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.dossier-picker-card:hover,.dossier-picker-card.selected{transform:translateY(-2px);border-color:#8c7041;box-shadow:0 5px 15px #6c573322,inset 0 0 0 1px #b69a6466}
+.dossier-picker-card img{flex:0 0 66px;width:66px;height:66px;object-fit:cover;object-position:center 18%;border:1px solid #aa956d}
+.dossier-picker-copy{display:flex;min-width:0;flex-direction:column;gap:4px}
+.dossier-picker-copy strong{color:#344237;font:20px/1.05 'Cormorant Garamond',serif}
+.dossier-picker-copy small{color:#7c765e;font:9px/1.4 Manrope}
+.dossier-picker-monogram,.dossier-picker-theory-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid #a48d5d;border-radius:50%;color:#8c754b;font:27px 'Cormorant Garamond'}
+.dossier-picker-theory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dossier-picker-theory-grid .dossier-picker-card{align-items:flex-start;min-height:140px;padding:15px}
+.dossier-picker-theory-grid .dossier-picker-copy{gap:7px}
+.dossier-picker-theory-grid .dossier-picker-copy strong{font-size:22px;line-height:1.08}
+.dossier-picker-summary{display:-webkit-box;overflow:hidden;color:#5e624f;font:10px/1.55 Manrope;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.dossier-picker-current{position:absolute;right:8px;top:7px;padding:3px 5px;background:#465746;color:#f0e5c9;font:7px Manrope;letter-spacing:.08em}
+.dossier-picker-actions{display:flex;justify-content:flex-end;padding:12px 24px;border-top:1px solid #9d895f66;background:#e1d3b3}
+.dossier-picker-reset{padding:9px 13px;border:1px solid #9b875d;background:transparent;color:#625b45;font:9px Manrope;letter-spacing:.06em;cursor:pointer}
+.dossier-picker-empty{grid-column:1/-1;color:#6d654e;font:13px Manrope}
+@media(max-width:760px){
+ .dossier-picker-overlay{padding:10px}
+ .dossier-picker-dialog{max-height:90vh}
+ .dossier-picker-header{padding:16px 16px 13px}
+ .dossier-picker-heading h3{font-size:29px}
+ .dossier-picker-heading p{font-size:10px}
+ .dossier-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:13px}
+ .dossier-picker-card{min-height:82px;gap:8px;padding:8px}
+ .dossier-picker-card img{flex-basis:48px;width:48px;height:56px}
+ .dossier-picker-copy strong{font-size:17px}
+ .dossier-picker-copy small{font-size:8px}
+ .dossier-picker-theory-grid{grid-template-columns:1fr}
+ .dossier-picker-theory-grid .dossier-picker-card{min-height:112px}
+ .dossier-picker-theory-grid .dossier-picker-copy strong{font-size:19px}
+ .dossier-picker-summary{font-size:9px}
+ .dossier-picker-actions{padding:10px 13px}
+}
