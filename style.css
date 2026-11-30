@@ -1228,3 +1228,287 @@
 @media(max-width:760px){
  .has-expand-indicator:not(.timeline-card):before{left:-7px;top:19px}
 }
+
+
+/* ── Атлас Уиндроуз-Бей: единое оформление карты города и поместья ── */
+.location-map-panel{
+ --atlas-ink:#34443a;
+ --atlas-muted:#6d7058;
+ --atlas-paper:#e7dcc1;
+ --atlas-paper-light:#f0e7d2;
+ --atlas-brass:#a88b58;
+}
+.location-map-panel>h2{
+ color:#e8ddc1;
+ letter-spacing:.045em;
+ text-shadow:0 2px 12px #0008;
+}
+.location-map-panel>.intro{
+ max-width:760px;
+ color:#c0c6b5;
+}
+.location-map-switcher{
+ gap:12px;
+ margin:28px 0 22px;
+}
+.location-map-switcher button{
+ position:relative;
+ min-height:48px;
+ padding:12px 22px;
+ border:1px solid #bca77688;
+ border-radius:2px;
+ background:linear-gradient(145deg,#26362f,#17231f);
+ color:#d5c9a9;
+ box-shadow:inset 0 0 0 3px #0e171322,0 5px 16px #0003;
+ font-size:10px;
+ letter-spacing:.16em;
+ transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.location-map-switcher button:before,
+.location-map-switcher button:after{
+ content:"✦";
+ position:absolute;
+ top:50%;
+ color:#bca776;
+ font-size:8px;
+ transform:translateY(-50%);
+ opacity:.8;
+}
+.location-map-switcher button:before{left:9px}
+.location-map-switcher button:after{right:9px}
+.location-map-switcher button:hover{transform:translateY(-2px);border-color:#e0c995}
+.location-map-switcher button.active{
+ background:linear-gradient(145deg,#e9dfc5,#cdbb94);
+ color:#34443a;
+ border-color:#f0dfb8;
+ box-shadow:inset 0 0 0 3px #8f7a5433,0 5px 18px #0004;
+}
+.location-map-layout{
+ gap:25px;
+ align-items:stretch;
+}
+.location-map-visual{min-width:0}
+.location-map-surface{
+ isolation:isolate;
+ aspect-ratio:1.42/1;
+ overflow:hidden;
+ border:1px solid #bba77b;
+ outline:1px solid #bba77b55;
+ outline-offset:5px;
+ background:#d8d0ad;
+ box-shadow:0 12px 30px #0005,inset 0 0 0 8px #f0e4c788,inset 0 0 55px #4e493122;
+}
+.location-map-surface:before{
+ content:"";
+ position:absolute;
+ z-index:1;
+ inset:9px;
+ border:1px solid #7e704d88;
+ pointer-events:none;
+ box-shadow:inset 0 0 0 4px #f3e8ce44;
+}
+.location-map-surface:after{
+ inset:16px;
+ border:1px solid #8e805c66;
+ box-shadow:inset 0 0 0 1px #f4e8ce66;
+}
+.location-map-drawing{
+ filter:saturate(.88) contrast(1.035) sepia(.08) drop-shadow(0 2px 3px #51472d33);
+}
+.location-map-heading{
+ left:34px;
+ top:30px;
+ max-width:min(65%,520px);
+ padding:10px 15px 11px;
+ border:1px solid #8f805c99;
+ background:linear-gradient(110deg,#eee4cddd,#e6d9b8bb);
+ box-shadow:0 3px 10px #51472d22,inset 0 0 0 3px #f5ebd477;
+ text-shadow:none;
+}
+.location-map-heading:before{
+ content:"✧  АТЛАС МЕСТНОСТИ  ✧";
+ color:#81724f;
+ font:700 7px Manrope,sans-serif;
+ letter-spacing:.2em;
+}
+.location-map-heading strong{
+ color:#34483d;
+ font:600 clamp(23px,2.4vw,31px) 'Cormorant Garamond',Georgia,serif;
+ letter-spacing:.04em;
+ text-shadow:0 1px #f7eedb;
+}
+.location-map-heading span{
+ color:#6b6b52;
+ font:8px Manrope,sans-serif;
+ letter-spacing:.13em;
+ line-height:1.5;
+}
+.location-map-pin{
+ width:38px;
+ height:38px;
+ border:1px solid #f1e2bd;
+ border-radius:50% 50% 50% 4px;
+ background:linear-gradient(145deg,#536c59,#263f35);
+ color:#f2e4c3;
+ box-shadow:0 3px 9px #302c1f88,inset 0 0 0 3px #263f35,inset 0 0 0 4px #c9b37d;
+ transform:translate(-50%,-50%) rotate(-45deg);
+ font:700 9px Manrope,sans-serif;
+}
+.location-map-pin::first-line{transform:rotate(45deg)}
+.location-map-pin:hover,.location-map-pin.selected{
+ background:linear-gradient(145deg,#f0e3c3,#c7a96d);
+ color:#34443a;
+ border-color:#fff1cf;
+ transform:translate(-50%,-50%) rotate(-45deg) scale(1.18);
+ box-shadow:0 0 0 5px #d4c39455,0 0 18px #f0d99a99,inset 0 0 0 3px #e8d8b5;
+}
+.location-map-footer{
+ left:30px;
+ bottom:27px;
+ padding:8px 11px;
+ border:1px solid #9a885f99;
+ background:#eee3c9e8;
+ color:#5d6049;
+ box-shadow:0 2px 8px #51472d22;
+ font:700 7px Manrope,sans-serif;
+ letter-spacing:.14em;
+}
+.location-map-note{
+ margin:18px 4px 0;
+ padding:10px 14px;
+ border-left:2px solid #a88b58;
+ background:linear-gradient(90deg,#d9cfb21c,transparent);
+ color:#aeb8a9;
+ font-size:11px;
+ line-height:1.75;
+}
+.location-map-sidebar{
+ position:relative;
+ padding:23px 20px;
+ border:1px solid #b9a77d;
+ background:
+  linear-gradient(90deg,#8c79501a 1px,transparent 1px),
+  linear-gradient(#8c795012 1px,transparent 1px),
+  linear-gradient(145deg,#eee4cc,#d9cba9);
+ background-size:24px 24px,24px 24px,auto;
+ box-shadow:0 12px 28px #0004,inset 0 0 0 5px #f5ebd477;
+ color:#3e493b;
+}
+.location-map-sidebar:before{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1px solid #9b875d66;
+ pointer-events:none;
+}
+.location-map-sidebar>h3{
+ position:relative;
+ margin:0 0 17px;
+ padding:0 0 13px;
+ border-bottom:1px solid #9d8b6555;
+ color:#39483b;
+ font:600 29px 'Cormorant Garamond',Georgia,serif;
+}
+.location-map-sidebar>h3:before{
+ content:"✧  ";
+ color:#a58a58;
+ font-size:15px;
+}
+.location-map-list{
+ position:relative;
+ gap:6px;
+ max-height:350px;
+ padding:2px 4px 5px 0;
+}
+.location-map-list-item{
+ grid-template-columns:32px minmax(0,1fr) 18px;
+ gap:9px;
+ min-height:42px;
+ padding:8px 9px;
+ border:1px solid #a28e6330;
+ background:#f0e7d299;
+ color:#465344;
+ box-shadow:0 1px 2px #655b4120;
+ transition:background .18s,border-color .18s,transform .18s;
+}
+.location-map-list-item:hover,.location-map-list-item.selected{
+ transform:translateX(2px);
+ border-color:#9c8454;
+ background:#f7eed9;
+ color:#263e33;
+ box-shadow:0 2px 7px #695c3c22;
+}
+.location-map-list-number{
+ color:#9a7e4c;
+ font:700 9px Manrope,sans-serif;
+}
+.location-map-list-title{
+ font:500 11px Manrope,sans-serif;
+ line-height:1.45;
+}
+.location-map-list-arrow{color:#987c4b}
+.location-map-detail{
+ position:relative;
+ margin-top:17px;
+ padding:18px 16px;
+ border:1px solid #aa956a88;
+ border-top:2px solid #a88b58;
+ background:linear-gradient(145deg,#f2e8d1,#e5d8b9);
+ box-shadow:inset 0 0 0 3px #fff5df66,0 3px 9px #62563a22;
+}
+.location-map-detail .tag{
+ background:#526b5940;
+ color:#45533f;
+ border:1px solid #9c895c55;
+}
+.location-map-detail h3{
+ color:#34483a;
+ font:600 29px 'Cormorant Garamond',Georgia,serif;
+ line-height:1.05;
+}
+.location-map-detail p{
+ color:#59604b;
+ font:12px/1.8 Manrope,sans-serif;
+}
+.location-map-detail .location-map-detail-note{
+ padding-top:10px;
+ border-top:1px dashed #9b875d88;
+ color:#777052;
+ font-style:italic;
+}
+.location-map-certainty{
+ color:#806b45;
+ font:700 8px Manrope,sans-serif;
+ letter-spacing:.12em;
+ text-transform:uppercase;
+}
+.location-map-unplaced{
+ position:relative;
+ margin-top:19px;
+ padding:14px 13px 3px;
+ border-top:1px dashed #9d8b6555;
+}
+.location-map-unplaced h4{
+ color:#806b45;
+ font:600 22px 'Cormorant Garamond',Georgia,serif;
+}
+.location-map-unplaced strong{color:#46513f}
+.location-map-unplaced p{color:#6e7058}
+@media(max-width:900px){
+ .location-map-layout{grid-template-columns:1fr;gap:23px}
+ .location-map-surface{aspect-ratio:1.42/1}
+ .location-map-sidebar{padding:21px 18px}
+}
+@media(max-width:560px){
+ .location-map-switcher{gap:8px}
+ .location-map-switcher button{min-height:44px;padding:10px 17px;font-size:8px}
+ .location-map-surface{aspect-ratio:1/1}
+ .location-map-heading{left:25px;top:24px;padding:8px 10px}
+ .location-map-heading strong{font-size:22px}
+ .location-map-heading span{font-size:7px}
+ .location-map-pin{width:32px;height:32px;font-size:8px}
+ .location-map-footer{left:24px;bottom:23px;max-width:65%;font-size:6px}
+ .location-map-sidebar{padding:18px 14px}
+ .location-map-list{grid-template-columns:1fr}
+ .location-map-detail{padding:15px 13px}
+}
