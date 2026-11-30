@@ -1536,3 +1536,32 @@
  .location-map-heading span{font-size:7px}
  .location-map-footer{margin:10px 0 0 3px;font-size:6px}
 }
+
+
+/* ATMOSPHERIC LOCATION MAPS — coastal archive / Fairchild estate */
+.location-map-surface{
+  isolation:isolate;border:1px solid #d2bd8c;background-color:#263b36;
+  background-image:radial-gradient(ellipse at 18% 18%,#d9d0ad20,transparent 30%),radial-gradient(ellipse at 82% 78%,#0d1b1b66,transparent 42%),repeating-linear-gradient(0deg,#e9dfc410 0 1px,transparent 1px 5px),linear-gradient(135deg,#344941,#1b2b28 70%,#172522);
+  box-shadow:0 22px 55px #0008,inset 0 0 70px #09141299,0 0 0 7px #b9a77d12;
+}
+.location-map-surface:before{
+  content:"";position:absolute;z-index:1;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#14221d33,transparent 12%,transparent 88%,#14221d33),linear-gradient(0deg,#101d1a55,transparent 15%,transparent 85%,#101d1a33),repeating-linear-gradient(115deg,transparent 0 37px,#f2e7ca08 38px,#f2e7ca08 39px,transparent 40px 77px);
+  mix-blend-mode:soft-light;
+}
+.location-map-drawing{z-index:0;filter:saturate(.82) contrast(1.05) sepia(.12) drop-shadow(0 3px 4px #0b1110aa)}
+.town-surface .location-map-drawing{filter:saturate(.7) contrast(1.08) sepia(.16) hue-rotate(4deg) drop-shadow(0 3px 5px #0b1110bb)}
+.manor-surface .location-map-drawing{filter:saturate(.72) contrast(1.08) sepia(.22) drop-shadow(0 3px 5px #0b1110bb)}
+.location-map-pin{z-index:4;width:38px;height:38px;border:1px solid #e6d3a4;background:linear-gradient(145deg,#344b43,#172923);color:#f3e5c4;box-shadow:0 4px 13px #050b0a99,inset 0 0 0 2px #172923,inset 0 0 0 3px #d5c39455;font:700 9px Manrope,sans-serif;letter-spacing:.04em}
+.location-map-pin:after{content:"";position:absolute;inset:-5px;border:1px solid #e2d0a455;border-radius:50%;pointer-events:none;transition:inset .2s,opacity .2s;opacity:.5}
+.location-map-pin:hover:after,.location-map-pin.selected:after{inset:-8px;opacity:1}
+.location-map-pin:hover,.location-map-pin.selected{background:linear-gradient(145deg,#f1dfb6,#b99a69);color:#1b2923;border-color:#fff0c8;box-shadow:0 0 0 5px #d4c3942b,0 5px 16px #000b,inset 0 0 0 2px #f4e4c2}
+.location-map-heading strong{text-shadow:0 2px 8px #111b18,0 0 24px #17231f}
+.location-map-heading span{text-shadow:0 2px 7px #101a18}
+.location-map-footer{position:relative!important;left:auto!important;bottom:auto!important;align-self:flex-start;margin-top:12px;padding:8px 12px;border:1px solid #b9a77d55;background:#17231fd9;color:#d0c39f;letter-spacing:.15em}
+.location-map-sidebar{border-color:#b9a77d77;background:linear-gradient(145deg,#293b32f2,#14211df5);box-shadow:0 16px 38px #0005,inset 0 0 35px #0a141188}
+.location-map-list-item{background:#101b18aa;border-color:#b9ad8b24}
+.location-map-list-item.selected{background:linear-gradient(100deg,#a18b6040,#263a31);border-color:#d0bb8b99}
+.location-map-detail{background:linear-gradient(145deg,#1d3028,#101b18);box-shadow:inset 0 0 30px #080f0d77}
+.location-map-note{background:#15231fd9;border-color:#b9a77d99}
+@media(max-width:560px){.location-map-pin{width:32px;height:32px;font-size:8px}.location-map-surface:before{background:linear-gradient(90deg,#14221d22,transparent 12%,transparent 88%,#14221d22)}}
