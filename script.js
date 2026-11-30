@@ -591,7 +591,17 @@ function openPreferencePicker(kind) {
   const title=isPerson?item.name:item.title;
   const card=createElement("button","dossier-picker-card"+(id===selectedValue?" selected":""));
   card.type="button";card.setAttribute("aria-pressed",String(id===selectedValue));
-  if(isPerson&&item.image){
+  if(isPerson&&Array.isArray(item.looks)&&item.looks.length){
+   const lookGrid=createElement("span","dossier-picker-riley-looks");
+   const activeLook=getStored("waterlily-riley-look");
+   item.looks.forEach(look=>{
+    const image=document.createElement("img");
+    image.src=look.image;image.alt=look.label;image.title=look.label;image.loading="lazy";image.decoding="async";
+    if(look.id===activeLook)image.classList.add("active-look");
+    lookGrid.appendChild(image);
+   });
+   card.appendChild(lookGrid);
+  } else if(isPerson&&item.image){
    const image=document.createElement("img");image.src=item.image;image.alt="";image.loading="lazy";image.decoding="async";card.appendChild(image);
   } else if(isPerson) {
    card.appendChild(createElement("span","dossier-picker-monogram",String(title||"?").trim().slice(0,1).toUpperCase()));
