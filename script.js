@@ -705,6 +705,7 @@ if (!available.length) {
 container.appendChild(createElement("p","reader-questions-locked-note","Личные вопросы откроются после 15-й серии."));
 return;
 }
+const storageIndexes = [0,2,3,4,5,6,8];
 available.forEach((question,index) => {
 const card = createElement("article","card reader-question-card");
 card.appendChild(createElement("span","tag","ВОПРОС ЧИТАТЕЛЮ · "+String(index+1).padStart(2,"0")));
@@ -714,7 +715,7 @@ answer.className = "reader-answer";
 answer.rows = 3;
 answer.placeholder = "Твоя версия, наблюдения или аргументы…";
 answer.setAttribute("aria-label","Ответ на вопрос: "+question);
-const key = "waterlily-reader-answer-"+index;
+const key = "waterlily-reader-answer-"+(storageIndexes[index] ?? index);
 try { answer.value = localStorage.getItem(key) || ""; } catch(error) {}
 const actions = createElement("div","reader-answer-actions");
 const save = createElement("button","reader-answer-save","Сохранить заметку");
