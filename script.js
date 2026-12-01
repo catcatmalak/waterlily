@@ -513,7 +513,9 @@ const achievements=[
 {id:"voice-heard",title:"Собственное мнение",desc:"Сохранён ответ хотя бы в одном опросе.",unlocked:completedPolls>=1,seal:"VI"},
 {id:"all-polls",title:"Голос читателя",desc:"Пройдены все доступные опросы.",unlocked:visiblePolls.length>0&&completedPolls===visiblePolls.length,seal:"VII"},
 {id:"portrait-choice",title:"Личный штрих",desc:"Выбран образ Райли.",unlocked:!!getStored("waterlily-riley-look"),seal:"VIII"},
-{id:"final-file",title:"Дело прочитано",desc:"Отмечена 23-я серия.",unlocked:episode>=23,seal:"IX"}
+{id:"final-file",title:"Дело прочитано",desc:"Отмечена 23-я серия.",unlocked:episode>=23,seal:"IX"},
+{id:"favorite-character",title:"Симпатия читателя",desc:"Выбран любимый персонаж в личном деле.",unlocked:!!getStored("waterlily-favorite-person"),seal:"X"},
+{id:"main-theory",title:"Главная версия",desc:"Выбрана главная теория читателя.",unlocked:!!getStored("waterlily-reader-theory"),seal:"XI"}
 ];
 const achievementGrid=createElement("div","dossier-achievements");
 achievements.forEach(item=>{
