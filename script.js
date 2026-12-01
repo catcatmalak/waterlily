@@ -3,7 +3,6 @@ const episodes = window.episodesData || [];
 const clues = window.cluesData || [];
 const story = window.storyData || [];
 const theoriesData = window.theoriesData || {};
-const easterEggs = window.easterEggsData || [];
 let activeLocationMap = "town";
 let selectedLocationId = null;
 const initialPageState = new URLSearchParams(window.location.hash.slice(1));
@@ -654,7 +653,6 @@ const preferenceNote=createElement("p","dossier-save-status","Выбранные
 preferences.appendChild(preferenceNote);
 spread.append(passport,statistics,notes,collection,preferences);
 container.appendChild(spread);
-renderEasterEggDossierSummary();
 }
 function renderPolls(container) {
 const selectedEpisode = getSelectedEpisode();
@@ -774,164 +772,6 @@ container.appendChild(card);
 });
 if (!documents.length) {container.textContent = "В архиве пока нет документов.";}}
 
-/* Интерактивная коллекция пасхалок */
-function getFoundEasterEggs() {
- try { return JSON.parse(localStorage.getItem("waterlily-found-easter-eggs") || "[]"); }
- catch(error) { return []; }
-}
-function isEasterEggFound(id) { return getFoundEasterEggs().includes(id); }
-function saveEasterEgg(id) {
- const found = getFoundEasterEggs();
- if (!found.includes(id)) found.push(id);
- try { localStorage.setItem("waterlily-found-easter-eggs",JSON.stringify(found)); } catch(error) {}
- updateEasterEggCounter();
- renderEasterEggDossierSummary();
- attachEasterEggTriggers();
-}
-function updateEasterEggCounter() {
- const button = document.getElementById("archive-easter-link");
- if (!button) return;
- const found = getFoundEasterEggs().length;
- const count = button.querySelector(".easter-nav-count");
- if (count) count.textContent = found + "/20";
-}
-function renderEasterEggDossierSummary() {
- const container = document.getElementById("reader-dossier");
- if (!container) return;
- container.querySelector(".dossier-easter-summary")?.remove();
- const found = getFoundEasterEggs().length;
- const section = createElement("section","dossier-section dossier-easter-summary");
- section.append(createElement("span","dossier-section-kicker","06 / HIDDEN ARCHIVE"),createElement("h3","","Коллекция пасхалок"),createElement("p","dossier-note","Скрытые детали, сообщения и небольшие интерактивы, обнаруженные на страницах архива."));
- const count = createElement("div","dossier-easter-count",found+" / 20 найдено");
- const track = createElement("div","dossier-easter-track");
- const fill = createElement("span","dossier-easter-fill");
- fill.style.width=(found/20*100)+"%";
- track.appendChild(fill);
- const open = createElement("button","dossier-easter-open","Открыть коллекцию");
- open.type="button";
- open.addEventListener("click",()=>openEasterModal());
- section.append(count,track,open);
- container.querySelector(".dossier-spread")?.appendChild(section);
-}
-function attachEasterEggTriggers() {
- const episode = getSelectedEpisode();
- const foundCount = getFoundEasterEggs().length;
- easterEggs.forEach(egg => {
-  if (episode < Number(egg.episode)) return;
-  if (egg.id === "archive-keeper" && foundCount < 19) return;
-  let targets = [];
-  if (egg.targetSelector) {
-   targets = Array.from(document.querySelectorAll(egg.targetSelector));
-   if (egg.targetText) targets = targets.filter(el => (el.textContent||"").includes(egg.targetText));
-  } else {
-   const panel = document.getElementById(egg.panel);
-   if (panel) targets = Array.from(panel.querySelectorAll("article")).filter(el => {
-    const heading=el.querySelector("h3");
-    return heading && heading.textContent.includes(egg.targetText || "");
-   });
-  }
-  targets.forEach(target => {
-   const existingTrigger=target.querySelector('[data-easter-trigger="'+egg.id+'"]');
-   if (existingTrigger) return;
-   const existingCount=target.querySelectorAll(".easter-hotspot").length;
-   const trigger=createElement("button","easter-hotspot");
-   trigger.type="button";
-   trigger.dataset.easterTrigger=egg.id;
-   trigger.setAttribute("aria-label","Исследовать деталь в архиве");
-   trigger.style.right=(10+existingCount*25)+"px";
-   trigger.addEventListener("click",event=>{
-    event.preventDefault();
-    event.stopPropagation();
-    openEasterModal(egg.id,true);
-   });
-   target.appendChild(trigger);
-   target.classList.add("has-easter-trigger");
-  });
- });
- updateEasterEggCounter();
-}
-function openEasterModal(selectedId,fromTrigger=false) {
- const overlay=createElement("div","easter-overlay");
- overlay.setAttribute("role","presentation");
- let activeId=selectedId||null;
- let pendingReply="";
- const dialog=createElement("section","easter-dialog");
- dialog.setAttribute("role","dialog");
- dialog.setAttribute("aria-modal","true");
- dialog.setAttribute("aria-labelledby","easter-dialog-title");
- function close(){overlay.remove();}
- function renderView() {
-  dialog.innerHTML="";
-  const found=getFoundEasterEggs();
-  const header=createElement("header","easter-header");
-  const heading=createElement("div","easter-heading");
-  heading.append(createElement("span","easter-kicker","WATER LILY · HIDDEN ARCHIVE"),createElement("h2","","Архив пасхалок"),createElement("p","","Небольшие находки, спрятанные среди материалов расследования."));
-  const closeButton=createElement("button","easter-close","×");
-  closeButton.type="button";closeButton.setAttribute("aria-label","Закрыть коллекцию");closeButton.addEventListener("click",close);
-  header.append(heading,closeButton);dialog.appendChild(header);
-  const progress=createElement("div","easter-progress");
-  progress.append(createElement("strong","",found.length+" / 20"),createElement("span","","найдено"));
-  const track=createElement("div","easter-progress-track");const fill=createElement("span","easter-progress-fill");fill.style.width=(found.length/20*100)+"%";track.appendChild(fill);progress.appendChild(track);dialog.appendChild(progress);
-  if(activeId) {
-   const egg=easterEggs.find(item=>item.id===activeId);
-   if(egg) {
-    const back=createElement("button","easter-back","← К коллекции");back.type="button";back.addEventListener("click",()=>{activeId=null;pendingReply="";renderView();});dialog.appendChild(back);
-    const body=createElement("div","easter-detail");
-    body.append(createElement("span","easter-kind",egg.kind+" · СЕРИЯ "+String(egg.episode).padStart(2,"0")),createElement("h3","",egg.title),createElement("p","",egg.intro));
-    if(isEasterEggFound(egg.id)) {
-     body.append(createElement("div","easter-reward", "✦ "+egg.reward),createElement("span","easter-found-label","НАХОДКА СОХРАНЕНА В ЛИЧНОМ ДЕЛЕ"));
-    } else if(fromTrigger) {
-     const choices=createElement("div","easter-options");
-     (egg.options||[]).forEach(option=>{
-      const choice=createElement("button","easter-option",option.label);choice.type="button";
-      choice.addEventListener("click",()=>{
-       pendingReply=option.reply||"Находка добавлена в архив.";
-       choices.innerHTML="";
-       choices.appendChild(createElement("p","easter-reply",pendingReply));
-       const save=createElement("button","easter-save","Сохранить находку");save.type="button";
-       save.addEventListener("click",()=>{saveEasterEgg(egg.id);renderView();});
-       choices.appendChild(save);
-      });
-      choices.appendChild(choice);
-     });
-     body.appendChild(choices);
-    } else {
-     body.append(createElement("p","easter-hint","Подсказка: "+egg.hint),createElement("p","easter-locked-note","Найди маленькую отметку на соответствующей странице, чтобы открыть эту находку."));
-    }
-    dialog.appendChild(body);
-   }
-  } else {
-   const list=createElement("div","easter-list");
-   easterEggs.forEach((egg,index)=>{
-    const unlocked=getSelectedEpisode()>=Number(egg.episode);
-    const isFound=found.includes(egg.id);
-    const item=createElement("button","easter-list-item"+(isFound?" found":"")+(unlocked?"":" locked"));
-    item.type="button";item.disabled=!unlocked;
-    item.append(createElement("span","easter-list-number",String(index+1).padStart(2,"0")),createElement("span","easter-list-copy",egg.title),createElement("span","easter-list-status",!unlocked?"ЗАКРЫТО":isFound?"НАЙДЕНО":"НЕ НАЙДЕНО"));
-    item.addEventListener("click",()=>{activeId=egg.id;fromTrigger=false;renderView();});
-    list.appendChild(item);
-   });
-   dialog.appendChild(list);
-   dialog.appendChild(createElement("p","easter-footnote","Закрытые находки откроются по мере прохождения серий. Подсказки не раскрывают точное место поиска."));
-  }
- }
- overlay.appendChild(dialog);
- overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
- document.body.appendChild(overlay);
- renderView();
- const closeOnEscape=event=>{if(event.key==="Escape"){close();document.removeEventListener("keydown",closeOnEscape);}};
- document.addEventListener("keydown",closeOnEscape);
-}
-function showEasterWelcome() {
- if (localStorage.getItem("waterlily-easter-welcome")) return;
- localStorage.setItem("waterlily-easter-welcome","1");
- const overlay=createElement("div","easter-overlay");
- const dialog=createElement("section","easter-dialog easter-welcome");
- dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");
- dialog.append(createElement("span","easter-kicker","WATER LILY · PRIVATE ARCHIVE"),createElement("h2","","В архиве есть скрытые отметки"),createElement("p","","Не всё в этом архиве лежит на поверхности. Иногда стоит задержаться на фотографии, документе или знакомом месте. Некоторые детали откроются только тем, кто внимательно изучает материалы. Найденное сохранится в личном досье."));
- const button=createElement("button","easter-save","Понятно");button.type="button";button.addEventListener("click",()=>overlay.remove());dialog.appendChild(button);overlay.appendChild(dialog);document.body.appendChild(overlay);
-}
-
 // Первоначальная отрисовка
 render();
 renderClues();
@@ -944,11 +784,8 @@ renderDossier();
 renderReaderQuestions();
 renderDocuments();
 renderLocationMap();
-attachEasterEggTriggers();
-updateEasterEggCounter();
 // Поиск персонажей
 const searchInput = document.getElementById("search");
-if (searchInput) {searchInput.addEventListener("input", event => {render(event.target.value);attachEasterEggTriggers();});}
 
 // Интерактивные карты Уиндроуз-Бей и поместья Фэйрчайлдов
 function renderLocationMap() {
@@ -1168,7 +1005,6 @@ document.querySelectorAll(".dashboard-tile[data-tab]").forEach(button => {
 });
 // Кнопка личного досье в верхней строке архива
 document.querySelector(".archive-dossier-link")?.addEventListener("click", () => showPanel("dossier"));
-document.getElementById("archive-easter-link")?.addEventListener("click", () => openEasterModal());
 // Выбор серии
 const episodeGate = document.getElementById("episode-gate");
 function selectEpisode(episode) {storySliderIndex = 0; episode = Number(episode);
@@ -1191,9 +1027,7 @@ renderReaderQuestions();
 renderEpisodeDescription();
 renderDocuments();
 renderLocationMap();
-attachEasterEggTriggers();
 updateEasterEggCounter();
-showEasterWelcome();
 syncPageState();}
 // Кнопки серий под меню
 document.querySelectorAll("[data-view-episode]").forEach(button => {
