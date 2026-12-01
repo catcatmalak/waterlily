@@ -940,14 +940,12 @@ function renderLocationMap() {
  }
  layout.append(visual,sidebar);
  root.appendChild(layout);
- attachEasterEggTriggers();
 }
 document.querySelectorAll("[data-map-view]").forEach(button => {
  button.addEventListener("click",() => {
   activeLocationMap = button.dataset.mapView;
   selectedLocationId = null;
   renderLocationMap();
-  attachEasterEggTriggers();
   syncPageState("locations-map");
  });
 });
@@ -1027,7 +1025,6 @@ renderReaderQuestions();
 renderEpisodeDescription();
 renderDocuments();
 renderLocationMap();
-updateEasterEggCounter();
 syncPageState();}
 // Кнопки серий под меню
 document.querySelectorAll("[data-view-episode]").forEach(button => {
