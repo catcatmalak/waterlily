@@ -565,7 +565,7 @@ renderClueMap();
 renderTimeline();
 renderStory();
 renderTheories();
-renderDiscussionTopics();
+
 renderDossier();
 renderReaderQuestions();
 renderDocuments();
@@ -805,7 +805,7 @@ renderClueMap();
 renderStory();
 renderTimeline();
 renderTheories();
-renderDiscussionTopics();
+
 renderDossier();
 renderReaderQuestions();
 renderEpisodeDescription();
