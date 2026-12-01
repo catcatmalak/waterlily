@@ -226,13 +226,12 @@
 
 .episode-selector .episode-details-toggle{margin-left:2px;}
 
-/* Dedicated discussion panel and reader dossier */
+/* Reader polls and dossier */
 .poll-options{display:grid;gap:9px;margin:18px 0;}
 .poll-option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#111b19;border:1px solid #b9ad8b44;color:#d5dbd1;cursor:pointer;font-size:13px;}
 .poll-option input{margin-top:4px;accent-color:#c4b58b;}
 .poll-vote{padding:10px 16px;background:#b9ad8b;color:#101817;border:0;cursor:pointer;font:600 11px Manrope;}
 .poll-vote-status{display:inline-block;margin-left:12px;color:#d4c18b;font-size:11px;}
-.discussion-card h3{font:28px 'Cormorant Garamond';color:#e5d8b8;}
 .dossier-card{max-width:760px;margin-top:28px;}
 .dossier-card h3{font:30px 'Cormorant Garamond';color:#e5d8b8;}
 .dossier-row{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);color:#b4beb4;font-size:13px;}
