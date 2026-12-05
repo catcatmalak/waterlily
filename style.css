@@ -2370,3 +2370,102 @@ footer,.archive-footer{color:#b9c9b8;border-top-color:#9c9f6966}
  .story-line-card,.story-event-card,.theory-card,.document-card,
  .reader-question-card{box-shadow:0 8px 22px #061b171c}
 }
+
+
+/* DECEMBER FIX — remove snow and unify dark botanical cards */
+/* Remove every decorative snow layer from the header and cover. */
+body::before,body::after,
+.archive-topline::before,.archive-topline::after,
+.archive-hero::before,.archive-hero::after{
+ content:none !important;
+ display:none !important;
+ animation:none !important;
+ background-image:none !important;
+}
+
+/* Return archive surfaces to deep botanical greens so the existing warm text stays readable. */
+:root{
+ --ink:#e9dfc6;
+ --ink-light:#c9c4a8;
+ --paper:#193b32;
+ --paper-light:#24483c;
+ --paper-dark:#142f29;
+ --line:#9c9f6980;
+ --shadow:#061b1760;
+ color-scheme:dark;
+}
+.home-intro,.theory-section,.timeline-section,.story-slider-controls,
+.story-overview-modal-panel,.home-card,.dashboard-tile,
+.card,.theory-section .card,.timeline-card,.clue-card,.question-card,
+.story-line-card,.story-event-card,.theory-card,.document-card,
+.reader-question-card,.reader-polls-grid .poll-card,.dossier-card,
+#peopleGrid .people-card,.location-map-sidebar,.location-map-detail{
+ background:linear-gradient(145deg,#24483c 0%,#193b32 58%,#142f29 100%) !important;
+ color:#e9dfc6 !important;
+ border-color:#9c9f6980 !important;
+ box-shadow:0 12px 30px #061b1740 !important;
+}
+.home-intro h2,.panel>h2,.dashboard-heading h2,
+.home-card h3,.dashboard-tile h3,
+.card h3,.theory-section h3,.theory-card h3,.document-card h3,
+.timeline-card h3,.story-line-card h3,.story-event-card h3,
+.reader-question-card h3,.dossier-card h3,
+#peopleGrid .people-card h3,
+.location-map-detail h3,.location-map-sidebar>h3,
+.story-overview-modal-header h3{
+ color:#f1e7cf !important;
+}
+.home-intro p,.intro,.story-slider-note,
+.home-card p,.dashboard-tile p,
+.card p,.card li,.detail,.timeline-card p,.story-line-card p,
+.story-event-card p,.story-event-content,.theory-details,
+.document-card p,.reader-question-card p,
+#peopleGrid .people-card>p,
+.location-map-detail p,.location-map-note{
+ color:#d8d0b8 !important;
+}
+.home-card>span,.dashboard-tile>span,
+.timeline-section>h2,.timeline-date{
+ color:#c3c995 !important;
+}
+.theory-section>h3,.story-period-heading,.story-overview-kicker{
+ color:#e6b1c4 !important;
+}
+#reader-dossier.dossier-card,
+#reader-dossier .dossier-row,
+#reader-dossier .dossier-profile,
+#reader-dossier .dossier-appearance{
+ background-color:#193b32 !important;
+ color:#e9dfc6 !important;
+}
+.location-map-list-item{
+ background:#24483c !important;
+ color:#e9dfc6 !important;
+ border-color:#9c9f6980 !important;
+}
+.location-map-detail{
+ background:#193b32 !important;
+}
+.location-map-note{
+ background:#24483c !important;
+ color:#e9dfc6 !important;
+}
+.story-overview-modal-panel{
+ background:linear-gradient(145deg,#24483c,#142f29) !important;
+ color:#e9dfc6 !important;
+}
+.episode-modal-content{
+ background:linear-gradient(145deg,#24483c,#193b32) !important;
+ color:#e9dfc6 !important;
+}
+.episode-modal-content p,.episode-full-description{
+ color:#d8d0b8 !important;
+}
+#episode-title{color:#f1e7cf !important}
+.archive-topline{
+ padding-bottom:initial !important;
+ background-image:none !important;
+}
+.archive-hero{
+ background-image:linear-gradient(90deg,#102b27 0%,#102b27e8 35%,#102b2755 75%,#102b27aa 100%) !important;
+}
