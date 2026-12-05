@@ -2077,3 +2077,72 @@
  .archive-topline{flex-wrap:wrap}
  .archive-footer{flex-direction:column}
 }
+
+
+/* WINTER ARCHIVE THEME — December presentation */
+/* Layered snowfall: festive, but kept translucent so the archive remains readable. */
+body::before,
+body::after{
+ content:"";
+ position:fixed;
+ inset:-100vh 0 0;
+ z-index:9998;
+ pointer-events:none;
+ background-repeat:repeat;
+ will-change:transform;
+}
+body::before{
+ opacity:.62;
+ background-image:
+  radial-gradient(2px 2px at 18px 34px,#fff 96%,transparent),
+  radial-gradient(1.5px 1.5px at 76px 112px,#f5f7f4 96%,transparent),
+  radial-gradient(2.5px 2.5px at 132px 68px,#e8eee9 96%,transparent),
+  radial-gradient(1px 1px at 45px 155px,#fff 96%,transparent);
+ background-size:180px 180px,240px 240px,310px 310px,130px 130px;
+ animation:winter-snow-fall 19s linear infinite;
+}
+body::after{
+ opacity:.42;
+ background-image:
+  radial-gradient(3px 3px at 42px 28px,#fff 96%,transparent),
+  radial-gradient(2px 2px at 155px 126px,#f2f5f2 96%,transparent),
+  radial-gradient(1.5px 1.5px at 95px 205px,#fff 96%,transparent);
+ background-size:260px 260px,340px 340px,210px 210px;
+ animation:winter-snow-fall 29s linear infinite;
+}
+@keyframes winter-snow-fall{
+ from{transform:translate3d(0,0,0)}
+ to{transform:translate3d(24px,100vh,0)}
+}
+/* Warm Christmas lights are integrated into the archive header rather than added as a separate banner. */
+.archive-topline{
+ background-image:
+  radial-gradient(circle at 8% 0%,#d9b96a55 0 2px,transparent 4px),
+  radial-gradient(circle at 25% 0%,#b98f9166 0 2px,transparent 4px),
+  radial-gradient(circle at 47% 0%,#d9b96a55 0 2px,transparent 4px),
+  radial-gradient(circle at 68% 0%,#b98f9166 0 2px,transparent 4px),
+  radial-gradient(circle at 89% 0%,#d9b96a55 0 2px,transparent 4px),
+  linear-gradient(180deg,#26332c66,transparent 75%);
+ box-shadow:inset 0 -1px 0 #d6c38c22;
+}
+.archive-hero{
+ background-image:
+  radial-gradient(ellipse at 82% 18%,#c2d2d322 0,transparent 34%),
+  linear-gradient(90deg,#101817 0%,#101817e8 35%,#10181755 75%,#101817aa 100%);
+}
+.archive-hero h1 em{
+ text-shadow:0 0 28px #d8c99a22;
+}
+.main-nav{
+ box-shadow:0 5px 22px #0004, inset 0 1px 0 #d8c99a18;
+}
+.home-intro,.card,.home-card,.theory-section{
+ border-color:#c3b48e44;
+}
+@media(max-width:760px){
+ body::before{opacity:.48;animation-duration:23s}
+ body::after{opacity:.3;animation-duration:34s}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none}
+}
