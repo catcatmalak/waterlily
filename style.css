@@ -2469,3 +2469,118 @@ body::before,body::after,
 .archive-hero{
  background-image:linear-gradient(90deg,#102b27 0%,#102b27e8 35%,#102b2755 75%,#102b27aa 100%) !important;
 }
+
+
+
+/* DECEMBER REFINEMENT — botanical typography and text-only expand links */
+/* Use the reference palette for typography: willow, muted rose and warm parchment — never stark white. */
+:root{
+ --archive-willow:#9c9f69;
+ --archive-rose:#c7a39b;
+ --archive-parchment:#d8cbb0;
+ --archive-muted-sage:#b9c5b2;
+}
+.archive-topline,.hero-overline,.hero-file,.hero-side,.hero-bottom{
+ color:var(--archive-willow) !important;
+}
+.archive-topline b{color:var(--archive-parchment) !important}
+.archive-hero h1{color:var(--archive-parchment) !important}
+.archive-hero h1 em,.hero-side strong,.hero-file span{
+ color:var(--archive-rose) !important;
+}
+.main-nav button{color:var(--archive-muted-sage) !important}
+.main-nav button.active,.main-nav button:hover{
+ color:var(--archive-rose) !important;border-color:var(--archive-rose) !important;
+}
+.home-intro h2,.panel>h2,.dashboard-heading h2{
+ color:var(--archive-rose) !important;
+}
+.home-intro:before,.home-card>span,.dashboard-tile>span,
+.timeline-section>h2,.timeline-date{
+ color:var(--archive-willow) !important;
+}
+.home-card h3,.dashboard-tile h3,
+.card h3,.theory-section h3,.theory-card h3,.document-card h3,
+.timeline-card h3,.story-line-card h3,.story-event-card h3,
+.reader-question-card h3,.dossier-card h3,
+#peopleGrid .people-card h3,
+.location-map-detail h3,.location-map-sidebar>h3,
+.story-overview-modal-header h3{
+ color:var(--archive-parchment) !important;
+}
+.home-intro p,.intro,.story-slider-note,
+.home-card p,.dashboard-tile p,
+.card p,.card li,.detail,.timeline-card p,.story-line-card p,
+.story-event-card p,.story-event-content,.theory-details,
+.document-card p,.reader-question-card p,
+#peopleGrid .people-card>p,
+.location-map-detail p,.location-map-note{
+ color:var(--archive-muted-sage) !important;
+}
+.tag,.people-card .tag{
+ color:var(--archive-rose) !important;
+ border-color:#c7a39b88 !important;
+ background:#c7a39b18 !important;
+}
+.story-period-heading,.story-overview-kicker,.theory-section>h3{
+ color:var(--archive-rose) !important;
+}
+
+/* Expand/collapse controls become understated text links, not filled rectangular buttons. */
+.story-expand-button,.theory-expand-button,
+.timeline-expand-button,.clue-expand-button,
+.story-line-card>.story-expand-button,
+.story-event-content>.story-expand-button,
+.theory-card .theory-expand-button,
+.question-card .theory-expand-button,
+.people-card>button,
+#peopleGrid .people-card>button,
+.card>button:not(.location-map-switcher button),
+.story-line-card>button,
+.story-event-card>button{
+ display:inline-flex !important;
+ align-items:center;
+ justify-content:flex-start;
+ width:auto !important;
+ min-width:0 !important;
+ min-height:0 !important;
+ margin:12px 0 2px !important;
+ padding:3px 0 !important;
+ border:0 !important;
+ border-bottom:1px solid #c7a39b88 !important;
+ border-radius:0 !important;
+ background:transparent !important;
+ box-shadow:none !important;
+ color:var(--archive-rose) !important;
+ font:600 10px/1.5 Manrope,sans-serif !important;
+ letter-spacing:.08em !important;
+ text-align:left !important;
+ text-decoration:none !important;
+ cursor:pointer;
+ transition:color .18s,border-color .18s;
+}
+.story-expand-button:hover,.theory-expand-button:hover,
+.timeline-expand-button:hover,.clue-expand-button:hover,
+.people-card>button:hover,#peopleGrid .people-card>button:hover,
+.card>button:hover,.story-line-card>button:hover,.story-event-card>button:hover{
+ color:var(--archive-willow) !important;
+ border-bottom-color:var(--archive-willow) !important;
+ background:transparent !important;
+}
+.story-expand-button:focus-visible,.theory-expand-button:focus-visible,
+.timeline-expand-button:focus-visible,.clue-expand-button:focus-visible,
+.people-card>button:focus-visible,#peopleGrid .people-card>button:focus-visible{
+ outline:2px solid var(--archive-rose) !important;
+ outline-offset:4px;
+}
+@media(max-width:560px){
+ .story-expand-button,.theory-expand-button,
+ .timeline-expand-button,.clue-expand-button,
+ .people-card>button,#peopleGrid .people-card>button,
+ .card>button,.story-line-card>button,.story-event-card>button{
+  width:auto !important;
+  min-height:0 !important;
+  padding:4px 0 !important;
+  font-size:10px !important;
+ }
+}
