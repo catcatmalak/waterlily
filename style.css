@@ -2148,20 +2148,18 @@ body::after{
 }
 
 
-/* WINTER ARCHIVE THEME — sculpted snowdrifts, static */
+/* WINTER ARCHIVE THEME — textured snowbank overlay */
 body::before,
 body::after{
  content:none !important;
  display:none !important;
  animation:none !important;
 }
-
-/* Snow settles over the lower edge of the archive masthead. */
 .archive-topline{
  position:relative;
  isolation:isolate;
  overflow:hidden;
- padding-bottom:38px;
+ padding-bottom:40px;
 }
 .archive-topline>*{position:relative;z-index:3}
 .archive-topline::after{
@@ -2169,50 +2167,25 @@ body::after{
  position:absolute;
  z-index:2;
  pointer-events:none;
- left:-2%;
- right:-2%;
- bottom:-1px;
- height:47px;
- background:
-  radial-gradient(ellipse 10% 62% at 5% 100%,#f7f8f2 0 96%,transparent 100%),
-  radial-gradient(ellipse 13% 82% at 18% 100%,#e9efeb 0 96%,transparent 100%),
-  radial-gradient(ellipse 11% 67% at 33% 100%,#f8f8f2 0 96%,transparent 100%),
-  radial-gradient(ellipse 16% 88% at 49% 100%,#e6ece8 0 96%,transparent 100%),
-  radial-gradient(ellipse 12% 72% at 66% 100%,#f7f8f2 0 96%,transparent 100%),
-  radial-gradient(ellipse 15% 86% at 82% 100%,#e7ede9 0 96%,transparent 100%),
-  radial-gradient(ellipse 11% 65% at 97% 100%,#f8f8f3 0 96%,transparent 100%),
-  linear-gradient(180deg,transparent 0 35%,#dce5e1 60%,#aebeb8 100%);
- filter:drop-shadow(0 -3px 4px #dce8e455);
+ left:0;right:0;bottom:-1px;
+ height:52px;
+ background:url("./assets/winter/snowdrift.svg") center bottom / 100% 100% no-repeat;
 }
-
-/* Deep, rounded snowbanks across the foot of the opening image. */
-.archive-hero{
- isolation:isolate;
-}
+.archive-hero{isolation:isolate}
 .archive-hero::after{
  content:"";
  position:absolute;
  z-index:4;
  pointer-events:none;
- left:-3%;
- right:-3%;
- bottom:-1px;
- height:clamp(72px,10vw,112px);
- background:
-  radial-gradient(ellipse 17% 72% at 5% 100%,#f5f6ef 0 96%,transparent 100%),
-  radial-gradient(ellipse 19% 91% at 22% 100%,#e4ebe6 0 96%,transparent 100%),
-  radial-gradient(ellipse 18% 76% at 42% 100%,#f8f8f2 0 96%,transparent 100%),
-  radial-gradient(ellipse 21% 94% at 62% 100%,#e2eae5 0 96%,transparent 100%),
-  radial-gradient(ellipse 18% 79% at 82% 100%,#f6f7f0 0 96%,transparent 100%),
-  radial-gradient(ellipse 15% 70% at 99% 100%,#e7ede8 0 96%,transparent 100%),
-  linear-gradient(180deg,transparent 0 37%,#dce5e0 66%,#aebfb8 100%);
- filter:drop-shadow(0 -5px 7px #dce8e455);
+ left:0;right:0;bottom:-1px;
+ height:clamp(78px,11vw,118px);
+ background:url("./assets/winter/snowdrift.svg") center bottom / 100% 100% no-repeat;
 }
 .archive-hero .hero-copy,
 .archive-hero .hero-side{z-index:2}
 .archive-hero .hero-bottom{z-index:5}
 @media(max-width:560px){
- .archive-topline{padding-bottom:32px}
- .archive-topline::after{height:39px}
- .archive-hero::after{height:68px}
+ .archive-topline{padding-bottom:34px}
+ .archive-topline::after{height:46px}
+ .archive-hero::after{height:78px}
 }
