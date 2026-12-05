@@ -2148,71 +2148,71 @@ body::after{
 }
 
 
-/* WINTER ARCHIVE THEME — static snowdrifts, no falling particles */
-/* Remove the full-screen animated snowfall on every device. */
+/* WINTER ARCHIVE THEME — sculpted snowdrifts, static */
 body::before,
 body::after{
  content:none !important;
  display:none !important;
  animation:none !important;
 }
-/* A quiet snow cap along the archive masthead. */
+
+/* Snow settles over the lower edge of the archive masthead. */
 .archive-topline{
  position:relative;
  isolation:isolate;
  overflow:hidden;
- padding-bottom:22px;
+ padding-bottom:38px;
 }
-.archive-topline>*{position:relative;z-index:2}
+.archive-topline>*{position:relative;z-index:3}
 .archive-topline::after{
  content:"";
  position:absolute;
- z-index:1;
+ z-index:2;
  pointer-events:none;
  left:-2%;
  right:-2%;
- bottom:-8px;
- height:23px;
- opacity:.92;
+ bottom:-1px;
+ height:47px;
  background:
-  radial-gradient(ellipse at 8% 30%,#f0f2ed 0 12%,transparent 13%),
-  radial-gradient(ellipse at 23% 68%,#dfe6e2 0 17%,transparent 18%),
-  radial-gradient(ellipse at 42% 38%,#f4f4ed 0 14%,transparent 15%),
-  radial-gradient(ellipse at 63% 70%,#dce4e0 0 19%,transparent 20%),
-  radial-gradient(ellipse at 83% 36%,#f1f3ed 0 15%,transparent 16%),
-  linear-gradient(180deg,transparent 0 22%,#dfe6e2 62%,#aebdb8 100%);
- filter:drop-shadow(0 -2px 3px #dce8e422);
+  radial-gradient(ellipse 10% 62% at 5% 100%,#f7f8f2 0 96%,transparent 100%),
+  radial-gradient(ellipse 13% 82% at 18% 100%,#e9efeb 0 96%,transparent 100%),
+  radial-gradient(ellipse 11% 67% at 33% 100%,#f8f8f2 0 96%,transparent 100%),
+  radial-gradient(ellipse 16% 88% at 49% 100%,#e6ece8 0 96%,transparent 100%),
+  radial-gradient(ellipse 12% 72% at 66% 100%,#f7f8f2 0 96%,transparent 100%),
+  radial-gradient(ellipse 15% 86% at 82% 100%,#e7ede9 0 96%,transparent 100%),
+  radial-gradient(ellipse 11% 65% at 97% 100%,#f8f8f3 0 96%,transparent 100%),
+  linear-gradient(180deg,transparent 0 35%,#dce5e1 60%,#aebeb8 100%);
+ filter:drop-shadow(0 -3px 4px #dce8e455);
 }
-/* Snow banks sit at the foot of the opening case-record image. */
+
+/* Deep, rounded snowbanks across the foot of the opening image. */
 .archive-hero{
  isolation:isolate;
 }
 .archive-hero::after{
  content:"";
  position:absolute;
- z-index:1;
+ z-index:4;
  pointer-events:none;
  left:-3%;
  right:-3%;
- bottom:-2px;
- height:clamp(28px,5vw,58px);
- opacity:.9;
+ bottom:-1px;
+ height:clamp(72px,10vw,112px);
  background:
-  radial-gradient(ellipse at 7% 75%,#e6ebe6 0 18%,transparent 19%),
-  radial-gradient(ellipse at 25% 94%,#d9e1dc 0 22%,transparent 23%),
-  radial-gradient(ellipse at 47% 76%,#eef0e9 0 18%,transparent 19%),
-  radial-gradient(ellipse at 70% 98%,#d8e1dc 0 24%,transparent 25%),
-  radial-gradient(ellipse at 92% 78%,#e9eee8 0 20%,transparent 21%),
-  linear-gradient(180deg,transparent 0 36%,#dce4df 76%,#aabbb5 100%);
- filter:drop-shadow(0 -3px 5px #d9e6df22);
+  radial-gradient(ellipse 17% 72% at 5% 100%,#f5f6ef 0 96%,transparent 100%),
+  radial-gradient(ellipse 19% 91% at 22% 100%,#e4ebe6 0 96%,transparent 100%),
+  radial-gradient(ellipse 18% 76% at 42% 100%,#f8f8f2 0 96%,transparent 100%),
+  radial-gradient(ellipse 21% 94% at 62% 100%,#e2eae5 0 96%,transparent 100%),
+  radial-gradient(ellipse 18% 79% at 82% 100%,#f6f7f0 0 96%,transparent 100%),
+  radial-gradient(ellipse 15% 70% at 99% 100%,#e7ede8 0 96%,transparent 100%),
+  linear-gradient(180deg,transparent 0 37%,#dce5e0 66%,#aebfb8 100%);
+ filter:drop-shadow(0 -5px 7px #dce8e455);
 }
 .archive-hero .hero-copy,
-.archive-hero .hero-side,
-.archive-hero .hero-bottom{
- z-index:2;
-}
+.archive-hero .hero-side{z-index:2}
+.archive-hero .hero-bottom{z-index:5}
 @media(max-width:560px){
- .archive-topline{padding-bottom:18px}
- .archive-topline::after{height:17px;bottom:-7px;opacity:.86}
- .archive-hero::after{height:34px;opacity:.82}
+ .archive-topline{padding-bottom:32px}
+ .archive-topline::after{height:39px}
+ .archive-hero::after{height:68px}
 }
