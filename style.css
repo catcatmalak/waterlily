@@ -220,11 +220,17 @@
 .reader-answer-status{color:#d4c18b;font-size:11px}
 @media(max-width:760px){.reader-questions-list{grid-template-columns:1fr}}
 
-/* Episode strip: keep the first number at the left edge */
+/* Episode strip: centered on desktop, horizontally scrollable on smaller screens */
 .episode-selector{scrollbar-width:thin;scrollbar-color:#b9ad8b #17221f;scroll-padding-left:12px;padding-left:12px;padding-right:12px;gap:7px;}
-.episode-selector>[data-view-episode]{flex:0 0 40px;}
-
+@media(min-width:761px){
+  .episode-selector{justify-content:center;}
+  .episode-selector>[data-view-episode]{flex:0 1 40px;min-width:26px;}
+}
 .episode-selector .episode-details-toggle{margin-left:2px;}
+@media(max-width:760px){
+  .episode-selector{justify-content:flex-start;}
+  .episode-selector>[data-view-episode]{flex:0 0 38px;width:38px;height:38px;}
+}
 
 /* Reader polls and dossier */
 .poll-options{display:grid;gap:9px;margin:18px 0;}
