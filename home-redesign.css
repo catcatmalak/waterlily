@@ -1909,3 +1909,124 @@ main{
   main > .waterlily-progress .waterlily-progress-water { left: 20px !important; }
   main > .waterlily-progress .waterlily-progress-flowers { width: 38px !important; }
 }
+
+
+/* Shared archive frame: header, episode controls, section navigation and content
+   share the same left/right edges. Lilies occupy a separate gutter beside it. */
+.archive-frame{
+  position:relative !important;
+  isolation:isolate !important;
+  width:calc(100% - 116px) !important;
+  max-width:1440px !important;
+  margin:0 auto !important;
+}
+.archive-frame > .waterlily-progress{
+  position:absolute !important;
+  left:-58px !important;
+  top:0 !important;
+  bottom:0 !important;
+  width:52px !important;
+  height:auto !important;
+  min-height:0 !important;
+  z-index:0 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-water{
+  position:absolute !important;
+  left:26px !important;
+  top:0 !important;
+  bottom:0 !important;
+  height:auto !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flowers{
+  position:absolute !important;
+  inset:10px 0 10px 0 !important;
+  width:52px !important;
+  height:auto !important;
+  display:flex !important;
+  flex-direction:column-reverse !important;
+  flex-wrap:nowrap !important;
+  justify-content:space-between !important;
+  align-items:center !important;
+  gap:2px !important;
+  overflow:hidden !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flower{
+  flex:0 1 32px !important;
+  width:32px !important;
+  min-height:0 !important;
+  max-height:34px !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flower img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-height:34px !important;
+  object-fit:contain !important;
+}
+.archive-frame > .archive-topline,
+.archive-frame > .episode-navigation-shell,
+.archive-frame > .main-nav,
+.archive-frame > main{
+  width:100% !important;
+  max-width:none !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+.archive-frame > main{
+  padding:55px 0 90px !important;
+}
+.archive-frame > .archive-topline,
+.archive-frame > .episode-navigation-shell,
+.archive-frame > .main-nav{
+  box-sizing:border-box !important;
+}
+@media(max-width:850px){
+  .archive-frame > main{padding:35px 0 70px !important;}
+}
+@media(max-width:760px){
+  .archive-frame{
+    width:calc(100% - 52px) !important;
+    max-width:none !important;
+    margin:0 0 0 52px !important;
+  }
+  .archive-frame > .waterlily-progress{
+    left:-48px !important;
+    width:44px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-water{
+    left:22px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flowers{
+    inset:8px 0 !important;
+    width:44px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flower{
+    flex:0 1 26px !important;
+    width:27px !important;
+    max-height:27px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flower img{
+    max-height:27px !important;
+  }
+  .archive-frame > main{
+    padding:25px 0 60px !important;
+  }
+}
+@media(max-width:380px){
+  .archive-frame{
+    width:calc(100% - 46px) !important;
+    margin-left:46px !important;
+  }
+  .archive-frame > .waterlily-progress{
+    left:-43px !important;
+    width:40px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-water{
+    left:20px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flowers{
+    width:40px !important;
+  }
+}
