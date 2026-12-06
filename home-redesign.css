@@ -1526,3 +1526,155 @@ main{position:relative;z-index:1}
  }
  .waterlily-progress{top:318px !important}
 }
+
+
+/* REFERENCE ALIGNMENT — match the open, full-width control bands of Delo Sentfora. */
+.episode-navigation-shell{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.episode-navigation-shell .episode-selector{
+  width:100% !important;
+  min-height:58px !important;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:7px !important;
+  padding:12px clamp(14px,4vw,58px) !important;
+  margin:0 !important;
+  background:var(--wl-paper) !important;
+  border:0 !important;
+  border-bottom:3px solid var(--wl-rose) !important;
+  border-radius:0 !important;
+  box-shadow:0 7px 22px rgba(0,0,0,.16) !important;
+}
+.episode-navigation-shell .episode-selector-label{
+  flex:0 0 auto !important;
+  margin:0 8px 0 0 !important;
+  text-align:left !important;
+}
+.episode-navigation-shell .episode-selector>[data-view-episode]{
+  flex:0 0 34px !important;
+  width:34px !important;
+  min-width:34px !important;
+  height:32px !important;
+  min-height:32px !important;
+}
+.episode-content-toggle-row{
+  width:100% !important;
+  display:flex !important;
+  justify-content:center !important;
+  padding:7px 12px !important;
+  margin:0 !important;
+  background:rgba(28,48,45,.72) !important;
+}
+.episode-content-toggle-row .episode-details-toggle{
+  max-width:none !important;
+  min-height:30px !important;
+  padding:5px 12px !important;
+  font-size:9px !important;
+}
+.main-nav{
+  width:100% !important;
+  max-width:none !important;
+  min-height:48px !important;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:8px clamp(12px,2vw,26px) !important;
+  margin:0 0 18px !important;
+  padding:12px clamp(14px,4vw,58px) !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(229,213,190,.3) !important;
+  border-radius:0 !important;
+  background:rgba(28,48,45,.94) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.12) !important;
+}
+.main-nav button{font-size:10px !important;padding:5px 2px !important}
+.archive-search{
+  width:min(calc(100% - 32px),980px) !important;
+  margin:0 auto 18px !important;
+}
+
+/* Lilies are page-margin decoration, not a fixed content column. */
+.waterlily-progress{
+  position:fixed !important;
+  left:8px !important;
+  top:clamp(340px,42vh,480px) !important;
+  bottom:14px !important;
+  width:58px !important;
+  height:auto !important;
+  z-index:0 !important;
+  overflow:visible !important;
+  opacity:.88 !important;
+}
+.waterlily-progress-water{left:29px !important}
+.waterlily-progress-flowers{
+  inset:8px auto 8px 3px !important;
+  width:52px !important;
+}
+.waterlily-progress-flower{
+  flex-basis:38px !important;
+  width:38px !important;
+  min-height:24px !important;
+}
+.waterlily-progress-flower img{max-height:38px !important}
+main{
+  position:relative !important;
+  z-index:1 !important;
+  padding-left:clamp(16px,5vw,72px) !important;
+}
+@media(max-width:760px){
+  .episode-navigation-shell .episode-selector{
+    justify-content:center !important;
+    padding:10px 12px !important;
+    gap:6px !important;
+  }
+  .episode-navigation-shell .episode-selector>[data-view-episode]{
+    flex:0 0 30px !important;
+    width:30px !important;
+    min-width:30px !important;
+    height:30px !important;
+    min-height:30px !important;
+  }
+  .main-nav{
+    justify-content:center !important;
+    overflow:visible !important;
+    gap:7px 14px !important;
+    padding:10px 12px !important;
+  }
+  .waterlily-progress{
+    left:1px !important;
+    top:clamp(390px,52vh,520px) !important;
+    bottom:10px !important;
+    width:42px !important;
+  }
+  .waterlily-progress-water{left:21px !important}
+  .waterlily-progress-flowers{
+    inset:6px auto 6px 1px !important;
+    width:40px !important;
+  }
+  .waterlily-progress-flower{
+    flex-basis:30px !important;
+    width:30px !important;
+    min-height:20px !important;
+  }
+  .waterlily-progress-flower img{max-height:30px !important}
+  main{padding-left:clamp(16px,5vw,30px) !important}
+}
+@media(max-width:420px){
+  .episode-navigation-shell .episode-selector>[data-view-episode]{
+    flex-basis:28px !important;width:28px !important;min-width:28px !important;
+    height:28px !important;min-height:28px !important;
+  }
+  .episode-selector-label{flex-basis:100% !important;text-align:center !important;margin:0 0 3px !important}
+}
