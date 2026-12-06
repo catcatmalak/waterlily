@@ -590,3 +590,52 @@ main{max-width:1540px;padding:34px clamp(16px,5vw,72px) 90px}
 @media(prefers-reduced-motion:reduce){
   .episode-selector>[data-view-episode]{transition:none !important}
 }
+
+
+/* Episode index: no desktop scrollbar; touch-scroll with a visible track on phones. */
+.episode-selector{
+  min-width:0 !important;
+  flex-wrap:wrap !important;
+  overflow:visible !important;
+  overflow-x:visible !important;
+  overflow-y:visible !important;
+  scrollbar-width:none !important;
+}
+.episode-selector::-webkit-scrollbar{display:none !important}
+@media(max-width:760px){
+  .episode-selector{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    overflow-x:scroll !important;
+    overflow-y:hidden !important;
+    -webkit-overflow-scrolling:touch !important;
+    overscroll-behavior-x:contain !important;
+    touch-action:auto !important;
+    scrollbar-width:thin !important;
+    scrollbar-color:#b98f91 #263f3c !important;
+    padding-bottom:12px !important;
+  }
+  .episode-selector::-webkit-scrollbar{
+    display:block !important;
+    height:5px !important;
+  }
+  .episode-selector::-webkit-scrollbar-track{
+    background:#263f3c !important;
+    border-radius:8px !important;
+  }
+  .episode-selector::-webkit-scrollbar-thumb{
+    background:#b98f91 !important;
+    border-radius:8px !important;
+    border:1px solid #e5d5be !important;
+  }
+  .episode-selector>[data-view-episode]{
+    flex:0 0 40px !important;
+    min-width:40px !important;
+  }
+  .episode-selector-label,.episode-selector .episode-details-toggle{
+    flex:0 0 auto !important;
+  }
+}
