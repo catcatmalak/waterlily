@@ -1678,3 +1678,100 @@ main{
   }
   .episode-selector-label{flex-basis:100% !important;text-align:center !important;margin:0 0 3px !important}
 }
+
+
+/* COLOR + BOTANICAL SPREAD CORRECTION */
+.episode-navigation-shell .episode-selector{
+  background:rgba(20,39,36,.96) !important;
+  border-bottom:1px solid rgba(169,189,176,.38) !important;
+  box-shadow:0 7px 22px rgba(0,0,0,.2) !important;
+}
+.episode-navigation-shell .episode-selector-label{
+  color:#c6d2c7 !important;
+}
+.episode-navigation-shell .episode-selector>[data-view-episode]{
+  color:#dce5dc !important;
+  background:#354f47 !important;
+  border:1px solid rgba(169,189,176,.52) !important;
+  box-shadow:none !important;
+}
+.episode-navigation-shell .episode-selector>[data-view-episode].active,
+.episode-navigation-shell .episode-selector>[data-view-episode]:hover{
+  color:#f0e5d2 !important;
+  background:#637e70 !important;
+  border-color:#a9bdb0 !important;
+}
+.episode-content-toggle-row{
+  background:rgba(20,39,36,.88) !important;
+  border-top:1px solid rgba(169,189,176,.12) !important;
+}
+.episode-content-toggle-row .episode-details-toggle{
+  color:#dce5dc !important;
+  background:#354f47 !important;
+  border-color:rgba(169,189,176,.42) !important;
+}
+.episode-content-toggle-row .episode-details-toggle:hover{
+  color:#f0e5d2 !important;background:#4b685b !important;
+}
+
+/* Flowers run along the entire page edge, from the top bar to the bottom. */
+.waterlily-progress{
+  position:fixed !important;
+  left:2px !important;
+  top:0 !important;
+  bottom:0 !important;
+  height:auto !important;
+  width:58px !important;
+  z-index:2 !important;
+  overflow:visible !important;
+  pointer-events:none !important;
+}
+.waterlily-progress-water{
+  left:29px !important;
+  top:0 !important;
+  bottom:0 !important;
+  height:auto !important;
+}
+.waterlily-progress-flowers{
+  position:absolute !important;
+  top:8px !important;
+  bottom:8px !important;
+  left:3px !important;
+  right:auto !important;
+  width:52px !important;
+  height:auto !important;
+  display:flex !important;
+  flex-direction:column-reverse !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:0 !important;
+}
+.waterlily-progress-flower{
+  flex:0 1 34px !important;
+  width:34px !important;
+  min-height:18px !important;
+  max-height:38px !important;
+}
+.waterlily-progress-flower img{
+  width:100% !important;
+  height:100% !important;
+  max-height:38px !important;
+  object-fit:contain !important;
+}
+.archive-topline{position:relative;z-index:3}
+@media(max-width:760px){
+  .waterlily-progress{
+    left:0 !important;top:0 !important;bottom:0 !important;width:42px !important;
+  }
+  .waterlily-progress-water{left:21px !important}
+  .waterlily-progress-flowers{
+    top:6px !important;bottom:6px !important;left:1px !important;width:40px !important;
+  }
+  .waterlily-progress-flower{
+    flex-basis:28px !important;width:28px !important;min-height:15px !important;
+  }
+  .waterlily-progress-flower img{max-height:30px !important}
+}
+@media(max-width:420px){
+  .waterlily-progress{top:0 !important;bottom:0 !important}
+}
