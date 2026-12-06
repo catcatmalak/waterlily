@@ -1029,7 +1029,7 @@ const total = 23;
 const current = Math.max(0, Math.min(total, Number(episode) || 0));
 root.innerHTML = Array.from({length:current},(_,index) => {
  const n=index+1;
- return '<span class="waterlily-progress-flower" style="--flower-index:'+index+'" aria-label="Серия '+String(n).padStart(2,"0")+' прочитана" title="Серия '+String(n).padStart(2,"0")+'"><img src="./assets/water-lily-progress.webp" alt="" loading="lazy" decoding="async"></span>';
+ return '<span class="waterlily-progress-flower" style="--flower-index:'+index+'" aria-label="Серия '+String(n).padStart(2,"0")+' прочитана" title="Серия '+String(n).padStart(2,"0")+'"><img src="./assets/water-lily-progress.svg" alt="" loading="lazy" decoding="async"></span>';
 }).join("");
 root.setAttribute("aria-label", "Открыто лилий: " + current + " из 23");
 }
