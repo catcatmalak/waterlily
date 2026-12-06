@@ -30,33 +30,50 @@ const list = document.createElement("ul");items.forEach(item => {
 const li = createElement("li", "", item);list.appendChild(li);});
 parent.appendChild(list);}
 function renderClues() {
-if (!cluesGrid) return;
-const selectedEpisode = getSelectedEpisode();
-cluesGrid.innerHTML = "";
-clues.filter(clue => Number(clue.revealEpisode) <= selectedEpisode).forEach(clue => {
-const card = createElement("article", "card clue-card has-expand-indicator");
-card.appendChild(createElement("span", "tag", clue.status));
-card.appendChild(createElement("h3", "", clue.name));
-const details = createElement("div", "clue-details");
-details.hidden = true;
-details.appendChild(createElement("p", "clue-type", clue.type));
-details.appendChild(createElement("p", "", clue.description));
-if (clue.relatedPeople && clue.relatedPeople.length) {
-details.appendChild(createElement("p", "timeline-people", "Связанные персонажи: " + clue.relatedPeople.join(", ")));
-}
-const toggle = createElement("button", "clue-expand-button", "Развернуть улику");
-toggle.type = "button";
-toggle.setAttribute("aria-expanded", "false");
-toggle.addEventListener("click", () => {
-const opening = details.hidden;
-details.hidden = !opening;
-toggle.textContent = opening ? "Свернуть улику" : "Развернуть улику";
-toggle.setAttribute("aria-expanded", String(opening));
-card.classList.toggle("is-expanded", opening);
-});
-card.append(toggle, details);
-cluesGrid.appendChild(card);
-});
+ if (!cluesGrid) return;
+ const selectedEpisode = getSelectedEpisode();
+ cluesGrid.innerHTML = "";
+ const available = clues.filter(clue => Number(clue.revealEpisode) <= selectedEpisode);
+ if (!available.length) { cluesGrid.textContent = "Пока нет доступных улик."; return; }
+ const groups = [];
+ const byType = new Map();
+ available.forEach(clue => {
+  const type = String(clue.type || "Прочие материалы");
+  if (!byType.has(type)) { const group = {type,items:[]}; byType.set(type,group); groups.push(group); }
+  byType.get(type).items.push(clue);
+ });
+ groups.forEach(group => {
+  const section = document.createElement("details");
+  section.className = "clue-section compact-archive-group";
+  const summary = document.createElement("summary");
+  summary.append(createElement("span","compact-group-title",group.type),createElement("span","compact-group-count",group.items.length+" материалов"));
+  section.appendChild(summary);
+  const list = createElement("div","clue-category-list");
+  group.items.forEach(clue => {
+   const card = createElement("article", "card clue-card has-expand-indicator");
+   card.appendChild(createElement("span", "tag", clue.status));
+   card.appendChild(createElement("h3", "", clue.name));
+   const details = createElement("div", "clue-details");
+   details.hidden = true;
+   details.appendChild(createElement("p", "clue-type", clue.type));
+   details.appendChild(createElement("p", "", clue.description));
+   if (clue.relatedPeople && clue.relatedPeople.length) details.appendChild(createElement("p", "timeline-people", "Связанные персонажи: " + clue.relatedPeople.join(", ")));
+   const toggle = createElement("button", "clue-expand-button", "Развернуть улику");
+   toggle.type = "button";
+   toggle.setAttribute("aria-expanded", "false");
+   toggle.addEventListener("click", () => {
+    const opening = details.hidden;
+    details.hidden = !opening;
+    toggle.textContent = opening ? "Свернуть улику" : "Развернуть улику";
+    toggle.setAttribute("aria-expanded", String(opening));
+    card.classList.toggle("is-expanded", opening);
+   });
+   card.append(toggle, details);
+   list.appendChild(card);
+  });
+  section.appendChild(list);
+  cluesGrid.appendChild(section);
+ });
 }
 function renderClueMap() {
  if (!clueMapRoot) return;
@@ -144,7 +161,8 @@ if (text.length <= 190) return text;
 return text.slice(0, text.lastIndexOf(" ", 185)) + "…";
 }
 function renderStory(){
- const root=document.getElementById("story-container");if(!root)return;
+ const root=document.getElementById("story-container");
+ if(!root)return;
  const episode=getSelectedEpisode(),allLines=window.storyLinesData||[];
  const lines=allLines.filter(line=>{
   const firstChapter=(line.chapters||[]).reduce((min,ch)=>Math.min(min,Number(ch.episode)||Infinity),Infinity);
@@ -152,36 +170,53 @@ function renderStory(){
  });
  root.innerHTML="";
  if(!lines.length){root.textContent="Пока нет доступных сюжетных линий.";return;}
- lines.forEach((line,lineIndex)=>{
-  const card=createElement("article","story-line-card");
-  card.appendChild(createElement("span","story-line-index",String(lineIndex+1).padStart(2,"0")));
-  card.appendChild(createElement("span","tag",line.category));
-  card.appendChild(createElement("h3","",line.title));
-  card.appendChild(createElement("p","story-line-summary",line.summary));
-  const btn=createElement("button","story-expand-button","Развернуть историю");
-  btn.type="button";
-  btn.setAttribute("aria-expanded","false");
-  const details=createElement("div","story-line-details");
-  details.hidden=true;
-  (line.chapters||[])
-   .filter(ch=>Number(ch.episode)<=episode)
-   .sort((a,b)=>Number(a.episode)-Number(b.episode))
-   .forEach(ch=>{
-    const part=createElement("article","story-line-chapter");
-    part.appendChild(createElement("span","tag","Серия "+ch.episode));
-    part.appendChild(createElement("h4","",ch.title));
-    part.appendChild(createElement("p","",ch.text));
-    details.appendChild(part);
+ const groups=[];
+ const byCategory=new Map();
+ lines.forEach(line=>{
+  const category=String(line.category||"Другие линии");
+  if(!byCategory.has(category)){const group={category,items:[]};byCategory.set(category,group);groups.push(group);}
+  byCategory.get(category).items.push(line);
+ });
+ groups.forEach(group=>{
+  const section=document.createElement("details");
+  section.className="story-section compact-archive-group";
+  const summary=document.createElement("summary");
+  summary.append(createElement("span","compact-group-title",group.category),createElement("span","compact-group-count",group.items.length+" линий"));
+  section.appendChild(summary);
+  const list=createElement("div","story-category-list");
+  group.items.forEach((line,lineIndex)=>{
+   const card=createElement("article","story-line-card");
+   card.appendChild(createElement("span","story-line-index",String(lineIndex+1).padStart(2,"0")));
+   card.appendChild(createElement("span","tag",line.category));
+   card.appendChild(createElement("h3","",line.title));
+   card.appendChild(createElement("p","story-line-summary",line.summary));
+   const btn=createElement("button","story-expand-button","Развернуть историю");
+   btn.type="button";
+   btn.setAttribute("aria-expanded","false");
+   const details=createElement("div","story-line-details");
+   details.hidden=true;
+   (line.chapters||[])
+    .filter(ch=>Number(ch.episode)<=episode)
+    .sort((a,b)=>Number(a.episode)-Number(b.episode))
+    .forEach(ch=>{
+     const part=createElement("article","story-line-chapter");
+     part.appendChild(createElement("span","tag","Серия "+ch.episode));
+     part.appendChild(createElement("h4","",ch.title));
+     part.appendChild(createElement("p","",ch.text));
+     details.appendChild(part);
+    });
+   btn.addEventListener("click",()=>{
+    const opening=details.hidden;
+    details.hidden=!opening;
+    card.classList.toggle("is-expanded",opening);
+    btn.textContent=opening?"Свернуть историю":"Развернуть историю";
+    btn.setAttribute("aria-expanded",String(opening));
    });
-  btn.addEventListener("click",()=>{
-   const opening=details.hidden;
-   details.hidden=!opening;
-   card.classList.toggle("is-expanded",opening);
-   btn.textContent=opening?"Свернуть историю":"Развернуть историю";
-   btn.setAttribute("aria-expanded",String(opening));
+   card.append(btn,details);
+   list.appendChild(card);
   });
-  card.append(btn,details);
-  root.appendChild(card);
+  section.appendChild(list);
+  root.appendChild(section);
  });
 }
 function renderTimeline() {
@@ -507,8 +542,18 @@ preferences.append(createElement("span","dossier-section-kicker","05 / PERSONAL 
 const riley=people.find(person=>person.id==="riley-pierce");
 const selectedLookId=getStored("waterlily-riley-look");
 const selectedLook=(riley?.looks||[]).find(look=>look.id===selectedLookId);
-preferences.append(createElement("h4","","Образ Райли"));
-preferences.appendChild(createElement("p","dossier-note","Выбери один из четырёх вариантов. Он сохранится в этом браузере и будет использоваться в карточке Райли."));
+const lookDisclosure=document.createElement("details");
+lookDisclosure.className="riley-look-disclosure";
+const lookSummary=document.createElement("summary");
+const selectedLookThumb=selectedLook?.image?document.createElement("img"):null;
+if(selectedLookThumb){selectedLookThumb.src=selectedLook.image;selectedLookThumb.alt="";selectedLookThumb.loading="lazy";}
+const lookSummaryCopy=createElement("span","riley-look-summary-copy");
+lookSummaryCopy.append(createElement("strong","","Образ Райли"),createElement("small","",selectedLook?("Выбрано: "+selectedLook.label):"Выбрать внешний вид"));
+lookSummary.append(lookSummaryCopy);
+if(selectedLookThumb)lookSummary.appendChild(selectedLookThumb);
+lookSummary.appendChild(createElement("span","riley-look-disclosure-icon","⌄"));
+lookDisclosure.appendChild(lookSummary);
+lookDisclosure.appendChild(createElement("p","dossier-note","Выбери один из четырёх вариантов. Выбор сохранится в этом браузере и будет использоваться в карточке Райли."));
 const choices=createElement("div","riley-look-choices");
 (riley?.looks||[]).forEach(look=>{
 const choice=document.createElement("button");
@@ -520,7 +565,8 @@ choice.appendChild(createElement("span","",look.label));
 choice.addEventListener("click",()=>{setStored("waterlily-riley-look",look.id);renderDossier();render(document.getElementById("search")?.value||"");});
 choices.appendChild(choice);
 });
-preferences.appendChild(choices);
+lookDisclosure.appendChild(choices);
+preferences.appendChild(lookDisclosure);
 
 function openPreferencePicker(kind) {
  const isPerson=kind==="person";
