@@ -1849,3 +1849,63 @@ main{
   .waterlily-progress-flowers { width: 38px !important; }
   main { padding-left: 49px !important; padding-right: 9px !important; }
 }
+
+
+/* Mobile: lilies start at the first content row, below all archive controls. */
+@media (max-width: 760px) {
+  main {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+    padding-left: 56px !important;
+    padding-right: 12px !important;
+  }
+  main > .waterlily-progress {
+    position: absolute !important;
+    inset: 0 auto 0 0 !important;
+    width: 48px !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    overflow: visible !important;
+  }
+  main > .waterlily-progress .waterlily-progress-water {
+    left: 23px !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100% !important;
+  }
+  main > .waterlily-progress .waterlily-progress-flowers {
+    top: 10px !important;
+    bottom: 10px !important;
+    left: 2px !important;
+    width: 42px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 2px !important;
+  }
+  main > .waterlily-progress .waterlily-progress-flower {
+    flex: 0 0 clamp(18px, 3.15vh, 25px) !important;
+    width: clamp(20px, 6vw, 29px) !important;
+    min-height: 0 !important;
+    max-height: 25px !important;
+  }
+  main > .waterlily-progress .waterlily-progress-flower img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 25px !important;
+    object-fit: contain !important;
+  }
+  main > .panel { position: relative !important; z-index: 1 !important; }
+}
+@media (max-width: 380px) {
+  main { padding-left: 49px !important; padding-right: 9px !important; }
+  main > .waterlily-progress { width: 42px !important; }
+  main > .waterlily-progress .waterlily-progress-water { left: 20px !important; }
+  main > .waterlily-progress .waterlily-progress-flowers { width: 38px !important; }
+}
