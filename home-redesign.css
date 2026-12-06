@@ -2063,3 +2063,73 @@ main{
   }
   .archive-frame > .waterlily-progress .waterlily-progress-flower img{max-height:38px !important;}
 }
+
+
+/* Lilies occupy the full left edge of the viewport, not a narrow strip beside the frame. */
+.archive-frame > .waterlily-progress{
+  position:fixed !important;
+  left:0 !important;
+  top:0 !important;
+  bottom:0 !important;
+  width:clamp(76px, 9vw, 132px) !important;
+  height:auto !important;
+  z-index:20 !important;
+  overflow:visible !important;
+  pointer-events:none !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-water{
+  left:50% !important;
+  top:0 !important;
+  bottom:0 !important;
+  height:auto !important;
+  transform:translateX(-50%) !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flowers{
+  position:absolute !important;
+  inset:10px 0 !important;
+  width:100% !important;
+  height:auto !important;
+  display:flex !important;
+  flex-direction:column-reverse !important;
+  flex-wrap:nowrap !important;
+  justify-content:space-between !important;
+  align-items:center !important;
+  gap:4px !important;
+  overflow:visible !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flower{
+  flex:0 1 54px !important;
+  width:clamp(42px, 5vw, 64px) !important;
+  max-height:58px !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flower img{
+  width:100% !important;
+  height:100% !important;
+  max-height:58px !important;
+  object-fit:contain !important;
+}
+@media(max-width:760px){
+  .archive-frame > .waterlily-progress{
+    left:0 !important;
+    width:64px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-water{
+    left:50% !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flower{
+    flex:0 1 42px !important;
+    width:44px !important;
+    max-height:46px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flower img{
+    max-height:46px !important;
+  }
+}
+@media(max-width:380px){
+  .archive-frame > .waterlily-progress{width:58px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-flower{
+    width:40px !important;
+    max-height:42px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flower img{max-height:42px !important;}
+}
