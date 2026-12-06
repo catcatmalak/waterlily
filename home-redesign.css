@@ -1234,36 +1234,39 @@ main{position:relative;z-index:1}
 .home-card span{color:#8e6670}
 .episode-navigation-shell{position:relative;z-index:3}
 .waterlily-progress{
- position:fixed;left:0;bottom:0;z-index:8;width:clamp(150px,17vw,225px);height:154px;
- pointer-events:none;overflow:hidden;padding:0 12px 10px 14px;
- background:linear-gradient(0deg,rgba(12,28,25,.96),rgba(12,28,25,.78) 58%,transparent);
- border-top-right-radius:48% 28%;color:var(--wl-paper)
+ position:fixed;left:8px;top:50%;bottom:auto;z-index:8;width:54px;height:auto;max-height:82vh;
+ transform:translateY(-50%);pointer-events:none;overflow:visible;padding:10px 6px 12px;
+ display:flex;flex-direction:column;align-items:center;gap:9px;
+ color:var(--wl-paper);background:linear-gradient(90deg,rgba(12,28,25,.78),rgba(12,28,25,.28));
+ border:1px solid rgba(169,189,176,.2);border-radius:28px;box-shadow:0 8px 26px rgba(0,0,0,.14)
 }
-.waterlily-progress-water{position:absolute;left:-12%;right:-12%;bottom:0;height:52px;opacity:.7;
- background:radial-gradient(ellipse at 38% 0%,rgba(169,189,176,.2),transparent 56%),linear-gradient(180deg,rgba(38,63,60,.18),rgba(16,31,29,.92));
- border-top:1px solid rgba(169,189,176,.3)}
-.waterlily-progress-caption{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;font:8px/1.2 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a9bdb0}
+.waterlily-progress-water{position:absolute;z-index:-1;left:50%;top:43px;bottom:12px;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(169,189,176,.08),rgba(169,189,176,.52),rgba(169,189,176,.12));box-shadow:0 0 9px rgba(169,189,176,.18)}
+.waterlily-progress-caption{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;font:6px/1.2 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#a9bdb0;text-align:center}
+.waterlily-progress-caption span{writing-mode:vertical-rl;transform:rotate(180deg);max-height:68px}
 .waterlily-progress-caption strong{font-size:9px;color:#e5d5be;white-space:nowrap}
-.waterlily-progress-flowers{position:absolute;z-index:2;left:12px;right:10px;bottom:29px;height:80px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,1fr);align-items:end;gap:0 2px}
-.waterlily-progress-flower{position:relative;display:block;width:13px;height:21px;margin:auto;opacity:.18;transform:scale(.82);transform-origin:bottom center}
-.waterlily-progress-flower.is-revealed{opacity:1}
-.waterlily-progress-flower i{position:absolute;left:4px;bottom:6px;width:6px;height:12px;border-radius:90% 15% 90% 15%;background:#d5a5ad;transform-origin:bottom center;box-shadow:0 0 7px rgba(213,165,173,.12)}
-.waterlily-progress-flower i:nth-child(1){transform:rotate(-55deg)}
-.waterlily-progress-flower i:nth-child(2){transform:rotate(-18deg) translateY(-2px)}
-.waterlily-progress-flower i:nth-child(3){transform:rotate(18deg) translateY(-2px)}
-.waterlily-progress-flower i:nth-child(4){transform:rotate(55deg)}
-.waterlily-progress-flower b{position:absolute;left:5px;bottom:5px;width:4px;height:4px;border-radius:50%;background:#e5d5be}
-.waterlily-progress-flower.waiting i{background:#789087}
-.waterlily-progress-flower.bud{transform:scale(.72)}
-.waterlily-progress-flower.bud i{transform:rotate(0deg);height:8px}
-.waterlily-progress-flower.opening{transform:scale(.9)}
-.waterlily-progress-flower.bloom{transform:scale(1.05)}
+.waterlily-progress-flowers{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;height:auto;min-height:0;left:auto;right:auto;bottom:auto}
+.waterlily-progress-flower{position:relative;display:block;flex:0 0 17px;width:17px;height:17px;margin:0;opacity:0;transform:scale(.35);transform-origin:center;animation:waterlily-emerge .55s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--flower-index)*35ms)}
+.waterlily-progress-flower i{position:absolute;left:6px;top:1px;width:5px;height:8px;border-radius:90% 90% 55% 55%;background:linear-gradient(180deg,#e9c2c4,#bd858e);transform-origin:2.5px 7.5px;box-shadow:0 1px 3px rgba(15,35,31,.18)}
+.waterlily-progress-flower i:nth-child(1){transform:rotate(0deg) translateY(-1px)}
+.waterlily-progress-flower i:nth-child(2){transform:rotate(45deg) translateY(-1px)}
+.waterlily-progress-flower i:nth-child(3){transform:rotate(90deg) translateY(-1px)}
+.waterlily-progress-flower i:nth-child(4){transform:rotate(135deg) translateY(-1px)}
+.waterlily-progress-flower i:nth-child(5){transform:rotate(180deg) translateY(-1px)}
+.waterlily-progress-flower i:nth-child(6){transform:rotate(225deg) translateY(-1px)}
+.waterlily-progress-flower i:nth-child(7){transform:rotate(270deg) translateY(-1px)}
+.waterlily-progress-flower i:nth-child(8){transform:rotate(315deg) translateY(-1px)}
+.waterlily-progress-flower b{position:absolute;left:7px;top:7px;width:4px;height:4px;border-radius:50%;background:#f0d9b6;border:1px solid rgba(121,91,69,.38);z-index:2}
+@keyframes waterlily-emerge{0%{opacity:0;transform:translateY(5px) scale(.25);filter:blur(2px)}65%{opacity:1;transform:translateY(-1px) scale(1.12);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:760px){
- .waterlily-progress{width:126px;height:88px;padding:0 8px 7px 10px;opacity:.94}
- .waterlily-progress-caption{font-size:6px}
+ .waterlily-progress{left:2px;top:50%;width:35px;max-height:70vh;padding:7px 3px 8px;gap:6px;border-radius:20px}
+ .waterlily-progress-water{top:36px}
+ .waterlily-progress-caption{font-size:5px}
+ .waterlily-progress-caption span{max-height:48px}
  .waterlily-progress-caption strong{font-size:7px}
- .waterlily-progress-flowers{left:8px;right:7px;bottom:17px;height:43px;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,1fr)}
- .waterlily-progress-flower{transform:scale(.58);width:10px;height:14px}
- .waterlily-progress-flower.bloom{transform:scale(.72)}
+ .waterlily-progress-flowers{gap:5px}
+ .waterlily-progress-flower{flex-basis:13px;width:13px;height:13px}
+ .waterlily-progress-flower i{left:4px;top:0;width:4px;height:6px;transform-origin:2px 6px}
+ .waterlily-progress-flower b{left:5px;top:5px;width:3px;height:3px}
 }
-@media(prefers-reduced-motion:reduce){.waterlily-progress-flower{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.waterlily-progress-flower{animation:none;opacity:1;transform:none}}
+
