@@ -507,20 +507,6 @@ progressTrack.appendChild(progressFill);
 progress.append(progressHead,progressTrack,createElement("small","","Отмечено "+episode+" из 23 серий"));
 passport.appendChild(progress);
 
-const statistics = createElement("section","dossier-section dossier-statistics");
-statistics.append(createElement("span","dossier-section-kicker","02 / CASE ACTIVITY"),createElement("h3","","Статистика расследования"));
-const statsGrid=createElement("div","dossier-stats-grid");
-[
-[availablePeople.length,"Персонажей открыто"],
-[availableClues.length,"Материалов доступно"],
-[availableDocuments.length,"Документов в архиве"],
-[completedPolls+" / "+visiblePolls.length,"Опросов пройдено"]
-].forEach(([value,label])=>{
-const tile=createElement("div","dossier-stat-tile");
-tile.append(createElement("strong","",String(value)),createElement("span","",label));
-statsGrid.appendChild(tile);
-});
-statistics.appendChild(statsGrid);
 
 const notes = createElement("section","dossier-section dossier-notebook");
 notes.append(createElement("span","dossier-section-kicker","03 / FIELD NOTES"),createElement("h3","","Личный блокнот"),createElement("p","dossier-note","Записывай наблюдения, догадки и вопросы. Эти заметки сохраняются только в этом браузере."));
@@ -659,7 +645,7 @@ const favoriteTheory=theories.find(item=>item.id===theoryId);
 preferences.appendChild(addPreferencePicker("theory","Главная версия читателя","Открыть список теорий",favoriteTheory?.title,favoriteTheory?.category||favoriteTheory?.status));
 const preferenceNote=createElement("p","dossier-save-status","Выбранные ориентиры сохраняются в этом браузере.");
 preferences.appendChild(preferenceNote);
-spread.append(passport,statistics,notes,preferences);
+spread.append(passport,notes,preferences);
 container.appendChild(spread);
 }
 function renderPolls(container) {
