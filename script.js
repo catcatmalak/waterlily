@@ -1022,9 +1022,23 @@ document.querySelectorAll(".dashboard-tile[data-tab]").forEach(button => {
 document.querySelector(".archive-dossier-link")?.addEventListener("click", () => showPanel("dossier"));
 // Выбор серии
 const episodeGate = document.getElementById("episode-gate");
+function updateWaterLilyProgress(episode) {
+const root = document.getElementById("waterlily-progress-flowers");
+const count = document.getElementById("waterlily-progress-count");
+if (!root) return;
+const total = 23;
+const current = Math.max(0, Math.min(total, Number(episode) || 0));
+if (count) count.textContent = String(current).padStart(2,"0") + " / 23";
+root.innerHTML = Array.from({length:total},(_,index) => {
+ const n=index+1, opened=n<=current;
+ const stage = !opened ? "waiting" : n<=Math.ceil(current/3) ? "bud" : n<=Math.ceil(current*0.68) ? "opening" : "bloom";
+ return '<span class="waterlily-progress-flower '+stage+(opened?' is-revealed':'')+'" aria-label="Серия '+String(n).padStart(2,"0")+(opened?' прочитана':' ещё не открыта')+'" title="Серия '+String(n).padStart(2,"0")+'"><i></i><i></i><i></i><i></i><b></b></span>';
+}).join("");
+}
 function selectEpisode(episode) {storySliderIndex = 0; episode = Number(episode);
 if (episode < 1 || episode > 23) return;
 localStorage.setItem("waterlilyLastEpisode", episode);
+updateWaterLilyProgress(episode);
 document.querySelectorAll("[data-view-episode]").forEach(button => {
 button.classList.toggle("active",Number(button.dataset.viewEpisode) === episode);});
 const gate = document.getElementById("episode-gate");
@@ -1117,7 +1131,7 @@ if (initialGate) {
 initialGate.hidden = hasSavedEpisode;
 initialGate.classList.toggle("is-hidden", hasSavedEpisode);
 }
-if (hasSavedEpisode) {selectEpisode(savedEpisode);}
+if (hasSavedEpisode) {selectEpisode(savedEpisode);} else {updateWaterLilyProgress(0);}
 const requestedPanel = initialPageState.get("panel");
 if (requestedPanel && document.getElementById(requestedPanel)?.classList.contains("panel")) {
  if (requestedPanel === "locations-map" && window.locationsData?.[activeLocationMap]) {
