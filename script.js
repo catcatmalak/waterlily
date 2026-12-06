@@ -185,71 +185,77 @@ function renderStory(){
  });
 }
 function renderTimeline() {
-const timelineContainer = document.getElementById("timeline-container");
-if (!timelineContainer) return;
-const selectedEpisode = getSelectedEpisode();
-const investigationIds=new Set(["now-04","now-09","now-10","now-11","now-12","now-17","now-18","now-20","now-25","now-26","now-27","now-31","now-32","now-33","now-34","now-35","now-36","now-38","now-40","now-41","now-42","now-44","now-45","now-46","now-47","now-48","now-49","now-53","now-54","now-60","now-63","now-64","now-65","now-66","now-69","now-70","now-72","open-01","open-02","open-03","open-07","open-08"]);
-const events=(window.timelineData||[]).filter(event=>investigationIds.has(event.id)&&Number(event.revealEpisode)<=selectedEpisode);
-timelineContainer.innerHTML = "";
-if (!events.length) {timelineContainer.textContent = "Пока нет доступных событий.";return;}
-const groups = [
-{ title: "Прошлое", match: ["прошлое"] },
-{ title: "Последнее лето", match: ["последнее лето"] },
-{ title: "После гибели Лили", match: ["после гибели лили"] },
-{ title: "Пятилетний промежуток", match: ["пять лет", "пятилет"] },
-{ title: "Настоящее", match: ["настоящее"] }
-];
-const usedEvents = new Set();
-function addEventCard(event, index) {
-const card = createElement("article", "card timeline-card has-expand-indicator");
-card.appendChild(createElement("span", "timeline-index", String(index).padStart(2,"0")));
-card.appendChild(createElement("span", "tag", event.category || "Событие"));
-const dateText = [event.period,event.when,event.precision].filter(Boolean).join(" · ");
-if (dateText) card.appendChild(createElement("p", "timeline-date", dateText));
-card.appendChild(createElement("h3", "", event.title));
-const details = createElement("div", "timeline-details");
-details.hidden = true;
-details.appendChild(createElement("p", "", event.description));
-
-if (event.status) details.appendChild(createElement("span", "tag", event.status));
-if (event.people && event.people.length) details.appendChild(createElement("p","timeline-people","Связанные персонажи: " + event.people.join(", ")));
-if (event.note) details.appendChild(createElement("p", "timeline-note", event.note));
-const toggle = createElement("button", "timeline-expand-button", "Развернуть событие");
-toggle.type = "button";
-toggle.setAttribute("aria-expanded", "false");
-toggle.addEventListener("click", () => {
-const opening = details.hidden;
-details.hidden = !opening;
-toggle.textContent = opening ? "Свернуть событие" : "Развернуть событие";
-toggle.setAttribute("aria-expanded", String(opening));
-card.classList.toggle("is-expanded", opening);
-});
-card.append(toggle, details);
-return card;
-}
-let index=0;
-groups.forEach(group => {
-const groupEvents = events.filter(event => {
-const period = String(event.period || "").toLowerCase();
-return group.match.some(value => period.includes(value));
-});
-if (!groupEvents.length) return;
-const section = createElement("section", "timeline-section");
-section.appendChild(createElement("h2", "", group.title));
-const list = createElement("div","timeline-list");
-groupEvents.forEach(event => {list.appendChild(addEventCard(event,++index));usedEvents.add(event);});
-section.appendChild(list);
-timelineContainer.appendChild(section);
-});
-const otherEvents = events.filter(event => !usedEvents.has(event));
-if (otherEvents.length) {
-const section = createElement("section", "timeline-section");
-section.appendChild(createElement("h2", "", "Другие события"));
-const list = createElement("div","timeline-list");
-otherEvents.forEach(event => list.appendChild(addEventCard(event,++index)));
-section.appendChild(list);
-timelineContainer.appendChild(section);
-}
+ const timelineContainer = document.getElementById("timeline-container");
+ if (!timelineContainer) return;
+ const selectedEpisode = getSelectedEpisode();
+ const investigationIds = new Set(["now-04","now-09","now-10","now-11","now-12","now-17","now-18","now-20","now-25","now-26","now-27","now-31","now-32","now-33","now-34","now-35","now-36","now-38","now-40","now-41","now-42","now-44","now-45","now-46","now-47","now-48","now-49","now-53","now-54","now-60","now-63","now-64","now-65","now-66","now-69","now-70","now-72","open-01","open-02","open-03","open-07","open-08","past-18","past-19"]);
+ const events = (window.timelineData || []).filter(event => investigationIds.has(event.id) && Number(event.revealEpisode) <= selectedEpisode);
+ timelineContainer.innerHTML = "";
+ if (!events.length) { timelineContainer.textContent = "Пока нет доступных событий."; return; }
+ const groups = [
+  { title: "Прошлое", match: ["прошлое"] },
+  { title: "Последнее лето", match: ["последнее лето"] },
+  { title: "После гибели Лили", match: ["после гибели лили"] },
+  { title: "Пятилетний промежуток", match: ["пять лет", "пятилет", "промежуток между прошлым и настоящим"] },
+  { title: "Настоящее", match: ["настоящее"] },
+  { title: "Открытые вопросы хронологии", match: ["открытые вопросы хронологии"] }
+ ];
+ const usedEvents = new Set();
+ function addEventCard(event, index) {
+  const card = createElement("article", "card timeline-card has-expand-indicator");
+  card.appendChild(createElement("span", "timeline-index", String(index).padStart(2,"0")));
+  card.appendChild(createElement("span", "tag", event.category || "Событие"));
+  const dateText = [event.period,event.when,event.precision].filter(Boolean).join(" · ");
+  if (dateText) card.appendChild(createElement("p", "timeline-date", dateText));
+  card.appendChild(createElement("h3", "", event.title));
+  const details = createElement("div", "timeline-details");
+  details.hidden = true;
+  details.appendChild(createElement("p", "", event.description));
+  if (event.status) details.appendChild(createElement("span", "tag", event.status));
+  if (event.people && event.people.length) details.appendChild(createElement("p","timeline-people","Связанные персонажи: " + event.people.join(", ")));
+  if (event.note) details.appendChild(createElement("p", "timeline-note", event.note));
+  const toggle = createElement("button", "timeline-expand-button", "Развернуть событие");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.addEventListener("click", () => {
+   const opening = details.hidden;
+   details.hidden = !opening;
+   toggle.textContent = opening ? "Свернуть событие" : "Развернуть событие";
+   toggle.setAttribute("aria-expanded", String(opening));
+   card.classList.toggle("is-expanded", opening);
+  });
+  card.append(toggle, details);
+  return card;
+ }
+ let index = 0;
+ groups.forEach(group => {
+  const groupEvents = events.filter(event => {
+   const period = String(event.period || "").toLowerCase();
+   return group.match.some(value => period.includes(value));
+  });
+  if (!groupEvents.length) return;
+  const section = document.createElement("details");
+  section.className = "timeline-section compact-archive-group";
+  const summary = document.createElement("summary");
+  summary.append(createElement("span", "compact-group-title", group.title), createElement("span", "compact-group-count", String(groupEvents.length) + " событий"));
+  section.appendChild(summary);
+  const list = createElement("div","timeline-list");
+  groupEvents.forEach(event => { list.appendChild(addEventCard(event, ++index)); usedEvents.add(event); });
+  section.appendChild(list);
+  timelineContainer.appendChild(section);
+ });
+ const otherEvents = events.filter(event => !usedEvents.has(event));
+ if (otherEvents.length) {
+  const section = document.createElement("details");
+  section.className = "timeline-section compact-archive-group";
+  const summary = document.createElement("summary");
+  summary.append(createElement("span", "compact-group-title", "Другие события"), createElement("span", "compact-group-count", String(otherEvents.length) + " событий"));
+  section.appendChild(summary);
+  const list = createElement("div","timeline-list");
+  otherEvents.forEach(event => list.appendChild(addEventCard(event, ++index)));
+  section.appendChild(list);
+  timelineContainer.appendChild(section);
+ }
 }
 function render(q ="") {
 if (!grid) return;
@@ -313,107 +319,101 @@ card.append(button, details);
 grid.appendChild(card);});}
 // Теории и открытые вопросы
 function renderTheories() {
-if (!theoriesContainer) return;
-const selectedEpisode = getSelectedEpisode();
-theoriesContainer.innerHTML = "";
-function addSection(title) {
-const section = document.createElement("section");
-section.className = "theory-section";
-section.appendChild(createElement("h3", "", title));
-const cards = createElement("div","theory-grid");
-section.appendChild(cards);
-theoriesContainer.appendChild(section);
-return cards;}
-function addCard(parent, item, category) {
-const card = createElement("article", "card theory-card has-expand-indicator");
-if (category) card.appendChild(createElement("span", "tag", category));
-if (item.status) card.appendChild(createElement("span", "tag", item.status));
-card.appendChild(createElement("h3", "", item.title));
-const toggle = createElement("button", "theory-expand-button", "Развернуть теорию");
-toggle.type = "button";
-toggle.setAttribute("aria-expanded", "false");
-const details = createElement("div", "theory-details");
-details.hidden = true;
-if (item.formulation) details.appendChild(createElement("p", "theory-formulation", item.formulation));
-if (item.description) details.appendChild(createElement("p", "theory-formulation", item.description));
-if (item.arguments) appendList(details, "Аргументы", item.arguments);
-if (item.counterarguments) appendList(details, "Контраргументы", item.counterarguments);
-if (item.facts) appendList(details, "Что известно", item.facts);
-if (item.unknowns) appendList(details, "Что ещё предстоит выяснить", item.unknowns);
-if (item.notes) details.appendChild(createElement("p", "", item.notes));
-if (item.keyEpisodes && item.keyEpisodes.length) {
-const visibleEpisodes = item.keyEpisodes.filter(episode => episode <= selectedEpisode);
-
+ if (!theoriesContainer) return;
+ const selectedEpisode = getSelectedEpisode();
+ theoriesContainer.innerHTML = "";
+ function addSection(title, countLabel) {
+  const section = document.createElement("details");
+  section.className = "theory-section compact-archive-group";
+  const summary = document.createElement("summary");
+  summary.append(createElement("span", "compact-group-title", title), createElement("span", "compact-group-count", countLabel));
+  section.appendChild(summary);
+  const cards = createElement("div","theory-grid");
+  section.appendChild(cards);
+  theoriesContainer.appendChild(section);
+  return cards;
+ }
+ function addCard(parent, item, category) {
+  const card = createElement("article", "card theory-card has-expand-indicator");
+  if (category) card.appendChild(createElement("span", "tag", category));
+  if (item.status) card.appendChild(createElement("span", "tag", item.status));
+  card.appendChild(createElement("h3", "", item.title));
+  const toggle = createElement("button", "theory-expand-button", "Развернуть теорию");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  const details = createElement("div", "theory-details");
+  details.hidden = true;
+  if (item.formulation) details.appendChild(createElement("p", "theory-formulation", item.formulation));
+  if (item.description) details.appendChild(createElement("p", "theory-formulation", item.description));
+  if (item.arguments) appendList(details, "Аргументы", item.arguments);
+  if (item.counterarguments) appendList(details, "Контраргументы", item.counterarguments);
+  if (item.facts) appendList(details, "Что известно", item.facts);
+  if (item.unknowns) appendList(details, "Что ещё предстоит выяснить", item.unknowns);
+  if (item.notes) details.appendChild(createElement("p", "", item.notes));
+  toggle.addEventListener("click", () => {
+   const opening = details.hidden;
+   details.hidden = !opening;
+   toggle.textContent = opening ? "Свернуть теорию" : "Развернуть теорию";
+   toggle.setAttribute("aria-expanded", String(opening));
+   card.classList.toggle("is-expanded", opening);
+  });
+  card.append(toggle, details);
+  parent.appendChild(card);
+ }
+ const theories = (theoriesData.theories || []).filter(item => item.revealEpisode <= selectedEpisode);
+ if (theories.length) {
+  const section = addSection("Теории и версии", theories.length + " материалов");
+  theories.forEach(item => addCard(section, item, item.category));
+ }
+ const questions = (theoriesData.questions || []).filter(item => item.revealEpisode <= selectedEpisode);
+ if (questions.length) {
+  const section = addSection("Открытые вопросы", questions.length + " вопросов");
+  questions.forEach(item => {
+   const card = createElement("article", "card theory-card question-card has-expand-indicator");
+   card.appendChild(createElement("span", "tag", item.category));
+   card.appendChild(createElement("h3", "", item.title));
+   const details = createElement("div", "theory-details");
+   details.hidden = true;
+   appendList(details, "Что известно", item.facts);
+   appendList(details, "Что неизвестно", item.unknowns);
+   if (item.relatedTheories && item.relatedTheories.length) {
+    const relatedNames = item.relatedTheories.map(id => (theoriesData.theories || []).find(theory => theory.id === id)).filter(theory => theory && theory.revealEpisode <= selectedEpisode).map(theory => theory.title);
+    appendList(details, "Связанные теории", relatedNames);
+   }
+   if (item.notes) details.appendChild(createElement("p", "", item.notes));
+   const toggle = createElement("button", "theory-expand-button", "Развернуть вопрос");
+   toggle.type = "button";
+   toggle.setAttribute("aria-expanded", "false");
+   toggle.addEventListener("click", () => {
+    const opening = details.hidden;
+    details.hidden = !opening;
+    toggle.textContent = opening ? "Скрыть материалы" : "Развернуть вопрос";
+    toggle.setAttribute("aria-expanded", String(opening));
+    card.classList.toggle("is-expanded", opening);
+   });
+   card.append(toggle, details);
+   section.appendChild(card);
+  });
+ }
+ const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
+ if (materials.length) {
+  const section = addSection("Материалы расследования", materials.length + " ссылок");
+  const destinations = {"chronology":"timeline","letters-register":"archive","clue-map":"clue-map","locations-map":"locations-map"};
+  materials.forEach(item => {
+   const card = createElement("article","card material-link");
+   card.dataset.openPanel = destinations[item.id] || "";
+   card.tabIndex = 0;
+   card.setAttribute("role","link");
+   card.setAttribute("aria-label","Открыть: " + item.title);
+   card.appendChild(createElement("h3","",item.title));
+   if (item.description) card.appendChild(createElement("p","",item.description));
+   section.appendChild(card);
+  });
+ }
+ const note = createElement("p","theory-note","Примечание: факты, выводы и гипотезы — разные уровни достоверности. Отсутствие сведений само по себе не доказывает конкретную версию.");
+ theoriesContainer.appendChild(note);
+ if (!theoriesContainer.children.length) theoriesContainer.textContent = "Пока нет доступных материалов.";
 }
-
-toggle.addEventListener("click", () => {
-const opening = details.hidden;
-details.hidden = !opening;
-toggle.textContent = opening ? "Свернуть теорию" : "Развернуть теорию";
-toggle.setAttribute("aria-expanded", String(opening));
-card.classList.toggle("is-expanded", opening);
-});
-card.append(toggle, details);
-parent.appendChild(card);
-}
-// Теории
-const theories = (theoriesData.theories || []).filter(item => item.revealEpisode <= selectedEpisode);
-if (theories.length) {const section = addSection("Теории и версии");theories.forEach(item => {addCard(section, item, item.category);});}
-// Открытые вопросы
-const questions = (theoriesData.questions || []).filter(item => item.revealEpisode <= selectedEpisode);
-if (questions.length) {
-const section = addSection("Открытые вопросы");
-questions.forEach(item => {
-const card = createElement("article", "card theory-card question-card has-expand-indicator");
-card.appendChild(createElement("span", "tag", item.category));
-card.appendChild(createElement("h3", "", item.title));
-const details = createElement("div", "theory-details");
-details.hidden = true;
-appendList(details, "Что известно", item.facts);
-appendList(details, "Что неизвестно", item.unknowns);
-if (item.relatedTheories && item.relatedTheories.length) {
-const relatedNames = item.relatedTheories.map(id => (theoriesData.theories || []).find(theory => theory.id === id)).filter(theory => theory && theory.revealEpisode <= selectedEpisode).map(theory => theory.title);
-appendList(details, "Связанные теории", relatedNames);
-}
-if (item.notes) details.appendChild(createElement("p", "", item.notes));
-if (item.keyEpisodes) {
-const visibleEpisodes = item.keyEpisodes.filter(episode => episode <= selectedEpisode);
-
-}
-const toggle = createElement("button", "theory-expand-button", "Развернуть материалы");
-toggle.type = "button";
-toggle.setAttribute("aria-expanded", "false");
-toggle.addEventListener("click", () => {
-const opening = details.hidden;
-details.hidden = !opening;
-toggle.textContent = opening ? "Скрыть материалы" : "Развернуть материалы";
-toggle.setAttribute("aria-expanded", String(opening));
-card.classList.toggle("is-expanded", opening);
-});
-card.append(toggle, details);
-section.appendChild(card);
-});
-}
-// Материалы расследования: переходы в существующие разделы и отдельные страницы карт
-const materials = (theoriesData.sourceMaterials || []).filter(item => item.revealEpisode <= selectedEpisode);
-if (materials.length) {
- const section = addSection("Материалы расследования");
- const destinations = {"chronology":"timeline","letters-register":"archive","clue-map":"clue-map","locations-map":"locations-map"};
- materials.forEach(item => {
-  const card = createElement("article","card material-link");
-  card.dataset.openPanel = destinations[item.id] || "";
-  card.tabIndex = 0;
-  card.setAttribute("role","link");
-  card.setAttribute("aria-label","Открыть: " + item.title);
-  card.appendChild(createElement("h3","",item.title));
-  if (item.description) card.appendChild(createElement("p","",item.description));
-  section.appendChild(card);
- });
-}
-// Короткое примечание вместо отдельной крупной плашки
-const note = createElement("p","theory-note","Примечание: факты, выводы и гипотезы — разные уровни достоверности. Отсутствие сведений само по себе не доказывает конкретную версию.");
-theoriesContainer.appendChild(note);
-if (!theoriesContainer.children.length) {theoriesContainer.textContent = "Пока нет доступных материалов.";}}
 // Личное досье читателя
 function renderDossier() {
 const container = document.getElementById("reader-dossier");
@@ -721,43 +721,65 @@ container.appendChild(card);
 }
 // Архив документов
 function renderDocuments() {
-const container = document.getElementById("documents-container");
-if (!container) return;
-const selectedEpisode = getSelectedEpisode();
-const documents = (window.documentsData || []).filter(item => {
-let revealEpisode = Number(item.revealEpisode);
-if (!Number.isFinite(revealEpisode)) {
-const matches = String(item.episode || "").match(/1x\d+/g);
-if (!matches || !matches.length) return false;
-const lastMatch = matches[matches.length - 1];revealEpisode = Number(lastMatch.replace("1x", ""));}
-return revealEpisode <= selectedEpisode;});container.innerHTML = "";documents.forEach(item => {
-const card = createElement("article", "card document-card has-expand-indicator");
-if (item.category) card.appendChild(createElement("span", "tag", item.category));
-card.appendChild(createElement("h3", "", item.title));
-const toggle = createElement("button", "theory-expand-button document-expand-button", "Развернуть документ");
-toggle.type = "button";
-toggle.setAttribute("aria-expanded", "false");
-const details = createElement("div", "theory-details document-details");
-details.hidden = true;
-if (item.episode) details.appendChild(createElement("span", "tag", item.episode));
-if (item.discoverer) details.appendChild(createElement("p", "", "Обнаружил: " + item.discoverer));
-if (item.status) details.appendChild(createElement("p", "", "Статус: " + item.status));
-if (item.description) details.appendChild(createElement("p", "", item.description));
-if (Array.isArray(item.details)) appendList(details, "Подробности", item.details);
-else if (item.details) details.appendChild(createElement("p", "", item.details));
-if (item.note) details.appendChild(createElement("p", "", item.note));
-toggle.addEventListener("click", () => {
-const opening = details.hidden;
-details.hidden = !opening;
-toggle.textContent = opening ? "Свернуть документ" : "Развернуть документ";
-toggle.setAttribute("aria-expanded", String(opening));
-card.classList.toggle("is-expanded", opening);
-});
-card.append(toggle, details);
-container.appendChild(card);
-});
-if (!documents.length) {container.textContent = "В архиве пока нет документов.";}}
-
+ const container = document.getElementById("documents-container");
+ if (!container) return;
+ const selectedEpisode = getSelectedEpisode();
+ const documents = (window.documentsData || []).filter(item => {
+  let revealEpisode = Number(item.revealEpisode);
+  if (!Number.isFinite(revealEpisode)) {
+   const matches = String(item.episode || "").match(/1x\d+/g);
+   if (!matches || !matches.length) return false;
+   const lastMatch = matches[matches.length - 1];
+   revealEpisode = Number(lastMatch.replace("1x", ""));
+  }
+  return revealEpisode <= selectedEpisode;
+ });
+ container.innerHTML = "";
+ const categories = new Map();
+ documents.forEach(item => {
+  const category = item.category || "Без категории";
+  if (!categories.has(category)) categories.set(category, []);
+  categories.get(category).push(item);
+ });
+ categories.forEach((items, category) => {
+  const section = document.createElement("details");
+  section.className = "document-section compact-archive-group";
+  const summary = document.createElement("summary");
+  summary.append(createElement("span", "compact-group-title", category), createElement("span", "compact-group-count", String(items.length) + " документов"));
+  section.appendChild(summary);
+  const list = createElement("div", "document-category-list");
+  items.forEach(item => {
+   const card = createElement("article", "card document-card has-expand-indicator");
+   const heading = createElement("div", "document-card-heading");
+   if (item.episode) heading.appendChild(createElement("span", "tag document-episode-tag", item.episode));
+   heading.appendChild(createElement("h3", "", item.title));
+   card.appendChild(heading);
+   const toggle = createElement("button", "theory-expand-button document-expand-button", "Открыть документ");
+   toggle.type = "button";
+   toggle.setAttribute("aria-expanded", "false");
+   const details = createElement("div", "theory-details document-details");
+   details.hidden = true;
+   if (item.discoverer) details.appendChild(createElement("p", "", "Обнаружил: " + item.discoverer));
+   if (item.status) details.appendChild(createElement("p", "", "Статус: " + item.status));
+   if (item.description) details.appendChild(createElement("p", "", item.description));
+   if (Array.isArray(item.details)) appendList(details, "Подробности", item.details);
+   else if (item.details) details.appendChild(createElement("p", "", item.details));
+   if (item.note) details.appendChild(createElement("p", "", item.note));
+   toggle.addEventListener("click", () => {
+    const opening = details.hidden;
+    details.hidden = !opening;
+    toggle.textContent = opening ? "Свернуть документ" : "Открыть документ";
+    toggle.setAttribute("aria-expanded", String(opening));
+    card.classList.toggle("is-expanded", opening);
+   });
+   card.append(toggle, details);
+   list.appendChild(card);
+  });
+  section.appendChild(list);
+  container.appendChild(section);
+ });
+ if (!documents.length) container.textContent = "В архиве пока нет документов.";
+}
 // Первоначальная отрисовка
 render();
 renderClues();
