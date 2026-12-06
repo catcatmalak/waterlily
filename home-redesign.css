@@ -2133,3 +2133,32 @@ main{
   }
   .archive-frame > .waterlily-progress .waterlily-progress-flower img{max-height:42px !important;}
 }
+
+
+/* Floral rail: move it left, leave a clear gutter, and never cover text. */
+.archive-frame{position:relative !important;isolation:isolate !important;}
+.archive-frame > .waterlily-progress{
+  position:fixed !important;left:0 !important;top:0 !important;bottom:0 !important;
+  width:72px !important;height:auto !important;z-index:0 !important;
+  overflow:visible !important;pointer-events:none !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flowers{
+  inset:10px 0 !important;width:72px !important;
+  align-items:flex-start !important;padding-left:0 !important;
+  box-sizing:border-box !important;overflow:visible !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flower{margin-left:0 !important;}
+.archive-frame > .archive-topline,
+.archive-frame > .episode-navigation-shell,
+.archive-frame > .main-nav,
+.archive-frame > main{position:relative !important;z-index:1 !important;}
+@media(max-width:760px){
+  .archive-frame{width:calc(100% - 88px) !important;margin-left:88px !important;}
+  .archive-frame > .waterlily-progress{left:0 !important;width:72px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-flowers{width:72px !important;}
+}
+@media(max-width:380px){
+  .archive-frame{width:calc(100% - 80px) !important;margin-left:80px !important;}
+  .archive-frame > .waterlily-progress{width:66px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-flowers{width:66px !important;}
+}
