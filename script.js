@@ -108,7 +108,7 @@ function renderClueMap() {
   pinGrid.appendChild(card);
  });
  board.appendChild(pinGrid);
- const boardNote = createElement("p","clue-board-note","Материалы расположены по серии первого появления. Линии между уликами не проставляются автоматически: совпадение связанных персонажей само по себе не доказывает прямую связь.");
+ const boardNote = createElement("p","clue-board-note","Материалы расположены в порядке появления. Линии между уликами не проставляются автоматически: совпадение связанных персонажей само по себе не доказывает прямую связь.");
  board.appendChild(boardNote);
  shell.appendChild(board);
  const selected = available.find(item => item.id === selectedClueId);
@@ -210,7 +210,7 @@ card.appendChild(createElement("h3", "", event.title));
 const details = createElement("div", "timeline-details");
 details.hidden = true;
 details.appendChild(createElement("p", "", event.description));
-if (event.eventEpisode) details.appendChild(createElement("span", "tag", "Событие: серия " + event.eventEpisode));
+
 if (event.status) details.appendChild(createElement("span", "tag", event.status));
 if (event.people && event.people.length) details.appendChild(createElement("p","timeline-people","Связанные персонажи: " + event.people.join(", ")));
 if (event.note) details.appendChild(createElement("p", "timeline-note", event.note));
@@ -560,7 +560,7 @@ function openPreferencePicker(kind) {
  const heading=createElement("div","dossier-picker-heading");
  heading.append(createElement("span","dossier-picker-kicker",isPerson?"PERSONAL INDEX / PEOPLE":"PERSONAL INDEX / THEORY"));
  heading.appendChild(createElement("h3","",isPerson?"Выбери любимого персонажа":"Выбери главную версию"));
- heading.appendChild(createElement("p","",isPerson?"Все персонажи, доступные на выбранной серии.":"Теории, которые уже открыты на выбранной серии."));
+ heading.appendChild(createElement("p","",isPerson?"Персонажи, собранные в архиве.":"Версии и материалы расследования."));
  const close=createElement("button","dossier-picker-close","×");
  close.type="button";close.setAttribute("aria-label","Закрыть окно выбора");
  close.addEventListener("click",()=>overlay.remove());
