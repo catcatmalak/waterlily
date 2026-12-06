@@ -2584,3 +2584,96 @@ body::before,body::after,
   font-size:10px !important;
  }
 }
+
+
+/* CARD LAYOUT FIX — consistent gutters and no card overflow */
+.grid,
+.home-sections,
+.dashboard-grid,
+.reader-questions-list,
+.reader-polls-grid,
+.theory-section,
+.story-layout,
+.timeline-section,
+.clue-board-shell,
+.location-map-layout {
+  min-width: 0;
+  max-width: 100%;
+}
+.grid {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+.grid > *,
+.home-sections > *,
+.dashboard-grid > *,
+.reader-questions-list > *,
+.reader-polls-grid > *,
+.theory-section > *,
+.story-layout > *,
+.timeline-section > *,
+.card,
+.theory-card,
+.document-card,
+.reader-question-card,
+.reader-polls-grid .poll-card,
+.story-line-card,
+.story-event-card,
+.timeline-card,
+.clue-card,
+.question-card,
+.people-card,
+.dossier-card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.card,
+.theory-card,
+.document-card,
+.reader-question-card,
+.reader-polls-grid .poll-card,
+.story-line-card,
+.story-event-card,
+.timeline-card,
+.clue-card,
+.question-card,
+.people-card,
+.dossier-card {
+  width: 100%;
+}
+.card h3,
+.card p,
+.card li,
+.theory-card h3,
+.theory-details,
+.document-card h3,
+.document-card p,
+.reader-question-card h3,
+.reader-question-card p,
+.story-line-card,
+.story-event-card,
+.timeline-card,
+.clue-card,
+.question-card {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  main { padding-inline: 16px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .card,
+  .theory-card,
+  .document-card,
+  .reader-question-card,
+  .reader-polls-grid .poll-card,
+  .story-line-card,
+  .story-event-card,
+  .timeline-card,
+  .clue-card,
+  .question-card,
+  .people-card,
+  .dossier-card {
+    padding: 18px 16px;
+  }
+}
