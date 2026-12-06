@@ -2030,3 +2030,36 @@ main{
     width:40px !important;
   }
 }
+
+
+/* Restore readable lily scale while keeping the flowers in their own gutter. */
+.archive-frame{width:calc(100% - 144px) !important;}
+.archive-frame > .waterlily-progress{left:-72px !important;width:66px !important;}
+.archive-frame > .waterlily-progress .waterlily-progress-water{left:33px !important;}
+.archive-frame > .waterlily-progress .waterlily-progress-flowers{
+  inset:14px 0 !important;width:66px !important;overflow:visible !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flower{
+  flex:0 1 46px !important;width:46px !important;max-height:48px !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flower img{max-height:48px !important;}
+@media(max-width:760px){
+  .archive-frame{width:calc(100% - 64px) !important;margin-left:64px !important;}
+  .archive-frame > .waterlily-progress{left:-58px !important;width:54px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-water{left:27px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-flowers{inset:12px 0 !important;width:54px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-flower{
+    flex:0 1 40px !important;width:40px !important;max-height:42px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flower img{max-height:42px !important;}
+}
+@media(max-width:380px){
+  .archive-frame{width:calc(100% - 58px) !important;margin-left:58px !important;}
+  .archive-frame > .waterlily-progress{left:-53px !important;width:49px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-water{left:24px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-flowers{width:49px !important;}
+  .archive-frame > .waterlily-progress .waterlily-progress-flower{
+    flex:0 1 36px !important;width:36px !important;max-height:38px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flower img{max-height:38px !important;}
+}
