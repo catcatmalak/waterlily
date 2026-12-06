@@ -376,3 +376,168 @@ main{max-width:1540px;padding:34px clamp(16px,5vw,72px) 90px}
     padding:0 12px;
   }
 }
+
+
+/* DECEMBER 2026 — episode selector and personal dossier refinement.
+   Desktop: wrapped archive index, never a horizontal scroller.
+   Mobile: one-line swipeable selector only. */
+.episode-selector{
+  display:grid !important;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  align-items:center;
+  gap:9px;
+  padding:18px clamp(18px,4vw,56px) 20px;
+  overflow:visible !important;
+  overflow-x:visible !important;
+  overflow-y:visible !important;
+  flex-wrap:initial !important;
+  touch-action:auto;
+  overscroll-behavior:auto;
+  scrollbar-width:none;
+  background:linear-gradient(135deg,#203b35 0%,#263f3c 55%,#1c302d 100%) !important;
+  border-bottom:1px solid rgba(169,189,176,.55) !important;
+}
+.episode-selector-label{
+  grid-column:1/-1;
+  margin:0 0 3px !important;
+  color:#e5d5be !important;
+  letter-spacing:.16em;
+}
+.episode-selector>[data-view-episode]{
+  box-sizing:border-box;
+  width:100% !important;
+  min-width:0 !important;
+  height:36px !important;
+  min-height:36px;
+  padding:0 9px !important;
+  border-radius:999px !important;
+  border:1px solid rgba(169,189,176,.7) !important;
+  background:#e5d5be !important;
+  color:#263f3c !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 5px rgba(0,0,0,.12) !important;
+  font:600 11px/1 'IBM Plex Mono',monospace !important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.episode-selector>[data-view-episode].active,
+.episode-selector>[data-view-episode][aria-pressed="true"]{
+  background:#a9bdb0 !important;
+  color:#203b35 !important;
+  border-color:#e5d5be !important;
+  box-shadow:inset 0 0 0 1px rgba(38,63,60,.18),0 3px 8px rgba(0,0,0,.18) !important;
+}
+.episode-selector>[data-view-episode]:hover{
+  background:#c5d2c7 !important;
+  color:#203b35 !important;
+  border-color:#e5d5be !important;
+  transform:translateY(-1px);
+}
+.episode-selector .episode-details-toggle{
+  grid-column:1/-1;
+  justify-self:start;
+  width:auto !important;
+  min-height:36px;
+  margin:5px 0 0 !important;
+  padding:0 17px !important;
+  border-radius:999px !important;
+  border:1px solid #a9bdb0 !important;
+  background:#1c302d !important;
+  color:#e5d5be !important;
+}
+.episode-selector .episode-details-toggle:hover{
+  background:#35554e !important;
+  border-color:#e5d5be !important;
+}
+@media(max-width:760px){
+  .episode-selector{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    justify-content:flex-start !important;
+    gap:7px;
+    padding:12px 14px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    touch-action:pan-x pan-y;
+    scrollbar-width:none;
+    scroll-snap-type:x proximity;
+  }
+  .episode-selector::-webkit-scrollbar{display:none}
+  .episode-selector-label{flex:0 0 auto !important;margin:0 5px 0 0 !important}
+  .episode-selector>[data-view-episode]{
+    flex:0 0 42px !important;
+    width:42px !important;
+    min-width:42px !important;
+    height:38px !important;
+    min-height:38px;
+    scroll-snap-align:start;
+  }
+  .episode-selector .episode-details-toggle{
+    flex:0 0 auto !important;
+    grid-column:auto;
+    min-height:38px;
+    margin:0 0 0 4px !important;
+    white-space:nowrap;
+  }
+}
+
+/* Personal dossier: bring the interactive reader profile into the same
+   warm-paper / forest-green archive palette as the rest of the redesign. */
+#dossier>.intro{color:#d8d0b8 !important}
+#dossier #reader-dossier.dossier-card{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(20px,3vw,34px) !important;
+  color:#263f3c !important;
+  background:linear-gradient(145deg,#f0e5d2 0%,#e5d5be 58%,#dce4d9 100%) !important;
+  border:1px solid rgba(169,189,176,.9) !important;
+  border-radius:5px 14px 5px 14px !important;
+  box-shadow:0 18px 42px rgba(0,0,0,.22),inset 0 0 0 5px rgba(255,255,255,.16) !important;
+}
+#reader-dossier .dossier-masthead{
+  background:linear-gradient(115deg,#1c302d 0%,#263f3c 68%,#49665a 100%) !important;
+  color:#e5d5be !important;
+  border:1px solid rgba(169,189,176,.75) !important;
+  border-bottom:3px solid #a9bdb0 !important;
+}
+#reader-dossier .dossier-masthead h2,
+#reader-dossier .dossier-masthead h3,
+#reader-dossier .dossier-masthead p,
+#reader-dossier .dossier-masthead span{color:#e5d5be !important}
+#reader-dossier .dossier-row,
+#reader-dossier .dossier-profile,
+#reader-dossier .dossier-appearance{
+  color:#263f3c !important;
+  background:rgba(255,253,246,.58) !important;
+  border-color:rgba(38,63,60,.2) !important;
+}
+#reader-dossier h3,#reader-dossier h4,
+#reader-dossier .dossier-row strong,
+#reader-dossier .dossier-profile strong{color:#263f3c !important}
+#reader-dossier p,#reader-dossier label,
+#reader-dossier .dossier-row,
+#reader-dossier .dossier-profile,
+#reader-dossier .dossier-appearance{color:#53675d !important}
+#reader-dossier input,#reader-dossier textarea,#reader-dossier select{
+  color:#263f3c !important;
+  background:#fffdf6 !important;
+  border:1px solid #a9bdb0 !important;
+  border-radius:5px !important;
+}
+#reader-dossier button{
+  color:#e5d5be !important;
+  background:#263f3c !important;
+  border:1px solid #789487 !important;
+  border-radius:999px !important;
+}
+#reader-dossier button:hover{background:#35554e !important}
+#reader-dossier .tag,
+#reader-dossier [class*="tag"]{
+  color:#53675d !important;
+  background:#a9bdb0 !important;
+  border-color:#789487 !important;
+}
+@media(max-width:560px){
+  #reader-dossier #reader-dossier,
+  #reader-dossier.dossier-card{padding:18px 15px !important}
+}
