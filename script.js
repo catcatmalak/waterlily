@@ -444,7 +444,7 @@ container.classList.add("dossier-card");
 const masthead = createElement("div","dossier-masthead");
 masthead.append(createElement("span","dossier-tag tag","ЛИЧНОЕ ДЕЛО · WL—READER"),createElement("span","dossier-file-number","АРХИВ ЧИТАТЕЛЯ / 001"));
 const mastheadTitle = createElement("div","dossier-masthead-title");
-mastheadTitle.append(createElement("span","dossier-kicker","PRIVATE READER RECORD"),createElement("h3","","Личное дело читателя"),createElement("p","","Записи, наблюдения и отметки по мере изучения дела «Водяная Лилия»."));
+mastheadTitle.append(createElement("span","dossier-kicker","PRIVATE READER RECORD"),createElement("h3","","Личное дело читателя"),createElement("p","","Личные записи, наблюдения и ориентиры по делу «Водяная Лилия»."));
 masthead.appendChild(mastheadTitle);
 container.appendChild(masthead);
 
@@ -501,29 +501,6 @@ const ok=setStored("waterlily-reader-notes",notebook.value);
 noteStatus.textContent=ok?"Сохранено в этом браузере.":"Не удалось сохранить заметку в этом браузере.";
 });
 notes.append(notebook,noteStatus);
-
-const collection = createElement("section","dossier-section dossier-collection");
-collection.append(createElement("span","dossier-section-kicker","04 / ARCHIVE SEALS"),createElement("h3","","Коллекция отметок"),createElement("p","dossier-note","Печати появляются за реальные действия в архиве. Закрытые достижения пока остаются под грифом."));
-const achievements=[
-{id:"first-record",title:"Первая запись",desc:"Личное дело заведено.",unlocked:true,seal:"I"},
-{id:"deep-reader",title:"Глубже в историю",desc:"Открыто не менее 10 серий.",unlocked:episode>=10,seal:"II"},
-{id:"witness-list",title:"Круг свидетелей",desc:"Открыто не менее 10 персонажей.",unlocked:availablePeople.length>=10,seal:"III"},
-{id:"evidence-reader",title:"Внимательный исследователь",desc:"Доступно не менее 8 материалов расследования.",unlocked:availableClues.length>=8,seal:"IV"},
-{id:"archive-keeper",title:"Хранитель архива",desc:"Изучено не менее 8 документов.",unlocked:availableDocuments.length>=8,seal:"V"},
-{id:"voice-heard",title:"Собственное мнение",desc:"Сохранён ответ хотя бы в одном опросе.",unlocked:completedPolls>=1,seal:"VI"},
-{id:"all-polls",title:"Голос читателя",desc:"Пройдены все доступные опросы.",unlocked:visiblePolls.length>0&&completedPolls===visiblePolls.length,seal:"VII"},
-{id:"portrait-choice",title:"Личный штрих",desc:"Выбран образ Райли.",unlocked:!!getStored("waterlily-riley-look"),seal:"VIII"},
-{id:"final-file",title:"Дело прочитано",desc:"Отмечена 23-я серия.",unlocked:episode>=23,seal:"IX"},
-{id:"favorite-character",title:"Симпатия читателя",desc:"Выбран любимый персонаж в личном деле.",unlocked:!!getStored("waterlily-favorite-person"),seal:"X"},
-{id:"main-theory",title:"Главная версия",desc:"Выбрана главная теория читателя.",unlocked:!!getStored("waterlily-reader-theory"),seal:"XI"}
-];
-const achievementGrid=createElement("div","dossier-achievements");
-achievements.forEach(item=>{
-const badge=createElement("article","dossier-achievement"+(item.unlocked?" unlocked":" locked"));
-badge.append(createElement("span","dossier-achievement-seal",item.unlocked?"✦":"·"),createElement("strong","",item.title),createElement("small","",item.desc),createElement("em","",item.unlocked?"ОТМЕТКА ПОЛУЧЕНА":"ЗАПИСЬ ЗАКРЫТА"));
-achievementGrid.appendChild(badge);
-});
-collection.appendChild(achievementGrid);
 
 const preferences = createElement("section","dossier-section dossier-preferences");
 preferences.append(createElement("span","dossier-section-kicker","05 / PERSONAL INDEX"),createElement("h3","","Личные ориентиры"));
@@ -636,7 +613,7 @@ const favoriteTheory=theories.find(item=>item.id===theoryId);
 preferences.appendChild(addPreferencePicker("theory","Главная версия читателя","Открыть список теорий",favoriteTheory?.title,favoriteTheory?.category||favoriteTheory?.status));
 const preferenceNote=createElement("p","dossier-save-status","Выбранные ориентиры сохраняются в этом браузере.");
 preferences.appendChild(preferenceNote);
-spread.append(passport,statistics,notes,collection,preferences);
+spread.append(passport,statistics,notes,preferences);
 container.appendChild(spread);
 }
 function renderPolls(container) {
