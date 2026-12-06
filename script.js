@@ -99,7 +99,7 @@ function renderClueMap() {
   card.setAttribute("aria-label","Открыть улику: " + item.name);
   card.appendChild(createElement("span","clue-evidence-pin",""));
   const meta = createElement("span","clue-evidence-meta");
-  meta.append(createElement("span","clue-evidence-number","МАТЕРИАЛ № " + String(index+1).padStart(2,"0")),createElement("span","clue-evidence-episode","СЕРИЯ " + item.firstEpisode));
+  meta.append(createElement("span","clue-evidence-number","МАТЕРИАЛ № " + String(index+1).padStart(2,"0")));
   card.appendChild(meta);
   card.appendChild(createElement("strong","clue-evidence-name",item.name));
   card.appendChild(createElement("span","clue-evidence-type",item.type));
@@ -123,7 +123,7 @@ function renderClueMap() {
  detail.appendChild(detailHead);
  detail.appendChild(createElement("h3","",selected.name));
  const facts = createElement("div","clue-evidence-facts");
- facts.append(createElement("span","","Тип: " + selected.type),createElement("span","","Первое появление: серия " + selected.firstEpisode),createElement("span","","Раскрытие: серия " + selected.revealEpisode));
+ facts.append(createElement("span","","Тип: " + selected.type));
  detail.appendChild(facts);
  detail.appendChild(createElement("p","clue-evidence-description",selected.description));
  if (selected.relatedPeople?.length) {
@@ -343,9 +343,9 @@ if (item.unknowns) appendList(details, "Что ещё предстоит выя�
 if (item.notes) details.appendChild(createElement("p", "", item.notes));
 if (item.keyEpisodes && item.keyEpisodes.length) {
 const visibleEpisodes = item.keyEpisodes.filter(episode => episode <= selectedEpisode);
-if (visibleEpisodes.length) details.appendChild(createElement("span", "tag", "Связанные серии: " + visibleEpisodes.join(", ")));
+
 }
-if (item.revealEpisode) details.appendChild(createElement("span", "tag", "Доступно с серии " + item.revealEpisode));
+
 toggle.addEventListener("click", () => {
 const opening = details.hidden;
 details.hidden = !opening;
@@ -378,7 +378,7 @@ appendList(details, "Связанные теории", relatedNames);
 if (item.notes) details.appendChild(createElement("p", "", item.notes));
 if (item.keyEpisodes) {
 const visibleEpisodes = item.keyEpisodes.filter(episode => episode <= selectedEpisode);
-if (visibleEpisodes.length) details.appendChild(createElement("span", "tag", "Связанные серии: " + visibleEpisodes.join(", ")));
+
 }
 const toggle = createElement("button", "theory-expand-button", "Развернуть материалы");
 toggle.type = "button";
@@ -687,7 +687,7 @@ const requiredEpisodes = [15,15,15,15,15,15,15,15,15,15];
 return selectedEpisode >= (requiredEpisodes[index] || 15);
 });
 if (!available.length) {
-container.appendChild(createElement("p","reader-questions-locked-note","Личные вопросы откроются после 15-й серии."));
+
 return;
 }
 const storageIndexes = [0,2,3,4,5,6,8];
@@ -906,7 +906,7 @@ function renderLocationMap() {
  const selected = available.find(item => item.id === selectedLocationId);
  const detail = createElement("article","location-map-detail");
  if (selected) {
-  detail.appendChild(createElement("span","tag",selected.kind + " · впервые открывается с " + selected.episode + " серии"));
+
   detail.appendChild(createElement("h3","",selected.title));
   detail.appendChild(createElement("p","",selected.description));
   detail.appendChild(createElement("p","location-map-detail-note",selected.details));
