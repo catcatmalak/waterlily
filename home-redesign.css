@@ -303,3 +303,76 @@ main{max-width:1540px;padding:34px clamp(16px,5vw,72px) 90px}
 @media(prefers-reduced-motion:reduce){
   .home-card,.panel{transition:none;animation:none}
 }
+
+
+/* Episode selector correction: keep the archive strip green and make
+   all 23 episode controls horizontally scrollable without shrinking. */
+.episode-selector{
+  display:flex;
+  flex-wrap:nowrap !important;
+  justify-content:flex-start !important;
+  align-items:center;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  touch-action:pan-x pan-y;
+  scrollbar-width:thin;
+  scrollbar-color:var(--wl-sage) var(--wl-desk-deep);
+  background:var(--wl-desk) !important;
+  border-bottom:2px solid var(--wl-sage) !important;
+  box-shadow:0 7px 22px rgba(0,0,0,.16);
+}
+.episode-selector-label{
+  color:var(--wl-paper) !important;
+  flex:0 0 auto !important;
+}
+.episode-selector>[data-view-episode]{
+  flex:0 0 40px !important;
+  width:40px !important;
+  min-width:40px !important;
+  height:40px;
+  background:#d7dfd3 !important;
+  color:var(--wl-ink) !important;
+  border:1px solid rgba(229,213,190,.55) !important;
+}
+.episode-selector>[data-view-episode].active,
+.episode-selector>[data-view-episode][aria-pressed="true"]{
+  background:#a9bdb0 !important;
+  color:#1c302d !important;
+  border-color:#e5d5be !important;
+}
+.episode-selector>[data-view-episode]:hover{
+  background:#c5d2c7 !important;
+  color:#1c302d !important;
+}
+.episode-selector .episode-details-toggle{
+  flex:0 0 auto !important;
+  background:#1c302d !important;
+  color:var(--wl-paper) !important;
+  border-color:var(--wl-sage) !important;
+  margin-left:6px;
+}
+@media(max-width:760px){
+  .episode-selector{
+    justify-content:flex-start !important;
+    padding:11px 12px;
+    gap:6px;
+    scroll-snap-type:x proximity;
+  }
+  .episode-selector>[data-view-episode]{
+    flex-basis:38px !important;
+    width:38px !important;
+    min-width:38px !important;
+    height:38px;
+    scroll-snap-align:start;
+  }
+  .episode-selector .episode-details-toggle{
+    font-size:9px;
+    min-height:38px;
+    padding:0 12px;
+  }
+}
