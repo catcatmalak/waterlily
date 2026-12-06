@@ -1103,3 +1103,31 @@ if (episodeSelector) episodeSelector.scrollLeft = 0;
 
 
 
+
+
+// Reliable finger-drag scrolling for the episode strip on mobile.
+(() => {
+  const strip = document.querySelector(".episode-selector");
+  if (!strip) return;
+  let startX = 0, startY = 0, startScroll = 0, horizontalDrag = false;
+  strip.addEventListener("touchstart", event => {
+    if (!event.touches || event.touches.length !== 1) return;
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+    startScroll = strip.scrollLeft;
+    horizontalDrag = false;
+  }, { passive: true });
+  strip.addEventListener("touchmove", event => {
+    if (!event.touches || event.touches.length !== 1) return;
+    const dx = event.touches[0].clientX - startX;
+    const dy = event.touches[0].clientY - startY;
+    if (!horizontalDrag && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy) * 1.15) horizontalDrag = true;
+    if (horizontalDrag) {
+      if (event.cancelable) event.preventDefault();
+      strip.scrollLeft = startScroll - dx;
+    }
+  }, { passive: false });
+  const finishDrag = () => { horizontalDrag = false; };
+  strip.addEventListener("touchend", finishDrag, { passive: true });
+  strip.addEventListener("touchcancel", finishDrag, { passive: true });
+})();
