@@ -802,6 +802,7 @@ renderReaderQuestions();
 renderDocuments();
 renderLocationMap();
 // Поиск персонажей
+setupArchiveSearch();
 const searchInput = document.getElementById("search");
 
 // Интерактивные карты Уиндроуз-Бей и поместья Фэйрчайлдов
@@ -989,6 +990,61 @@ function showPanel(panelId) {
  syncPageState(panelId);
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+/* Global archive search — results respect the reader's selected episode. */
+function setupArchiveSearch(){
+ const panel=document.getElementById("archive-search");
+ const input=document.getElementById("archive-search-input");
+ const results=document.getElementById("archive-search-results");
+ const toggle=document.getElementById("archive-search-toggle");
+ const close=document.getElementById("archive-search-close");
+ if(!panel||!input||!results||!toggle||!close)return;
+ const setOpen=open=>{
+  panel.hidden=!open;
+  toggle.setAttribute("aria-expanded",String(open));
+  if(open){input.focus();renderResults();}
+ };
+ const add=(arr,kind,title,desc,episode,tab)=>{
+  if(!title)return;
+  arr.push({kind,title:String(title),desc:String(desc||""),episode:Number(episode)||1,tab});
+ };
+ const renderResults=()=>{
+  const q=input.value.trim().toLocaleLowerCase("ru");
+  results.innerHTML="";
+  if(!q){results.appendChild(createElement("p","","Начните вводить запрос."));return;}
+  const ep=getSelectedEpisode(),items=[];
+  people.forEach(x=>{
+   if(Number(x.firstEpisode||1)>ep)return;
+   const facts=(x.facts||[]).filter(f=>Number(f.episode||1)<=ep).map(f=>f.text).join(" ");
+   add(items,"Персонаж",x.name,x.role+" "+facts,x.firstEpisode,"people");
+  });
+  clues.filter(x=>Number(x.revealEpisode||1)<=ep).forEach(x=>add(items,"Улика",x.name,x.description,x.revealEpisode,"clues"));
+  (window.storyData||[]).filter(x=>Number(x.revealEpisode||x.episode||1)<=ep).forEach(x=>add(items,"История дела",x.title,x.description,x.revealEpisode||x.episode,"story"));
+  (window.timelineData||[]).filter(x=>Number(x.revealEpisode||1)<=ep).forEach(x=>add(items,"Хронология",x.title,x.description,x.revealEpisode,"timeline"));
+  (theoriesData.theories||[]).filter(x=>Number(x.revealEpisode||1)<=ep).forEach(x=>add(items,"Теория",x.title,x.formulation,x.revealEpisode,"questions"));
+  (theoriesData.questions||[]).filter(x=>Number(x.revealEpisode||1)<=ep).forEach(x=>add(items,"Вопрос",x.title||x.question,x.text||x.description,x.revealEpisode,"questions"));
+  (window.documentsData||[]).forEach(x=>{
+   const n=Number(String(x.episode||"").match(/(\d+)$/)?.[1]||1);
+   if(n<=ep)add(items,"Документ",x.title,x.description,n,"archive");
+  });
+  const maps=window.locationsData||{};
+  ["town","manor"].forEach(key=>(maps[key]?.locations||[]).filter(x=>Number(x.episode||1)<=ep).forEach(x=>add(items,"Локация",x.title,x.description,x.episode,"locations-map")));
+  const found=items.filter(x=>(x.title+" "+x.desc+" "+x.kind).toLocaleLowerCase("ru").includes(q)).slice(0,18);
+  if(!found.length){results.appendChild(createElement("p","","Ничего не найдено среди материалов, доступных до серии "+ep+"."));return;}
+  found.forEach(item=>{
+   const button=createElement("button","archive-search-result");
+   button.type="button";
+   button.append(createElement("strong","",item.title),createElement("span","",item.kind+" · серия "+String(item.episode).padStart(2,"0")),createElement("small","",item.desc.slice(0,180)));
+   button.addEventListener("click",()=>{setOpen(false);showPanel(item.tab);});
+   results.appendChild(button);
+  });
+ };
+ toggle.addEventListener("click",()=>setOpen(panel.hidden));
+ close.addEventListener("click",()=>setOpen(false));
+ input.addEventListener("input",renderResults);
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!panel.hidden)setOpen(false);});
+}
+
 // Переключение вкладок
 document.querySelectorAll(".main-nav button").forEach(button => {
  button.addEventListener("click", () => showPanel(button.dataset.tab));
