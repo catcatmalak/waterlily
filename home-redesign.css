@@ -744,3 +744,39 @@ main{max-width:1540px;padding:34px clamp(16px,5vw,72px) 90px}
     flex:0 0 40px !important;
   }
 }
+
+
+/* Mobile episode strip: horizontal finger-drag fallback for touch browsers */
+@media (max-width: 760px) {
+  .episode-selector {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-behavior: auto !important;
+    overscroll-behavior-x: contain !important;
+    scrollbar-width: thin !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .episode-selector > * { flex-shrink: 0 !important; }
+  .episode-selector button[data-view-episode] {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+  }
+  .episode-selector .episode-details-toggle {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
