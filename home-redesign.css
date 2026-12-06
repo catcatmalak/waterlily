@@ -446,3 +446,42 @@ main{max-width:1540px;padding:34px clamp(16px,5vw,72px) 90px}
     scroll-snap-align:start;
   }
 }
+
+
+/* Personal dossier matches the archive's paper and forest-green palette. */
+#dossier>.intro{color:#d8d0b8 !important}
+#reader-dossier.dossier-card{
+  position:relative;overflow:hidden;
+  padding:clamp(20px,3vw,34px) !important;
+  color:#263f3c !important;
+  background:linear-gradient(145deg,#f0e5d2 0%,#e5d5be 58%,#dce4d9 100%) !important;
+  border:1px solid rgba(169,189,176,.9) !important;
+  border-radius:5px 14px 5px 14px !important;
+  box-shadow:0 18px 42px rgba(0,0,0,.22),inset 0 0 0 5px rgba(255,255,255,.16) !important;
+}
+#reader-dossier .dossier-masthead{
+  background:linear-gradient(115deg,#1c302d 0%,#263f3c 68%,#49665a 100%) !important;
+  color:#e5d5be !important;
+  border:1px solid rgba(169,189,176,.75) !important;
+  border-bottom:3px solid #a9bdb0 !important;
+}
+#reader-dossier .dossier-masthead h2,#reader-dossier .dossier-masthead h3,
+#reader-dossier .dossier-masthead p,#reader-dossier .dossier-masthead span{color:#e5d5be !important}
+#reader-dossier .dossier-row,#reader-dossier .dossier-profile,#reader-dossier .dossier-appearance{
+  color:#263f3c !important;background:rgba(255,253,246,.58) !important;
+  border-color:rgba(38,63,60,.2) !important;
+}
+#reader-dossier h3,#reader-dossier h4,#reader-dossier .dossier-row strong,
+#reader-dossier .dossier-profile strong{color:#263f3c !important}
+#reader-dossier p,#reader-dossier label,#reader-dossier .dossier-row,
+#reader-dossier .dossier-profile,#reader-dossier .dossier-appearance{color:#53675d !important}
+#reader-dossier input,#reader-dossier textarea,#reader-dossier select{
+  color:#263f3c !important;background:#fffdf6 !important;
+  border:1px solid #a9bdb0 !important;border-radius:5px !important;
+}
+#reader-dossier button{
+  color:#e5d5be !important;background:#263f3c !important;
+  border:1px solid #789487 !important;border-radius:999px !important;
+}
+#reader-dossier button:hover{background:#35554e !important}
+@media(max-width:560px){#reader-dossier.dossier-card{padding:18px 15px !important}}
