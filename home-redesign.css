@@ -1213,3 +1213,57 @@ main{max-width:1540px;padding:34px clamp(16px,5vw,72px) 90px}
  .episode-selector{border-top:0 !important;border-bottom:0 !important;background:transparent !important}
  .episode-content-toggle-row{border-bottom:0 !important;background:transparent !important}
 }
+
+
+/* WATER LILY — new visual identity and quiet reading-progress bloom */
+:root{--wl-ink:#172b28;--wl-deep:#101f1d;--wl-green:#263f3c;--wl-sage:#a9bdb0;--wl-paper:#e5d5be;--wl-rose:#d5a5ad;--wl-muted:#8fa79a}
+html{background:var(--wl-deep)}
+body{background:radial-gradient(ellipse at 18% 0%,rgba(72,105,89,.22),transparent 42%),linear-gradient(180deg,#101f1d 0%,#172b28 48%,#101f1d 100%);color:var(--wl-paper)}
+.archive-topline{background:rgba(10,22,20,.94);border-bottom:1px solid rgba(169,189,176,.25);color:var(--wl-sage);letter-spacing:.08em}
+.archive-topline b{color:var(--wl-paper);letter-spacing:.14em}
+.main-nav{background:rgba(20,39,36,.94);border-bottom:1px solid rgba(169,189,176,.22);backdrop-filter:blur(12px)}
+.main-nav button{color:#c6d3c7;border-color:transparent;letter-spacing:.045em}
+.main-nav button.active,.main-nav button:hover{color:var(--wl-paper);background:rgba(169,189,176,.12);border-color:rgba(213,165,173,.55)}
+main{position:relative;z-index:1}
+.panel>h2,.home-intro h2{color:var(--wl-paper);letter-spacing:.025em}
+.panel>.intro,.home-intro p{color:#bdcbbf}
+.card,.home-card,.story-line-card,.clue-card,.document-card,.theory-card{border-color:rgba(169,189,176,.28)}
+.home-card{background:linear-gradient(145deg,rgba(229,213,190,.96),rgba(213,198,174,.94));color:#263f3c;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.home-card:hover{border-color:var(--wl-rose);transform:translateY(-2px)}
+.home-card p{color:#53675d}
+.home-card span{color:#8e6670}
+.episode-navigation-shell{position:relative;z-index:3}
+.waterlily-progress{
+ position:fixed;left:0;bottom:0;z-index:8;width:clamp(150px,17vw,225px);height:154px;
+ pointer-events:none;overflow:hidden;padding:0 12px 10px 14px;
+ background:linear-gradient(0deg,rgba(12,28,25,.96),rgba(12,28,25,.78) 58%,transparent);
+ border-top-right-radius:48% 28%;color:var(--wl-paper)
+}
+.waterlily-progress-water{position:absolute;left:-12%;right:-12%;bottom:0;height:52px;opacity:.7;
+ background:radial-gradient(ellipse at 38% 0%,rgba(169,189,176,.2),transparent 56%),linear-gradient(180deg,rgba(38,63,60,.18),rgba(16,31,29,.92));
+ border-top:1px solid rgba(169,189,176,.3)}
+.waterlily-progress-caption{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;font:8px/1.2 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a9bdb0}
+.waterlily-progress-caption strong{font-size:9px;color:#e5d5be;white-space:nowrap}
+.waterlily-progress-flowers{position:absolute;z-index:2;left:12px;right:10px;bottom:29px;height:80px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,1fr);align-items:end;gap:0 2px}
+.waterlily-progress-flower{position:relative;display:block;width:13px;height:21px;margin:auto;opacity:.18;transform:scale(.82);transform-origin:bottom center}
+.waterlily-progress-flower.is-revealed{opacity:1}
+.waterlily-progress-flower i{position:absolute;left:4px;bottom:6px;width:6px;height:12px;border-radius:90% 15% 90% 15%;background:#d5a5ad;transform-origin:bottom center;box-shadow:0 0 7px rgba(213,165,173,.12)}
+.waterlily-progress-flower i:nth-child(1){transform:rotate(-55deg)}
+.waterlily-progress-flower i:nth-child(2){transform:rotate(-18deg) translateY(-2px)}
+.waterlily-progress-flower i:nth-child(3){transform:rotate(18deg) translateY(-2px)}
+.waterlily-progress-flower i:nth-child(4){transform:rotate(55deg)}
+.waterlily-progress-flower b{position:absolute;left:5px;bottom:5px;width:4px;height:4px;border-radius:50%;background:#e5d5be}
+.waterlily-progress-flower.waiting i{background:#789087}
+.waterlily-progress-flower.bud{transform:scale(.72)}
+.waterlily-progress-flower.bud i{transform:rotate(0deg);height:8px}
+.waterlily-progress-flower.opening{transform:scale(.9)}
+.waterlily-progress-flower.bloom{transform:scale(1.05)}
+@media(max-width:760px){
+ .waterlily-progress{width:126px;height:88px;padding:0 8px 7px 10px;opacity:.94}
+ .waterlily-progress-caption{font-size:6px}
+ .waterlily-progress-caption strong{font-size:7px}
+ .waterlily-progress-flowers{left:8px;right:7px;bottom:17px;height:43px;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,1fr)}
+ .waterlily-progress-flower{transform:scale(.58);width:10px;height:14px}
+ .waterlily-progress-flower.bloom{transform:scale(.72)}
+}
+@media(prefers-reduced-motion:reduce){.waterlily-progress-flower{transition:none!important}}
