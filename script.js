@@ -509,7 +509,7 @@ passport.appendChild(progress);
 
 
 const notes = createElement("section","dossier-section dossier-notebook");
-notes.append(createElement("span","dossier-section-kicker","03 / FIELD NOTES"),createElement("h3","","Личный блокнот"),createElement("p","dossier-note","Записывай наблюдения, догадки и вопросы. Эти заметки сохраняются только в этом браузере."));
+notes.append(createElement("span","dossier-section-kicker","02 / FIELD NOTES"),createElement("h3","","Личный блокнот"),createElement("p","dossier-note","Записывай наблюдения, догадки и вопросы. Эти заметки сохраняются только в этом браузере."));
 const notebook=document.createElement("textarea");
 notebook.className="dossier-notebook-input";
 notebook.rows=7;
@@ -524,7 +524,7 @@ noteStatus.textContent=ok?"Сохранено в этом браузере.":"Н
 notes.append(notebook,noteStatus);
 
 const preferences = createElement("section","dossier-section dossier-preferences");
-preferences.append(createElement("span","dossier-section-kicker","05 / PERSONAL INDEX"),createElement("h3","","Личные ориентиры"));
+preferences.append(createElement("span","dossier-section-kicker","03 / PERSONAL INDEX"),createElement("h3","","Личные ориентиры"));
 const riley=people.find(person=>person.id==="riley-pierce");
 const selectedLookId=getStored("waterlily-riley-look");
 const selectedLook=(riley?.looks||[]).find(look=>look.id===selectedLookId);
