@@ -1024,16 +1024,14 @@ document.querySelector(".archive-dossier-link")?.addEventListener("click", () =>
 const episodeGate = document.getElementById("episode-gate");
 function updateWaterLilyProgress(episode) {
 const root = document.getElementById("waterlily-progress-flowers");
-const count = document.getElementById("waterlily-progress-count");
 if (!root) return;
 const total = 23;
 const current = Math.max(0, Math.min(total, Number(episode) || 0));
-if (count) count.textContent = String(current).padStart(2,"0") + " / 23";
 root.innerHTML = Array.from({length:current},(_,index) => {
  const n=index+1;
- return '<span class="waterlily-progress-flower" style="--flower-index:'+index+'" aria-label="Серия '+String(n).padStart(2,"0")+' прочитана" title="Серия '+String(n).padStart(2,"0")+'"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span>';
+ return '<span class="waterlily-progress-flower" style="--flower-index:'+index+'" aria-label="Серия '+String(n).padStart(2,"0")+' прочитана" title="Серия '+String(n).padStart(2,"0")+'"><img src="./assets/water-lily-progress.webp" alt="" loading="lazy" decoding="async"></span>';
 }).join("");
-root.setAttribute("aria-label", "Открыто кувшинок: " + current + " из 23");
+root.setAttribute("aria-label", "Открыто лилий: " + current + " из 23");
 }
 function selectEpisode(episode) {storySliderIndex = 0; episode = Number(episode);
 if (episode < 1 || episode > 23) return;
