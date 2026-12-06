@@ -2526,3 +2526,71 @@ main{
     font-size:10px !important;
   }
 }
+
+
+/* FINAL LAYOUT RESET: the lily rail is a slim visual margin, not a second column.
+   Let the archive occupy almost the full viewport on phones. */
+.archive-frame{
+  box-sizing:border-box !important;
+  width:calc(100% - 72px) !important;
+  max-width:1440px !important;
+  margin:0 16px 0 56px !important;
+}
+.archive-frame > .waterlily-progress{
+  position:fixed !important;
+  left:0 !important;
+  top:0 !important;
+  bottom:0 !important;
+  width:42px !important;
+  height:auto !important;
+  z-index:0 !important;
+  overflow:visible !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-water{
+  left:21px !important;
+}
+.archive-frame > .waterlily-progress .waterlily-progress-flowers{
+  left:0 !important;
+  width:42px !important;
+  align-items:center !important;
+  padding:0 !important;
+}
+.archive-frame > .archive-topline,
+.archive-frame > .episode-navigation-shell,
+.archive-frame > .main-nav,
+.archive-frame > .archive-search,
+.archive-frame > main{
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:none !important;
+}
+@media(max-width:760px){
+  .archive-frame{
+    width:auto !important;
+    max-width:none !important;
+    margin:0 8px 0 44px !important;
+  }
+  .archive-frame > .waterlily-progress{
+    width:36px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-water{
+    left:18px !important;
+  }
+  .archive-frame > .waterlily-progress .waterlily-progress-flowers{
+    width:36px !important;
+  }
+  .archive-frame > .archive-topline,
+  .archive-frame > .episode-navigation-shell,
+  .archive-frame > .main-nav,
+  .archive-frame > .archive-search,
+  .archive-frame > main{
+    width:100% !important;
+    max-width:none !important;
+  }
+}
+@media(max-width:380px){
+  .archive-frame{margin-left:40px !important;margin-right:7px !important}
+  .archive-frame > .waterlily-progress{width:34px !important}
+  .archive-frame > .waterlily-progress .waterlily-progress-water{left:17px !important}
+  .archive-frame > .waterlily-progress .waterlily-progress-flowers{width:34px !important}
+}
