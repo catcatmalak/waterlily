@@ -1893,7 +1893,7 @@
 #reader-dossier .dossier-kicker,#reader-dossier .dossier-section-kicker{display:block;color:#b9ad8b;font:9px Manrope;letter-spacing:.2em}
 #reader-dossier .dossier-masthead-title h3{margin:8px 0 4px;color:#eee4ce;font:500 clamp(38px,6vw,66px)/1 'Cormorant Garamond'}
 #reader-dossier .dossier-masthead-title p{margin:0;color:#aab8ad;font:italic 17px 'Cormorant Garamond'}
-#reader-dossier .dossier-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"passport stats" "notes collection" "preferences preferences";gap:0}
+#reader-dossier .dossier-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"passport notes" "preferences preferences";gap:0}
 #reader-dossier .dossier-section{min-width:0;padding:clamp(20px,3vw,34px);border-bottom:1px solid #b9ad8b33}
 #reader-dossier .dossier-passport{grid-area:passport;border-right:1px solid #b9ad8b33}
 #reader-dossier .dossier-statistics{grid-area:stats}
@@ -1941,7 +1941,7 @@
  #reader-dossier .dossier-file-number{float:none;display:block;margin-top:12px}
  #reader-dossier .dossier-masthead-title{margin-top:20px}
  #reader-dossier .dossier-masthead-title p{max-width:80%;font-size:15px}
- #reader-dossier .dossier-spread{grid-template-columns:minmax(0,1fr);grid-template-areas:"passport" "stats" "notes" "collection" "preferences"}
+ #reader-dossier .dossier-spread{grid-template-columns:minmax(0,1fr);grid-template-areas:"passport" "notes" "preferences"}
  #reader-dossier .dossier-section{padding:22px 18px}
  #reader-dossier .dossier-passport,#reader-dossier .dossier-notebook{border-right:0}
  #reader-dossier .dossier-section h3{font-size:29px}
