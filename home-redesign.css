@@ -4096,3 +4096,31 @@ button:hover:not(.home-card):not(.main-nav button){
   background:#d8c69f!important;
   border-color:#a68e61!important;
 }
+
+
+/* FIX: replace the default dark card fill on the clue board itself, not just its hover highlight. */
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card,
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card:hover,
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card:focus,
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card:focus-visible,
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card:active,
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card.selected{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  background:#e6d8b9!important;
+  background-color:#e6d8b9!important;
+  background-image:linear-gradient(145deg,#eee4cc,#d9c9a8)!important;
+  color:#394437!important;
+  border:1px solid #a68e61!important;
+  box-shadow:inset 0 0 18px #fff8e766,0 5px 13px #241b1470!important;
+}
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card .clue-evidence-meta,
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card .clue-evidence-number,
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card .clue-evidence-episode{color:#77694e!important}
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card .clue-evidence-name{color:#293d32!important}
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card .clue-evidence-type{color:#665d45!important}
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card .clue-evidence-open{color:#806247!important}
+#clue-map #clue-map-root .clue-board-shell .clue-board-surface .clue-board-grid > button.clue-evidence-card:before{
+  background:#d8c69f!important;
+  border-color:#a68e61!important;
+}
