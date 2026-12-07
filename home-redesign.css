@@ -3671,3 +3671,255 @@ button:hover:not(.home-card):not(.main-nav button){
  .compact-archive-group,.dossier-card,.wl-case-card,.wl-topic,
  .reader-question-card,.poll-card,.clue-evidence-card{background:#1b1f22!important}
 }
+
+
+/* PRECISE FIXES requested: desktop episode control order + remaining legacy surfaces */
+@media(min-width:761px){
+ .archive-frame .episode-navigation-shell{
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr) max-content!important;
+  grid-template-rows:auto!important;
+  grid-template-areas:"label episodes contents"!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:12px!important;
+  row-gap:0!important;
+  padding:12px clamp(14px,2vw,28px)!important;
+  background:#111416!important;
+  border:0!important;
+  box-shadow:none!important;
+ }
+ .archive-frame .episode-selector-label{
+  grid-area:label!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  margin:0!important;
+  color:#e0b48f!important;
+  text-align:left!important;
+  white-space:nowrap!important;
+  font-size:9px!important;
+ }
+ .archive-frame .episode-navigation-shell .episode-selector{
+  grid-area:episodes!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  gap:3px!important;
+  min-width:0!important;
+  width:auto!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+ }
+ .archive-frame .episode-navigation-shell .episode-selector>[data-view-episode]{
+  flex:0 0 26px!important;
+  width:26px!important;
+  min-width:26px!important;
+  height:29px!important;
+  min-height:29px!important;
+  padding:0!important;
+  font-size:9px!important;
+ }
+ .archive-frame .episode-content-toggle-row{
+  grid-area:contents!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  min-width:max-content!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+ }
+ .archive-frame .episode-content-toggle-row .episode-details-toggle{
+  width:auto!important;
+  max-width:225px!important;
+  min-height:36px!important;
+  padding:8px 11px!important;
+  background:#24282b!important;
+  color:#eee6d8!important;
+  border:1px solid #92745e!important;
+  border-radius:3px!important;
+  white-space:nowrap!important;
+  font-size:9px!important;
+ }
+}
+@media(max-width:760px){
+ .archive-frame .episode-navigation-shell{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  background:#111416!important;
+  border:0!important;
+  box-shadow:none!important;
+ }
+ .archive-frame .episode-selector-label{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  margin:0!important;
+  color:#e0b48f!important;
+  text-align:left!important;
+ }
+ .archive-frame .episode-navigation-shell .episode-selector{
+  order:2!important;
+  background:#191d20!important;
+  border:1px solid #514943!important;
+  border-bottom:2px solid #9f4b4d!important;
+ }
+ .archive-frame .episode-content-toggle-row{
+  order:3!important;
+  width:100%!important;
+  background:transparent!important;
+  padding:0!important;
+ }
+ .archive-frame .episode-content-toggle-row .episode-details-toggle{
+  background:#24282b!important;color:#eee6d8!important;border-color:#92745e!important;
+ }
+}
+
+/* People cards: explicitly replace the leftover green card surface */
+#people #peopleGrid>.people-card,
+#people .people-card,
+#people .people-card.card{
+ background:#1b1f22!important;
+ background-image:none!important;
+ color:#eee6d8!important;
+ border:1px solid #514943!important;
+ box-shadow:0 8px 24px #0005!important;
+}
+#people .people-card h3,#people .people-card h4{color:#f3eadf!important}
+#people .people-card p,#people .people-card .detail{color:#d0c9c0!important}
+#people .people-card .tag{color:#e0b48f!important}
+
+/* Reader questions: override the old parchment/green cards and nested poll surfaces */
+#reader-questions,
+#reader-questions .intro,
+#reader-questions-container,
+#reader-questions-container .reader-polls-heading,
+#reader-questions-container .reader-polls-grid,
+#reader-questions-container .poll-card,
+#reader-questions-container .reader-question-card,
+#reader-questions-container .poll-option,
+#reader-questions-container .reader-answer,
+#reader-questions-container .poll-vote-status,
+#reader-questions-container .reader-answer-status{
+ color:#eee6d8!important;
+}
+#reader-questions-container .reader-polls-heading,
+#reader-questions-container .poll-card,
+#reader-questions-container .reader-question-card{
+ background:#1b1f22!important;
+ background-image:none!important;
+ border:1px solid #514943!important;
+ box-shadow:0 8px 24px #0005!important;
+}
+#reader-questions-container .poll-card h3,
+#reader-questions-container .reader-question-card h3{
+ color:#f3eadf!important;
+}
+#reader-questions-container .poll-option{
+ display:flex!important;
+ align-items:center!important;
+ gap:10px!important;
+ background:#24282b!important;
+ color:#eee6d8!important;
+ border:1px solid #514943!important;
+}
+#reader-questions-container .poll-option span,
+#reader-questions-container .reader-question-card .tag{
+ color:#e0b48f!important;
+}
+#reader-questions-container textarea.reader-answer{
+ background:#15191c!important;
+ background-image:none!important;
+ color:#eee6d8!important;
+ border:1px solid #62564d!important;
+}
+#reader-questions-container textarea.reader-answer::placeholder{color:#b4aaa0!important}
+#reader-questions-container .poll-vote,
+#reader-questions-container .reader-answer-save{
+ background:#292d30!important;color:#eee6d8!important;border:1px solid #92745e!important;
+}
+
+/* Reader dossier: remove the remaining forest-green typography and notebook paper */
+#reader-dossier.dossier-card,
+#reader-dossier .dossier-masthead,
+#reader-dossier .dossier-spread,
+#reader-dossier .dossier-section,
+#reader-dossier .dossier-passport,
+#reader-dossier .dossier-notebook,
+#reader-dossier .dossier-preferences,
+#reader-dossier .dossier-statistics,
+#reader-dossier .dossier-collection{
+ background:#1b1f22!important;
+ background-image:none!important;
+ color:#eee6d8!important;
+ border-color:#514943!important;
+}
+#reader-dossier .dossier-masthead{
+ background:linear-gradient(110deg,#24282b,#191d20 72%)!important;
+ border-bottom:1px solid #92745e!important;
+}
+#reader-dossier .dossier-masthead h3,
+#reader-dossier .dossier-masthead p,
+#reader-dossier .dossier-masthead .dossier-kicker,
+#reader-dossier .dossier-masthead .dossier-tag,
+#reader-dossier .dossier-file-number{
+ color:#eee6d8!important;
+}
+#reader-dossier .dossier-section h3,
+#reader-dossier .dossier-section h4,
+#reader-dossier .dossier-picker-label,
+#reader-dossier .dossier-section-kicker,
+#reader-dossier .dossier-tag{
+ color:#e0b48f!important;
+}
+#reader-dossier .dossier-row,
+#reader-dossier .dossier-row span,
+#reader-dossier .dossier-note,
+#reader-dossier .dossier-save-status,
+#reader-dossier .dossier-progress-head,
+#reader-dossier .dossier-progress small{
+ color:#d0c9c0!important;
+}
+#reader-dossier .dossier-row strong,
+#reader-dossier .dossier-progress-head strong,
+#reader-dossier .dossier-stat-tile strong{
+ color:#f0cba9!important;
+}
+#reader-dossier .dossier-stat-tile,
+#reader-dossier .dossier-achievement,
+#reader-dossier .dossier-achievement.unlocked,
+#reader-dossier .riley-look-choice,
+#reader-dossier .riley-look-disclosure{
+ background:#24282b!important;
+ background-image:none!important;
+ color:#eee6d8!important;
+ border-color:#514943!important;
+}
+#reader-dossier .dossier-achievement strong,
+#reader-dossier .dossier-achievement small,
+#reader-dossier .dossier-achievement em,
+#reader-dossier .dossier-achievement-seal{
+ color:#d0c9c0!important;
+}
+#reader-dossier .dossier-notebook-input,
+#reader-dossier textarea.dossier-notebook-input{
+ background:#15191c!important;
+ background-image:none!important;
+ color:#eee6d8!important;
+ border:1px solid #92745e!important;
+ box-shadow:inset 0 0 18px #0003!important;
+ font:400 15px/1.7 'Manrope',Arial,sans-serif!important;
+}
+#reader-dossier .dossier-notebook-input::placeholder{color:#aaa198!important}
+#reader-dossier .dossier-progress-track{background:#111416!important;border-color:#514943!important}
+#reader-dossier .dossier-progress-fill{background:linear-gradient(90deg,#9f4b4d,#b88b68)!important}
