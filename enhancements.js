@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.query
 const ep=()=>Number(localStorage.getItem("waterlilyLastEpisode"))||1,norm=s=>String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const people=window.peopleData||[],clues=window.cluesData||[],docs=window.documentsData||[],events=window.timelineData||[];
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},btn=(x,f,c)=>{const b=mk("button",c||"",x);b.type="button";b.onclick=f;return b};
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),vis=x=>Number(x.revealEpisode||x.episode||1)<=ep();
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),vis=x=>{const raw=x.revealEpisode??x.episode??1,n=Number(raw),m=String(raw).match(/(\\d+)$/);return (Number.isFinite(n)?n:Number(m?.[1]||1))<=ep()};
 function go(id){window.showPanel?.(id)}
 function findPerson(n){const q=norm(n),a=people.filter(p=>norm(p.name)===q),b=people.filter(p=>norm(p.name).split(" ")[0]===q);return a[0]||(b.length===1?b[0]:null)}
 function openPerson(p){go("people");const c=$$("#peopleGrid .people-card").find(x=>norm($("h3",x)?.textContent)===norm(p.name));if(c){c.scrollIntoView({behavior:"smooth",block:"center"});if($(".detail",c)?.hidden)$("button",c)?.click();c.classList.add("wl-focus");setTimeout(()=>c.classList.remove("wl-focus"),1600)}}
