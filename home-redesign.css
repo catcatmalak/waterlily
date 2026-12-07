@@ -4062,3 +4062,37 @@ button:hover:not(.home-card):not(.main-nav button){
  content:none!important;
  display:none!important;
 }
+
+
+/* Evidence board cards use the same readable archive-paper surface as the selected-material panel. */
+.clue-board-surface .clue-evidence-card,
+.clue-board-surface .clue-evidence-card:hover,
+.clue-board-surface .clue-evidence-card:focus-visible,
+.clue-board-surface .clue-evidence-card.selected{
+  background:linear-gradient(145deg,#eee4cc,#d9c9a8)!important;
+  background-image:linear-gradient(145deg,#eee4cc,#d9c9a8)!important;
+  color:#394437!important;
+  border:1px solid #a68e61!important;
+  box-shadow:inset 0 0 18px #fff8e766,0 5px 13px #241b1470!important;
+}
+.clue-board-surface .clue-evidence-meta{
+  color:#77694e!important;
+  border-bottom-color:#a28b5e88!important;
+}
+.clue-board-surface .clue-evidence-number,
+.clue-board-surface .clue-evidence-episode{
+  color:#77694e!important;
+}
+.clue-board-surface .clue-evidence-name{
+  color:#293d32!important;
+}
+.clue-board-surface .clue-evidence-type{
+  color:#665d45!important;
+}
+.clue-board-surface .clue-evidence-open{
+  color:#806247!important;
+}
+.clue-board-surface .clue-evidence-card:before{
+  background:#d8c69f!important;
+  border-color:#a68e61!important;
+}
