@@ -146,7 +146,34 @@ function renderClueMap() {
  if (selected.relatedPeople?.length) {
   const people = createElement("div","clue-evidence-people");
   people.appendChild(createElement("span","","СВЯЗАННЫЕ ПЕРСОНАЖИ"));
-  selected.relatedPeople.forEach(person => people.appendChild(createElement("span","clue-evidence-person",person)));
+  selected.relatedPeople.forEach(personName => {
+   const person = peopleData.find(entry => String(entry.name).toLocaleLowerCase("ru") === String(personName).toLocaleLowerCase("ru"))
+    || peopleData.find(entry => String(entry.name).toLocaleLowerCase("ru").startsWith(String(personName).toLocaleLowerCase("ru") + " "));
+   if (person) {
+    const link = createElement("button","clue-evidence-person clue-evidence-person-link",personName);
+    link.type = "button";
+    link.addEventListener("click",() => {
+     const peoplePanel = document.getElementById("people");
+     const peopleGrid = document.getElementById("peopleGrid");
+     if (!peoplePanel || !peopleGrid) return;
+     document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+     peoplePanel.classList.add("active");
+     document.querySelectorAll(".main-nav button").forEach(button => button.classList.toggle("active",button.dataset.tab === "people"));
+     const target = Array.from(peopleGrid.querySelectorAll(".people-card")).find(card =>
+      card.querySelector("h3")?.textContent.trim().toLocaleLowerCase("ru") === person.name.trim().toLocaleLowerCase("ru"));
+     target?.scrollIntoView({behavior:"smooth",block:"center"});
+     if (target) {
+      const expand = target.querySelector("button");
+      const details = target.querySelector(".detail");
+      if (details?.hidden) expand?.click();
+      target.classList.add("wl-focus");
+      window.setTimeout(() => target.classList.remove("wl-focus"),1600);
+     }
+     if (typeof syncPageState === "function") syncPageState("people");
+    });
+    people.appendChild(link);
+   } else people.appendChild(createElement("span","clue-evidence-person",personName));
+  });
   detail.appendChild(people);
  }
  shell.appendChild(detail);
