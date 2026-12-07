@@ -147,8 +147,8 @@ function renderClueMap() {
   const people = createElement("div","clue-evidence-people");
   people.appendChild(createElement("span","","СВЯЗАННЫЕ ПЕРСОНАЖИ"));
   selected.relatedPeople.forEach(personName => {
-   const person = peopleData.find(entry => String(entry.name).toLocaleLowerCase("ru") === String(personName).toLocaleLowerCase("ru"))
-    || peopleData.find(entry => String(entry.name).toLocaleLowerCase("ru").startsWith(String(personName).toLocaleLowerCase("ru") + " "));
+   const person = (window.peopleData || []).find(entry => String(entry.name).toLocaleLowerCase("ru") === String(personName).toLocaleLowerCase("ru"))
+    || (window.peopleData || []).find(entry => String(entry.name).toLocaleLowerCase("ru").startsWith(String(personName).toLocaleLowerCase("ru") + " "));
    if (person) {
     const link = createElement("button","clue-evidence-person clue-evidence-person-link",personName);
     link.type = "button";
