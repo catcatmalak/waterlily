@@ -3112,3 +3112,45 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   flex-basis:33px!important;width:33px!important;min-width:33px!important;height:32px!important;min-height:32px!important
  }
 }
+
+
+/* Episode selector — one restrained archive palette across desktop and mobile. */
+.episode-navigation-shell{
+ background:rgba(16,27,28,.96)!important;
+ border:1px solid rgba(169,189,176,.24)!important;
+ border-left:3px solid #a94f50!important;
+ box-shadow:0 10px 26px rgba(0,0,0,.24)!important;
+}
+.episode-navigation-shell>.episode-selector-label{
+ color:#d8c6aa!important;
+}
+.episode-navigation-shell>.episode-selector{
+ background:rgba(23,37,38,.96)!important;
+ border-color:rgba(169,189,176,.2)!important;
+}
+.episode-navigation-shell>.episode-selector>[data-view-episode]{
+ background:rgba(238,229,211,.035)!important;
+ border:1px solid rgba(169,189,176,.34)!important;
+ color:#eee5d3!important;
+ opacity:1!important;
+}
+.episode-navigation-shell>.episode-selector>[data-view-episode].active{
+ background:#a94f50!important;
+ color:#fff4e5!important;
+ border-color:#a94f50!important;
+ box-shadow:2px 2px 0 rgba(189,145,110,.75)!important;
+}
+.episode-navigation-shell>.episode-selector::-webkit-scrollbar-track{background:#172526!important}
+.episode-navigation-shell>.episode-selector::-webkit-scrollbar-thumb{background:#a94f50!important}
+.episode-navigation-shell>.episode-selector{scrollbar-color:#a94f50 #172526!important}
+@media(min-width:761px){
+ .episode-navigation-shell{background:rgba(16,27,28,.96)!important}
+ .episode-navigation-shell>.episode-selector{background:transparent!important;border:0!important;box-shadow:none!important}
+}
+@media(max-width:760px){
+ .episode-navigation-shell{background:rgba(16,27,28,.96)!important}
+ .episode-navigation-shell>.episode-selector{
+  background:rgba(23,37,38,.96)!important;
+  border-top:1px solid rgba(169,189,176,.2)!important;
+ }
+}
