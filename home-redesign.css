@@ -1,6 +1,7 @@
 /* WATER LILY — first homepage redesign layer
    Keeps the original site stylesheet and all existing page logic intact. */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
 :root{
   --wl-desk:#263f3c;
