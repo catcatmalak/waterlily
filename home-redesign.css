@@ -3989,3 +3989,76 @@ button:hover:not(.home-card):not(.main-nav button){
  border-color:#c58d78!important;
  transform:translateY(-1px)!important;
 }
+
+
+/* Final header geometry: true circular episode markers distributed across the full desktop rail */
+@media(min-width:761px){
+ .archive-frame .episode-navigation-shell{
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr) max-content!important;
+  grid-template-areas:"label episodes contents"!important;
+  align-items:center!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+ }
+ .archive-frame .episode-navigation-shell .episode-selector{
+  display:grid!important;
+  grid-template-columns:repeat(23,minmax(0,1fr))!important;
+  grid-auto-flow:column!important;
+  align-items:center!important;
+  justify-items:stretch!important;
+  align-self:center!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:clamp(3px,.42vw,7px)!important;
+  overflow:visible!important;
+ }
+ .archive-frame .episode-navigation-shell .episode-selector>[data-view-episode]{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  justify-self:stretch!important;
+  align-self:center!important;
+  flex:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:1 / 1!important;
+  padding:0!important;
+  border-radius:50%!important;
+  line-height:1!important;
+ }
+}
+@media(max-width:760px){
+ .archive-frame .episode-navigation-shell .episode-selector{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+ }
+ .archive-frame .episode-navigation-shell .episode-selector>[data-view-episode]{
+  flex:0 0 30px!important;
+  width:30px!important;
+  min-width:30px!important;
+  max-width:30px!important;
+  height:30px!important;
+  min-height:30px!important;
+  max-height:30px!important;
+  aspect-ratio:1 / 1!important;
+  border-radius:50%!important;
+ }
+}
+/* The old expand-marker circles no longer belong beside character portraits. */
+#people #peopleGrid>.people-card.has-expand-indicator::before,
+#people #peopleGrid>.people-card.has-expand-indicator::after,
+#people #peopleGrid>.people-card.has-expand-indicator.is-expanded::before,
+#people #peopleGrid>.people-card.has-expand-indicator.is-expanded::after{
+ content:none!important;
+ display:none!important;
+}
