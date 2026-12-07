@@ -2969,3 +2969,146 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   EPISODE STRIP + MOBILE ART DIRECTION
+   ========================================================= */
+
+/* Desktop: the label belongs to the episode rail, not a separate row. */
+@media(min-width:761px){
+ .episode-navigation-shell{
+  display:flex!important;align-items:center!important;gap:18px!important;
+  width:100%!important;padding:13px clamp(18px,4vw,64px)!important;
+  background:rgba(238,229,211,.97)!important;
+  border-top:1px solid #c7b49a!important;border-bottom:1px solid #a94f50!important;
+  box-shadow:0 12px 30px #0003!important;
+ }
+ .episode-navigation-shell>.episode-selector-label{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;position:relative!important;left:auto!important;
+  margin:0!important;padding:0 17px 0 0!important;min-height:38px!important;
+  border-right:1px solid rgba(169,79,80,.5)!important;
+  color:#754a43!important;font:500 11px var(--wl-mono)!important;
+  letter-spacing:.16em!important;white-space:nowrap!important;
+ }
+ .episode-navigation-shell>.episode-selector{
+  display:flex!important;flex:1 1 auto!important;align-items:center!important;
+  gap:clamp(5px,.7vw,10px)!important;min-width:0!important;width:auto!important;
+  padding:0!important;margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-width:thin!important;scrollbar-color:#a94f50 #dfd2bd!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ .episode-navigation-shell>.episode-selector>[data-view-episode]{
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+  height:36px!important;min-height:36px!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid #b9a990!important;background:rgba(255,255,255,.22)!important;
+  color:#263637!important;font:500 11px var(--wl-mono)!important;
+ }
+ .episode-navigation-shell>.episode-selector>[data-view-episode].active{
+  background:#172526!important;color:#f0e5d2!important;border-color:#172526!important;
+  box-shadow:3px 3px 0 var(--wl-red)!important;transform:translateY(-2px);
+ }
+}
+
+/* Mobile: keep the label above, but give the episode picker its own compact panel. */
+@media(max-width:760px){
+ .episode-navigation-shell{
+  display:block!important;width:100%!important;margin:0 0 13px!important;
+  padding:9px 0 0!important;background:rgba(12,22,23,.84)!important;
+  border:1px solid rgba(189,145,110,.42)!important;
+  border-left:3px solid var(--wl-red)!important;
+  box-shadow:0 9px 24px #0004!important;
+ }
+ .episode-navigation-shell>.episode-selector-label{
+  display:block!important;position:static!important;width:auto!important;
+  margin:0!important;padding:2px 12px 7px!important;
+  color:#d5b999!important;font:500 9px var(--wl-mono)!important;
+  letter-spacing:.19em!important;line-height:1.2!important;
+ }
+ .episode-navigation-shell>.episode-selector{
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  gap:7px!important;width:100%!important;min-width:0!important;
+  padding:7px 11px 11px!important;margin:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+  scrollbar-width:thin!important;scrollbar-color:var(--wl-red) rgba(238,229,211,.12)!important;
+  background:rgba(238,229,211,.97)!important;border:0!important;border-top:1px solid #c7b49a!important;
+  box-shadow:none!important;
+ }
+ .episode-navigation-shell>.episode-selector::-webkit-scrollbar{height:3px!important}
+ .episode-navigation-shell>.episode-selector::-webkit-scrollbar-track{background:#d8cbb8!important}
+ .episode-navigation-shell>.episode-selector::-webkit-scrollbar-thumb{background:var(--wl-red)!important}
+ .episode-navigation-shell>.episode-selector>[data-view-episode]{
+  flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  padding:0!important;border-radius:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;border:1px solid #b9a990!important;
+  color:#263637!important;font:500 10px var(--wl-mono)!important;
+ }
+ .episode-navigation-shell>.episode-selector>[data-view-episode].active{
+  background:#172526!important;color:#f0e5d2!important;border-color:#172526!important;
+  box-shadow:3px 3px 0 var(--wl-red)!important;transform:translateY(-1px);
+ }
+}
+
+/* Mobile-first composition: preserve the dark archive mood, reduce visual crowding. */
+@media(max-width:600px){
+ body{background-attachment:scroll!important}
+ .archive-frame{margin:0 7px 0 39px!important;width:auto!important}
+ .archive-frame>.waterlily-progress{width:32px!important}
+ .archive-frame>.waterlily-progress .waterlily-progress-water{left:16px!important}
+ .archive-frame>.waterlily-progress .waterlily-progress-flowers{width:32px!important}
+ .archive-topline{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+ .archive-topline b{font-size:11px!important;letter-spacing:.045em!important}
+ .archive-topline .archive-dossier-link{font-size:8px!important;padding:6px 8px!important}
+ .main-nav{
+  position:relative!important;top:auto!important;z-index:15!important;
+  margin:0 0 10px!important;padding:7px 8px 9px!important;
+  background:rgba(10,19,20,.96)!important;border:1px solid rgba(189,145,110,.3)!important;
+  box-shadow:0 7px 18px #0003!important;
+ }
+ .main-nav button{font-size:8px!important;letter-spacing:.025em!important;padding:8px 3px!important}
+ .archive-search{max-width:100%!important}
+ main{padding:18px 10px 54px!important}
+ .archive-hero{
+  min-height:560px!important;margin:0 0 30px!important;padding:35px 20px 70px!important;
+  background:linear-gradient(180deg,rgba(9,18,19,.78),rgba(9,18,19,.84))!important;
+ }
+ .archive-hero:before{inset:8px!important}
+ .hero-art{inset:0!important;opacity:.62!important}
+ .hero-art img{object-position:58% center!important}
+ .hero-copy{max-width:100%!important;margin-top:12px!important}
+ .archive-hero h1{font-size:clamp(66px,18vw,100px)!important;line-height:.82!important;letter-spacing:-.07em!important}
+ .hero-copy p{font-size:19px!important;max-width:245px!important}
+ .hero-side{right:18px!important;bottom:40px!important}
+ .home-intro{margin:0 0 28px!important;padding:18px 0 18px 17px!important}
+ .home-intro h2{font-size:36px!important}
+ .home-intro p{font-size:12px!important}
+ .home-sections{grid-template-columns:1fr!important;gap:12px!important}
+ .home-card,.home-card:nth-child(3n+2),.home-card:nth-child(3n){
+  grid-column:1!important;min-height:142px!important;padding:19px 18px!important;
+  transform:none!important;box-shadow:5px 5px 0 rgba(169,79,80,.2)!important;
+ }
+ .home-card h3{font-size:29px!important;margin:12px 0 7px!important}
+ .home-card p{font-size:11px!important;max-width:100%!important}
+ .panel>h2,.panel h2{font-size:clamp(34px,10vw,43px)!important;line-height:1.02!important}
+ .panel>.intro,.panel>p.intro{font-size:12px!important;line-height:1.7!important;margin-bottom:22px!important}
+ .card{padding:17px!important;box-shadow:4px 5px 0 rgba(169,79,80,.13)!important}
+ .archive-footer{margin-top:42px!important}
+}
+@media(max-width:390px){
+ .archive-frame{margin-left:35px!important;margin-right:5px!important}
+ .archive-frame>.waterlily-progress{width:29px!important}
+ .archive-frame>.waterlily-progress .waterlily-progress-water{left:14px!important}
+ .archive-frame>.waterlily-progress .waterlily-progress-flowers{width:29px!important}
+ .archive-topline b{font-size:10px!important}
+ .archive-hero{min-height:520px!important;padding:30px 16px 66px!important}
+ .archive-hero h1{font-size:clamp(61px,18vw,82px)!important}
+ .hero-side{display:none!important}
+ .episode-navigation-shell>.episode-selector>[data-view-episode]{
+  flex-basis:33px!important;width:33px!important;min-width:33px!important;height:32px!important;min-height:32px!important
+ }
+}
