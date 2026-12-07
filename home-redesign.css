@@ -2689,3 +2689,53 @@ main{
     scroll-padding-inline:9px !important;
   }
 }
+
+
+/* PHONE SECTION NAVIGATION: one continuous horizontal rail with a draggable scrollbar. */
+@media(max-width:760px){
+  .archive-frame > .main-nav{
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:7px !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 0 14px !important;
+    padding:9px 10px 12px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    -webkit-overflow-scrolling:touch !important;
+    overscroll-behavior-x:contain !important;
+    touch-action:pan-x pan-y !important;
+    scrollbar-width:thin !important;
+    scrollbar-color:#b98f91 #263f3c !important;
+    white-space:nowrap !important;
+  }
+  .archive-frame > .main-nav::-webkit-scrollbar{
+    display:block !important;
+    height:5px !important;
+  }
+  .archive-frame > .main-nav::-webkit-scrollbar-track{
+    background:#263f3c !important;
+    border-radius:8px !important;
+  }
+  .archive-frame > .main-nav::-webkit-scrollbar-thumb{
+    background:#b98f91 !important;
+    border:1px solid #e5d5be !important;
+    border-radius:8px !important;
+  }
+  .archive-frame > .main-nav button{
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:max-content !important;
+    min-height:36px !important;
+    padding:8px 12px !important;
+    white-space:nowrap !important;
+    text-align:center !important;
+    line-height:1 !important;
+    font-size:10px !important;
+  }
+}
