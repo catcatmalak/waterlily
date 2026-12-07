@@ -2661,3 +2661,31 @@ main{
     font-size:10px !important;
   }
 }
+
+
+/* Mobile episode heading sits above the independently scrollable number strip. */
+@media(max-width:760px){
+  .archive-frame .episode-selector-label{
+    display:block !important;
+    position:static !important;
+    width:auto !important;
+    margin:0 !important;
+    padding:8px 10px 4px !important;
+    background:transparent !important;
+    color:var(--wl-sage) !important;
+    font-size:9px !important;
+    line-height:1.2 !important;
+    letter-spacing:.14em !important;
+    text-align:left !important;
+    white-space:nowrap !important;
+  }
+  .archive-frame .episode-selector{
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    padding:5px 9px 8px !important;
+    gap:6px !important;
+    scroll-padding-inline:9px !important;
+  }
+}
