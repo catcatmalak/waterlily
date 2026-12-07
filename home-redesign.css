@@ -3488,3 +3488,186 @@ footer,.archive-footer{color:#b8afa2!important;border-color:#51463f!important}
  .panel>h2,.panel h2{font-size:clamp(32px,9vw,43px)!important}
  .card,.people-card,.clue-card,.document-card,.theory-card,.timeline-card{padding:16px!important}
 }
+
+
+/* =========================================================
+   FINAL PASS — every archive section uses the same charcoal
+   surface system. No parchment, sage or green legacy panels.
+   ========================================================= */
+:root{
+ --paper:#191d20!important;
+ --paper-light:#24282b!important;
+ --paper-dark:#111416!important;
+ --ink:#eee6d8!important;
+ --ink-light:#c4bbb0!important;
+ --sage:#b8afa2!important;
+ --rose:#9f4b4d!important;
+ --line:#62564d!important;
+ --wl-paper:#191d20!important;
+ --wl-paper-light:#24282b!important;
+ --wl-sage:#b8afa2!important;
+ --wl-rose:#9f4b4d!important;
+ --wl-ink:#eee6d8!important;
+ --wl-muted:#c4bbb0!important;
+}
+html,body,.archive-frame,main,.panel{
+ background-color:#111416!important;
+ color:#eee6d8!important;
+}
+body{
+ background:radial-gradient(ellipse at 50% 0%,#25282a 0%,#171a1d 42%,#111416 100%)!important;
+}
+.panel:not(#home),#dossier.panel,#clue-map.panel,#locations-map.panel,
+#reader-questions.panel,#people.panel,#story.panel,#clues.panel,
+#timeline.panel,#questions.panel,#archive.panel{
+ background:transparent!important;
+ color:#eee6d8!important;
+}
+.episode-navigation-shell,
+.episode-content-toggle-row,
+.episode-selector,
+.episode-selector-label{
+ background:#111416!important;
+}
+.episode-navigation-shell{
+ border:0!important;box-shadow:none!important;
+}
+.episode-content-toggle-row{
+ display:flex!important;justify-content:flex-start!important;
+ width:100%!important;padding:7px 0!important;margin:0!important;
+ border:0!important;box-shadow:none!important;
+}
+.episode-details-toggle,#episode-details-toggle,
+.episode-content-toggle-row .episode-details-toggle{
+ background:#24282b!important;color:#eee6d8!important;
+ border:1px solid #92745e!important;
+}
+.episode-modal-content,.episode-gate,
+.episode-gate-grid,.episode-gate-note{
+ background:#191d20!important;color:#eee6d8!important;
+}
+.card,.people-card,.clue-card,.document-card,.theory-card,.timeline-card,
+.story-event-card,.story-line-card,.story-line-chapter,
+.story-overview,.story-overview-item,.theory-section,.timeline-section,
+.reader-question-card,.poll-card,.poll-option,.reader-answer,
+.dossier-card,#reader-dossier.dossier-card,.dossier-section,
+.dossier-stat-tile,.dossier-picker-dialog,.dossier-picker-header,
+.dossier-picker-card,.dossier-picker-current,
+.compact-archive-group,.compact-archive-group>summary,
+.clue-evidence-card,.location-map-detail,.location-map-unplaced,
+.location-map-sidebar,.location-map-sidebar section,
+.story-slider-controls,.material-link,.reader-polls-heading,
+.reader-tools-container>*,.wl-tools-bar,.wl-tools-panel,
+.wl-personal-tools,.wl-topic,.wl-topic-grid>.wl-topic,
+.wl-case-card,.wl-board,.wl-node{
+ background:#1b1f22!important;
+ background-image:none!important;
+ color:#eee6d8!important;
+ border-color:#514943!important;
+ box-shadow:0 8px 24px #0004!important;
+}
+.story-line-card,.story-line-chapter.timeline-card,
+.story-event-card,.timeline-card,.story-overview-item,
+.theory-section .card,.compact-archive-group>summary{
+ background:#222629!important;background-image:none!important;
+}
+#dossier.panel,.dossier-card,#reader-dossier.dossier-card,
+#reader-dossier .dossier-section,#reader-dossier .dossier-profile,
+#reader-dossier .dossier-appearance,#reader-dossier .dossier-row,
+#reader-dossier .dossier-masthead,#reader-dossier .dossier-stat-tile,
+#reader-dossier .riley-look-choice,#reader-dossier .riley-look-disclosure,
+.dossier-picker-dialog,.dossier-picker-header,.dossier-picker-card{
+ background:#1b1f22!important;background-image:none!important;
+ color:#eee6d8!important;border-color:#514943!important;
+}
+#reader-dossier .dossier-row,#reader-dossier .dossier-profile,
+#reader-dossier .dossier-appearance{
+ border-color:#514943!important;
+}
+#reader-dossier .dossier-masthead{
+ border-bottom:1px solid #92745e!important;
+}
+#reader-dossier .riley-look-choice.selected{
+ background:#292d30!important;box-shadow:inset 0 0 0 1px #9f4b4d!important;
+}
+.dossier-picker-header,.dossier-picker-current{
+ color:#eee6d8!important;
+}
+.clue-evidence-card,.location-map-detail,.location-map-unplaced,
+.location-map-sidebar,.location-map-sidebar>*,.clue-map-root>*,
+.location-map-root>*{
+ color:#eee6d8!important;
+}
+.location-map-panel,.clue-map-panel{
+ background:transparent!important;color:#eee6d8!important;
+}
+.location-map-switcher,.location-map-switcher button,
+.clue-map-toolbar,.clue-map-controls,.clue-map-legend{
+ background:#24282b!important;color:#eee6d8!important;
+ border-color:#62564d!important;
+}
+.compact-archive-group>summary{
+ color:#eee6d8!important;border-color:#514943!important;
+}
+.compact-group-title,.compact-group-count{color:#e0b48f!important}
+.story-line-card h3,.story-line-card p,.story-line-chapter h3,
+.story-line-chapter p,.story-event-card h3,.story-event-card p,
+.theory-details,.theory-details p,.clue-details,.clue-details p,
+.timeline-details,.timeline-details p,.document-details,
+.document-details p,.dossier-row,.dossier-note{
+ color:#d0c9c0!important;
+}
+.story-line-card h3,.story-line-chapter h3,.story-event-card h3,
+.theory-card h3,.document-card h3,.timeline-card h3,
+.clue-card h3,.people-card h3,.dossier-card h3{
+ color:#f3eadf!important;
+}
+input,textarea,select,.dossier-notebook-input,
+#reader-dossier input,#reader-dossier textarea,#reader-dossier select,
+#archive-search-input{
+ background:#15191c!important;color:#f2eadf!important;
+ border:1px solid #62564d!important;
+}
+input::placeholder,textarea::placeholder{color:#b4aaa0!important;opacity:1!important}
+button,.story-expand-button,.theory-expand-button,.clue-expand-button,
+.timeline-expand-button,.people-card>button,.poll-vote,
+.reader-answer-save,.wl-backup-actions button,.wl-case-link{
+ color:#eee6d8!important;
+}
+button:not(.home-card):not(.main-nav button):not([data-view-episode]),
+.story-expand-button,.theory-expand-button,.clue-expand-button,
+.timeline-expand-button,.people-card>button,.poll-vote,
+.reader-answer-save,.wl-backup-actions button{
+ background:#292d30!important;border-color:#92745e!important;
+}
+button:hover:not(.home-card):not(.main-nav button){
+ border-color:#b88b68!important;
+}
+.tag,.story-period-label,.timeline-date,.timeline-index,
+.story-period-heading,.story-overview-kicker,.wl-case-card-head,
+.wl-case-count,.wl-personal-kicker,.dossier-tag{
+ color:#e0b48f!important;
+}
+.wl-case-card h3,.wl-topic h3,.wl-personal-tools h3,
+.dossier-picker-dialog h3{color:#f0cba9!important}
+.wl-case-card>p,.wl-personal-tools>p,.wl-help,
+.wl-case-link,.wl-topic p{color:#d0c9c0!important}
+.wl-case-link{background:transparent!important;border-color:#514943!important}
+.wl-board{
+ background-color:#171a1d!important;
+ background-image:linear-gradient(#ffffff09 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff09 1px,transparent 1px)!important;
+}
+.wl-node{background:#24282b!important;color:#eee6d8!important}
+.wl-node p,.wl-node small{color:#d0c9c0!important}
+.archive-search,.archive-search-results,.archive-search-result{
+ background:#1b1f22!important;color:#eee6d8!important;border-color:#514943!important;
+}
+.archive-search input{background:#15191c!important;color:#f2eadf!important}
+@media(max-width:760px){
+ .episode-navigation-shell{background:#111416!important}
+ .episode-content-toggle-row{background:#111416!important;padding:7px 0!important}
+ .episode-details-toggle,#episode-details-toggle{width:auto!important;max-width:100%!important}
+ .compact-archive-group,.dossier-card,.wl-case-card,.wl-topic,
+ .reader-question-card,.poll-card,.clue-evidence-card{background:#1b1f22!important}
+}
