@@ -229,3 +229,23 @@ button:focus-visible,a:focus-visible{outline:2px solid #a57578!important;outline
 .wl-board .wl-node .wl-remove,.wl-board .wl-node .wl-open{background:#e8ddc8!important;color:#52675e!important;border:1px solid #bda77e!important}
 .wl-rel{border-color:#cbbb9d!important;color:#687166!important}
 .wl-link{color:#9a6e71!important;border-color:#b8958a!important}
+
+
+/* Full episode text unfolds in place, directly after the short diary note. */
+.diary-read-more{
+ display:inline-flex;align-items:center;gap:14px;margin:2px 0 12px;padding:9px 13px;
+ border:1px solid #b99b70!important;border-radius:2px;background:#eee4d2!important;
+ color:#76664d!important;font:500 9px 'DM Mono',monospace!important;letter-spacing:.08em;
+ cursor:pointer;transition:background .2s,transform .2s;
+}
+.diary-read-more:hover{background:#e2e8dc!important;transform:translateY(-1px)}
+.diary-read-more span{font-size:14px;color:#a57578}
+.diary-read-more[aria-expanded="true"] span{transform:rotate(180deg)}
+.diary-full-entry{
+ max-width:650px;margin:10px 0 22px;padding:17px 19px;
+ background:rgba(226,216,195,.56);border-left:2px solid #b28f69;
+ color:#59665b;font:17px/1.8 'Cormorant Garamond',serif;
+ white-space:pre-line;animation:diaryReveal .28s ease;
+}
+.diary-full-entry[hidden]{display:none!important}
+.episode-navigation-shell .episode-content-toggle-row{display:none!important}
