@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Водяная Лилия — Досье расследования</title>
+<title>Водяная Лилия — личный дневник</title>
 <link rel="stylesheet" href="style.css?v=20261207headercircles5"><link rel="stylesheet" href="home-redesign.css?v=20261207cluepaper7"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
-<body><div class="archive-frame"><div class="waterlily-progress" id="waterlily-progress" aria-hidden="true"><div class="waterlily-progress-water"></div><div class="waterlily-progress-flowers" id="waterlily-progress-flowers"></div></div><header class="archive-topline"><b>WATER LILY / PRIVATE ARCHIVE</b><span>ДЕЛО № WL—023 · УИНДРОУЗ-БЕЙ</span><button class="archive-dossier-link" type="button" data-tab="dossier">Личное досье</button><button class="archive-search-toggle" id="archive-search-toggle" type="button" aria-label="Открыть поиск" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><span>ДОСТУПНО ДЛЯ ЧИТАТЕЛЕЙ</span></header>
+<body><div class="archive-frame"><div class="waterlily-progress" id="waterlily-progress" aria-hidden="true"><div class="waterlily-progress-water"></div><div class="waterlily-progress-flowers" id="waterlily-progress-flowers"></div></div><header class="archive-topline"><b>WATER LILY / PERSONAL JOURNAL</b><span>ЛИЧНЫЙ ДНЕВНИК · УИНДРОУЗ-БЕЙ</span><button class="archive-dossier-link" type="button" data-tab="dossier">Личное досье</button><button class="archive-search-toggle" id="archive-search-toggle" type="button" aria-label="Открыть поиск" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><span>ИСТОРИЯ В ДЕТАЛЯХ</span></header>
 
 <section id="episode-gate" class="episode-gate" hidden>
 <div class="kicker">Водяная Лилия · Архив расследования</div>
@@ -39,7 +39,79 @@
 </div>
 <p class="episode-gate-note">Вы сможете изменить выбор позже.</p>
 </section>
-<div class="episode-navigation-shell">
+
+
+<section class="archive-search" id="archive-search" hidden aria-label="Поиск по архиву">
+ <div class="archive-search-head"><label for="archive-search-input">ПОИСК ПО МАТЕРИАЛАМ ДЕЛА</label><button type="button" id="archive-search-close" aria-label="Закрыть поиск">×</button></div>
+ <input id="archive-search-input" type="search" placeholder="Персонажи, улики, документы, события…" autocomplete="off">
+ <div id="archive-search-results" class="archive-search-results" aria-live="polite"><p>Начните вводить запрос.</p></div>
+</section>
+<div class="episode-modal" id="episode-description" hidden aria-hidden="true">
+<div class="episode-modal-content">
+<button class="episode-modal-close" id="episode-modal-close" type="button">×</button>
+<div class="episode-description-header">
+<span id="episode-number">СЕРИЯ 01</span>
+<h3 id="episode-title">Название серии</h3>
+</div>
+<p id="episode-summary">Краткое содержание серии.</p>
+<button id="episode-details-button" type="button">
+Читать полное описание
+</button>
+<div id="episode-full-description" class="episode-full-description"></div>
+</div>
+</div>
+<main>
+<section id="home" class="panel active">
+  <section class="diary-cover" id="diary-cover" aria-label="Обложка дневника">
+    <div class="cover-inner">
+      <div class="cover-topline"><span>ЛИЧНЫЕ ЗАПИСИ</span><span>АРХИВ № 01</span></div>
+      <div class="cover-emblem" aria-hidden="true"><span class="emblem-ring"></span><span class="emblem-petal p1"></span><span class="emblem-petal p2"></span><span class="emblem-petal p3"></span><span class="emblem-petal p4"></span><span class="emblem-petal p5"></span><span class="emblem-center"></span></div>
+      <div class="cover-title-wrap">
+        <p class="cover-kicker">ЗАПИСИ, КОТОРЫЕ НЕ ДОЛЖНЫ БЫТЬ ЗАБЫТЫ</p>
+        <h1>Водяная <em>Лилия</em></h1>
+        <p class="cover-subtitle">Дневник наблюдений, воспоминаний и найденных историй</p>
+      </div>
+      <div class="cover-quote">«Некоторые истории не заканчиваются вместе с последней страницей».</div>
+      <button class="diary-open-button" id="diary-open-button" type="button">Открыть дневник <span aria-hidden="true">↗</span></button>
+      <div class="cover-bottomline"><span>WATER LILY</span><span>СОБРАНО ПО КРУПИЦАМ</span></div>
+    </div>
+    <span class="cover-petal cover-petal-one" aria-hidden="true"></span>
+    <span class="cover-petal cover-petal-two" aria-hidden="true"></span>
+    <span class="cover-watermark" aria-hidden="true">✧</span>
+  </section>
+
+  <section class="diary-interior" id="diary-interior" hidden aria-label="Открытый дневник">
+    <div class="diary-spread">
+      <article class="diary-page diary-index-page">
+        <div class="page-running-head"><span>ЛИЧНЫЙ ДНЕВНИК</span><span>СОДЕРЖАНИЕ</span></div>
+        <div class="page-index-title">
+          <span class="handwritten-kicker">страницы этой истории</span>
+          <h2>Содержание</h2>
+          <p>Выбери, куда заглянуть. Некоторые страницы откроются только по мере чтения истории.</p>
+        </div>
+        <nav class="main-nav">
+<button class="active" data-tab="home">Первая запись</button><button data-tab="people">Персонажи</button><button data-tab="story">История дела</button><button data-tab="clues">Улики</button><button data-tab="timeline">Хронология</button><button data-tab="questions">Теории и вопросы</button><button data-tab="archive">Архив документов</button><button data-tab="reader-questions">Вопросы читателям</button>
+</nav>
+        <div class="page-margin-note">Не торопись. Иногда важное прячется между строк.</div>
+        <div class="page-number">01</div>
+      </article>
+
+      <article class="diary-page diary-entry-page">
+        <div class="page-running-head"><span>ЗАПИСЬ ИЗ ДНЕВНИКА</span><span>УИНДРОУЗ-БЕЙ</span></div>
+        <div class="entry-series-mark"><span class="series-scribble">серия</span><strong id="diary-current-number">01</strong><span class="series-title" id="diary-current-title">Первая запись</span></div>
+        <div class="entry-heading">
+          <span class="handwritten-kicker">с чего всё началось</span>
+          <h2 id="diary-current-heading">Некоторые истории остаются с нами</h2>
+        </div>
+        <figure class="diary-photo">
+          <img src="./assets/characters/waterlily_portraits_webp-1/preview/terrace_enhanced_2x.png" alt="Место, связанное с историей Водяной Лилии" loading="eager">
+          <figcaption>Фрагмент воспоминания · Уиндроуз-Бей</figcaption>
+        </figure>
+        <p class="diary-entry-summary" id="diary-current-summary">Здесь начинается история, которую предстоит собрать из отдельных воспоминаний, документов и деталей.</p>
+        <aside class="handwritten-note"><span>на полях</span><p>«Стоит присмотреться к тому, что сначала кажется незначительным».</p></aside>
+        <div class="diary-series-controls">
+          <div class="series-controls-caption"><span>ПЕРЕЛИСТАТЬ СЕРИИ</span><span>01 — 23</span></div>
+          <div class="episode-navigation-shell">
 <div class="episode-selector-label">ВЫБОР СЕРИИ</div>
 <div class="episode-selector">
   <button data-view-episode="1">01</button>
@@ -70,43 +142,13 @@
  <button id="episode-details-toggle" class="episode-details-toggle" type="button" aria-controls="episode-description" aria-expanded="false">✧ Открыть содержание выбранной серии <span>⌄</span></button>
 </div>
 </div>
-<nav class="main-nav">
-<button class="active" data-tab="home">Первая запись</button><button data-tab="people">Персонажи</button><button data-tab="story">История дела</button><button data-tab="clues">Улики</button><button data-tab="timeline">Хронология</button><button data-tab="questions">Теории и вопросы</button><button data-tab="archive">Архив документов</button><button data-tab="reader-questions">Вопросы читателям</button>
-</nav>
-<section class="archive-search" id="archive-search" hidden aria-label="Поиск по архиву">
- <div class="archive-search-head"><label for="archive-search-input">ПОИСК ПО МАТЕРИАЛАМ ДЕЛА</label><button type="button" id="archive-search-close" aria-label="Закрыть поиск">×</button></div>
- <input id="archive-search-input" type="search" placeholder="Персонажи, улики, документы, события…" autocomplete="off">
- <div id="archive-search-results" class="archive-search-results" aria-live="polite"><p>Начните вводить запрос.</p></div>
-</section>
-<div class="episode-modal" id="episode-description" hidden aria-hidden="true">
-<div class="episode-modal-content">
-<button class="episode-modal-close" id="episode-modal-close" type="button">×</button>
-<div class="episode-description-header">
-<span id="episode-number">СЕРИЯ 01</span>
-<h3 id="episode-title">Название серии</h3>
-</div>
-<p id="episode-summary">Краткое содержание серии.</p>
-<button id="episode-details-button" type="button">
-Читать полное описание
-</button>
-<div id="episode-full-description" class="episode-full-description"></div>
-</div>
-</div>
-<main>
-<section id="home" class="panel active"><section class="archive-hero"> <div class="hero-art" aria-hidden="true"><img src="./assets/characters/waterlily_portraits_webp-1/preview/terrace_enhanced_2x.png" alt="" fetchpriority="high"></div><div class="hero-copy"><div class="hero-overline">УИНДРОУЗ-БЕЙ · ЧАСТНОЕ РАССЛЕДОВАНИЕ</div><h1>Водяная<br><em>Лилия</em></h1><p>Некоторые истории не заканчиваются вместе с последней страницей.</p></div></section>
-
-<section class="home-sections" aria-label="Разделы расследования">
-  <button class="home-card" data-tab="people"><span>01 / ФИГУРАНТЫ</span><h3>Персонажи</h3><p>Люди, чьи истории переплетаются с расследованием.</p></button>
-  <button class="home-card" data-tab="story"><span>02 / ОБСТОЯТЕЛЬСТВА</span><h3>История дела</h3><p>События и обстоятельства, с которых всё началось.</p></button>
-  <button class="home-card" data-tab="clues"><span>03 / СЛЕДЫ</span><h3>Улики</h3><p>Предметы, сообщения и детали, которые нельзя игнорировать.</p></button>
-  <button class="home-card" data-tab="timeline"><span>04 / ВРЕМЯ</span><h3>Хронология</h3><p>Последовательность событий прошлого и настоящего с указанием временных пробелов и противоречий.</p></button>
-  <button class="home-card" data-tab="questions"><span>05 / ВЕРСИИ</span><h3>Теории и вопросы</h3><p>Версии с аргументами за и против, новыми вопросами и указанием степени подтверждённости.</p></button>
-  <button class="home-card" data-tab="archive"><span>06 / ДОКУМЕНТЫ</span><h3>Архив документов</h3><p>Письма, записи и материалы, собранные по делу.</p></button>
-  <button class="home-card" data-tab="reader-questions"><span>08 / ЧИТАТЕЛИ</span><h3>Вопросы читателям</h3><p>Личные заметки, ответы и опросы по мере прохождения истории.</p></button>
-</section>
-
-</section>
-<section id="people" class="panel">
+        </div>
+        <div class="page-number">02</div>
+      </article>
+    </div>
+    <div class="diary-close-row"><span>ВОДЯНАЯ ЛИЛИЯ · ЛИЧНЫЙ АРХИВ</span><button type="button" id="diary-close-button">Закрыть дневник <span>↙</span></button></div>
+  </section>
+</section><section id="people" class="panel">
 <h2>Персонажи</h2>
 <p class="intro">Материалы по участникам расследования. Открывайте досье, сопоставляйте известные сведения и отмечайте связи между фигурантами.</p>
 
@@ -183,5 +225,33 @@
 <script src="enhancements.js?v=20261207reader-tools2"></script>
 </main>
 </div>
+
+<script>
+(() => {
+  const cover = document.getElementById('diary-cover');
+  const interior = document.getElementById('diary-interior');
+  const open = document.getElementById('diary-open-button');
+  const close = document.getElementById('diary-close-button');
+  const openDiary = () => { if (!cover || !interior) return; cover.hidden = true; interior.hidden = false; document.getElementById('home')?.classList.add('diary-is-open'); window.scrollTo({top:0,behavior:'smooth'}); };
+  const closeDiary = () => { if (!cover || !interior) return; interior.hidden = true; cover.hidden = false; document.getElementById('home')?.classList.remove('diary-is-open'); window.scrollTo({top:0,behavior:'smooth'}); };
+  open?.addEventListener('click', openDiary);
+  close?.addEventListener('click', closeDiary);
+  const syncEntry = () => {
+    const n = document.getElementById('episode-number')?.textContent?.match(/\\d+/)?.[0] || '01';
+    const title = document.getElementById('episode-title')?.textContent || 'Первая запись';
+    const summary = document.getElementById('episode-summary')?.textContent || '';
+    const numberNode = document.getElementById('diary-current-number');
+    const titleNode = document.getElementById('diary-current-title');
+    const headingNode = document.getElementById('diary-current-heading');
+    const summaryNode = document.getElementById('diary-current-summary');
+    if (numberNode) numberNode.textContent = n.padStart(2,'0');
+    if (titleNode) titleNode.textContent = title;
+    if (headingNode) headingNode.textContent = title;
+    if (summaryNode && summary) summaryNode.textContent = summary;
+  };
+  document.querySelectorAll('[data-view-episode]').forEach(button => button.addEventListener('click', () => window.setTimeout(syncEntry, 0)));
+  syncEntry();
+})();
+</script>
 </body>
 </html>
