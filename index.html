@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Водяная Лилия — личный дневник</title>
-<link rel="stylesheet" href="style.css?v=20261207headercircles5"><link rel="stylesheet" href="home-redesign.css?v=20261208storybook"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261207headercircles5"><link rel="stylesheet" href="home-redesign.css?v=20261208storybook2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
-<body><div class="archive-frame"><header class="archive-topline"><b>WATER LILY / PERSONAL JOURNAL</b><span>ЛИЧНЫЙ ДНЕВНИК · УИНДРОУЗ-БЕЙ</span><nav class="archive-quick-nav" aria-label="Быстрая навигация"><button type="button" data-tab="people">Персонажи</button><button type="button" data-tab="story">События</button><button type="button" data-tab="clues">Улики</button><button type="button" data-tab="questions">Теории</button><button type="button" data-tab="timeline">Хронология</button></nav><button class="archive-dossier-link" type="button" id="diary-index-link">Содержание дневника</button><button class="archive-dossier-link" type="button" data-tab="dossier">Личное досье</button><button class="archive-search-toggle" id="archive-search-toggle" type="button" aria-label="Открыть поиск" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><span>ИСТОРИЯ В ДЕТАЛЯХ</span></header>
+<body><div class="archive-frame"><header class="archive-topline"><b>Водяная Лилия</b><span>ЛИЧНЫЙ ДНЕВНИК · УИНДРОУЗ-БЕЙ</span><nav class="archive-quick-nav" aria-label="Быстрая навигация"><button type="button" data-tab="people">Персонажи</button><button type="button" data-tab="story">События</button><button type="button" data-tab="clues">Улики</button><button type="button" data-tab="questions">Теории</button><button type="button" data-tab="timeline">Хронология</button></nav><button class="archive-dossier-link" type="button" id="diary-index-link">Содержание дневника</button><button class="archive-dossier-link" type="button" data-tab="dossier">Личное досье</button><button class="archive-search-toggle" id="archive-search-toggle" type="button" aria-label="Открыть поиск" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><span>ИСТОРИЯ В ДЕТАЛЯХ</span></header>
 
 <section id="episode-gate" class="episode-gate" hidden>
 <div class="kicker">Водяная Лилия · дневник истории</div>
@@ -250,7 +250,7 @@
 })();
 </script>
 <script>
-document.querySelectorAll('.diary-index-list [data-tab], .archive-quick-nav [data-tab]').forEach(button => {
+document.querySelectorAll('.diary-index-list [data-tab], .archive-quick-nav [data-tab], .archive-dossier-link[data-tab]').forEach(button => {
   button.addEventListener('click', () => {
     if (typeof showPanel === 'function') showPanel(button.dataset.tab);
     document.querySelectorAll('.main-nav button').forEach(item => item.classList.toggle('active', item.dataset.tab === button.dataset.tab));
