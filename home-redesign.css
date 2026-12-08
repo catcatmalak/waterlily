@@ -249,3 +249,165 @@ button:focus-visible,a:focus-visible{outline:2px solid #a57578!important;outline
 }
 .diary-full-entry[hidden]{display:none!important}
 .episode-navigation-shell .episode-content-toggle-row{display:none!important}
+
+
+/* WATER LILY — aged rose paper, dusty rose and muted emerald palette */
+:root{
+ --wl-water:#aebdb0;
+ --wl-water-deep:#728b79;
+ --wl-water-dark:#506c5d;
+ --wl-paper:#e9dfd2;
+ --wl-paper-light:#f2e9df;
+ --wl-paper-shadow:#cdb9aa;
+ --wl-ink:#454d45;
+ --wl-ink-soft:#706d62;
+ --wl-gold:#a58a66;
+ --wl-gold-light:#c6ad88;
+ --wl-rose:#b8878c;
+ --wl-line:#bca99a;
+}
+html{background:#aab8a9!important}
+body{
+ color:#485047!important;
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(190,143,151,.40),transparent 34%),
+  radial-gradient(ellipse at 86% 76%,rgba(92,125,103,.30),transparent 38%),
+  radial-gradient(ellipse at 68% 12%,rgba(231,208,204,.42),transparent 30%),
+  linear-gradient(145deg,#c9b5b0 0%,#d7c8bd 38%,#b4c0ae 72%,#9fb5a4 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before{
+ opacity:.24;
+ background-image:
+  radial-gradient(ellipse at 15% 23%,rgba(255,255,255,.9) 0 1px,transparent 2px),
+  radial-gradient(ellipse at 72% 68%,rgba(73,91,69,.38) 0 1px,transparent 2px),
+  repeating-linear-gradient(117deg,transparent 0 5px,rgba(255,255,255,.10) 6px,transparent 7px);
+ background-size:43px 39px,59px 53px,100% 100%;
+}
+.archive-topline{
+ background:rgba(242,231,222,.78)!important;
+ border-bottom-color:rgba(153,117,117,.30)!important;
+ color:#786a62!important;
+}
+.archive-topline b{color:#765d5e!important}
+.archive-topline span{color:#82776b!important}
+.archive-dossier-link,.archive-search-toggle{
+ background:#eee2da!important;border-color:#bd9995!important;color:#765f5e!important;
+}
+.archive-dossier-link:hover,.archive-search-toggle:hover{background:#e5d2d0!important;color:#5d6d5e!important}
+
+/* Cover has the faded blush tone of an old cloth-bound journal. */
+.diary-cover{
+ background:
+  radial-gradient(ellipse at 18% 15%,rgba(255,255,255,.78),transparent 29%),
+  radial-gradient(ellipse at 85% 88%,rgba(160,119,119,.15),transparent 34%),
+  radial-gradient(ellipse at 50% 50%,transparent 42%,rgba(130,94,77,.10) 100%),
+  repeating-linear-gradient(7deg,rgba(112,86,67,.018) 0 1px,transparent 1px 5px),
+  linear-gradient(135deg,#e9d9d4 0%,#f1e7dc 48%,#e1d3c7 100%)!important;
+ border-color:rgba(157,122,105,.75)!important;
+ box-shadow:0 28px 75px rgba(57,69,55,.24),inset 0 0 0 8px rgba(255,255,255,.23),inset 0 0 55px rgba(126,91,75,.14)!important;
+}
+.diary-cover:before{border-color:rgba(161,124,94,.60)!important;outline-color:rgba(161,124,94,.20)!important}
+.cover-topline,.cover-bottomline,.cover-kicker{color:#94746e!important}
+.cover-title-wrap h1{color:#536b59!important}
+.cover-title-wrap h1 em{color:#a97880!important}
+.cover-subtitle,.cover-quote{color:#766b61!important}
+.cover-emblem .emblem-ring{border-color:#ad8d70!important}
+.emblem-petal{background:linear-gradient(145deg,#fff8ef,#d8e2d4)!important;border-color:#ad9277!important}
+.emblem-center{background:#b88a8a!important}
+.diary-open-button{background:rgba(250,239,231,.78)!important;border-color:#b58d83!important;color:#6d6658!important}
+.diary-open-button span{color:#a8757e!important}
+.cover-petal{border-color:rgba(158,123,107,.52)!important;background:linear-gradient(145deg,rgba(255,248,238,.76),rgba(174,194,173,.34))!important}
+
+/* Paper texture: soft foxing, worn edges and subtle fibers, not a flat beige slab. */
+.diary-page{
+ background:
+  radial-gradient(ellipse at 8% 12%,rgba(170,119,105,.10),transparent 24%),
+  radial-gradient(ellipse at 92% 84%,rgba(139,105,82,.10),transparent 27%),
+  radial-gradient(ellipse at 72% 18%,rgba(255,255,255,.40),transparent 32%),
+  repeating-linear-gradient(0deg,rgba(105,84,66,.018) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(91deg,rgba(255,255,255,.12) 0 1px,transparent 1px 7px),
+  linear-gradient(112deg,#f1e7dc 0%,#e9ddd0 52%,#e4d7c9 100%)!important;
+ border-color:#c4ad9c!important;
+ box-shadow:inset 0 0 42px rgba(124,91,70,.09),inset 0 0 0 1px rgba(255,255,255,.38)!important;
+}
+.diary-index-page{
+ background:
+  radial-gradient(ellipse at 4% 5%,rgba(160,112,104,.13),transparent 27%),
+  repeating-linear-gradient(0deg,rgba(105,84,66,.018) 0 1px,transparent 1px 4px),
+  linear-gradient(90deg,#dfcfc1 0,#f0e5d9 4%,#f1e7dc 100%)!important;
+}
+.diary-entry-page{
+ background:
+  radial-gradient(ellipse at 95% 7%,rgba(163,119,119,.12),transparent 26%),
+  repeating-linear-gradient(0deg,rgba(105,84,66,.018) 0 1px,transparent 1px 4px),
+  linear-gradient(270deg,#ddcdbf 0,#f2e8dc 4%,#eee3d7 100%)!important;
+}
+.diary-page:after{background:linear-gradient(90deg,rgba(105,75,60,.16),rgba(105,75,60,.035) 45%,transparent)!important}
+.page-running-head{border-color:rgba(164,126,112,.42)!important;color:#94766c!important}
+.handwritten-kicker,.series-scribble,.handwritten-note span{color:#a56f78!important}
+.page-index-title h2,.entry-heading h2,.entry-series-mark strong{color:#526a59!important}
+.page-index-title p,.diary-entry-summary{color:#62685d!important}
+.main-nav button{border-color:rgba(169,137,119,.34)!important;color:#5d6d5e!important}
+.main-nav button:after{color:#a97880!important}
+.main-nav button:hover,.main-nav button.active{color:#9e6d75!important;background:rgba(177,130,133,.10)!important;border-color:#bd9995!important}
+.page-margin-note{background:rgba(187,151,145,.13)!important;border-color:#b78386!important;color:#866d68!important}
+.diary-photo{background:#f7eee5!important;border-color:#cdb8a8!important;box-shadow:0 7px 17px rgba(74,58,47,.18)!important}
+.diary-photo img{filter:saturate(.76) sepia(.17) contrast(.96)!important}
+.diary-photo figcaption{color:#8e716b!important}
+.handwritten-note{background:#e8d8d0!important;border-color:#c8aaa0!important}
+.handwritten-note p{color:#675e55!important}
+.series-title{border-color:#c7aaa0!important;color:#786d60!important}
+.series-controls-caption{color:#907765!important}
+.episode-selector>[data-view-episode]{
+ background:#eaded2!important;border-color:#c2a596!important;color:#687361!important;
+}
+.episode-selector>[data-view-episode].active,.episode-selector>[data-view-episode]:hover{
+ background:#78917c!important;color:#fff8ee!important;border-color:#657f6b!important;
+}
+.episode-details-toggle,.diary-read-more{background:#eadbd3!important;border-color:#bd9691!important;color:#795f5e!important}
+.diary-read-more:hover{background:#dce4d8!important}
+.diary-full-entry{background:rgba(190,155,148,.17)!important;border-color:#b78386!important;color:#586255!important}
+.diary-close-row{color:#657d6b!important}
+.diary-close-row button{color:#986f73!important}
+
+/* Matching materials throughout the archive. */
+.panel:not(#home){
+ background:
+  radial-gradient(ellipse at 8% 6%,rgba(174,128,121,.10),transparent 28%),
+  repeating-linear-gradient(0deg,rgba(105,84,66,.014) 0 1px,transparent 1px 5px),
+  linear-gradient(135deg,rgba(243,233,222,.98),rgba(231,219,207,.98))!important;
+ border-color:rgba(174,142,124,.58)!important;
+}
+.panel>h2,.card h3,.people-card h3,.story-card h3,.clue-card h3,.timeline-card h3,.document-card h3,.theory-card h3,.panel h3{color:#536b59!important}
+.card,.people-card,.story-card,.clue-card,.timeline-card,.document-card,.theory-card,.home-card{
+ background:
+  radial-gradient(ellipse at 90% 8%,rgba(181,137,137,.09),transparent 34%),
+  repeating-linear-gradient(0deg,rgba(105,84,66,.014) 0 1px,transparent 1px 5px),
+  linear-gradient(145deg,#f3e9de,#e9ddd1)!important;
+ border-color:#cfb9a7!important;border-top-color:#b88d82!important;
+}
+.card .tag,.tag{background:#eadbd4!important;color:#986f72!important;border-color:#cfb2a7!important}
+#reader-dossier,.dossier-card,.dossier-section,.dossier-notebook,.dossier-passport,.dossier-statistics,.dossier-collection,.dossier-masthead,.dossier-spread{
+ background:#eee2d7!important;border-color:#ccb3a3!important;
+}
+.reader-question-card,.poll-card,.poll-option,.clue-evidence-card{
+ background:#f0e5da!important;border-color:#cfb6a7!important;color:#4f594e!important;
+}
+.clue-evidence-card .clue-evidence-name{color:#536a59!important}
+.clue-evidence-card .clue-evidence-meta,.clue-evidence-card .clue-evidence-type,.clue-evidence-card .clue-evidence-open{color:#94756b!important}
+.clue-board-shell,.clue-board-surface,.location-map-visual,.location-map-surface,.wl-board{
+ background-color:#d9d9c9!important;
+}
+.wl-tools-panel,.wl-tools-bar,.wl-personal-tools,.wl-case-card,.wl-topic{
+ background:#eee2d7!important;border-color:#ccb3a3!important;color:#4f594e!important;
+}
+.wl-tools-panel h2,.wl-tools-panel h3,.wl-personal-tools h3,.wl-case-card h3,.wl-topic h3{color:#536b59!important}
+.wl-tools-bar button,.wl-tools-panel button,.wl-backup-actions button{
+ background:#eadbd4!important;color:#6f6259!important;border-color:#c5a59b!important;
+}
+.episode-modal-content{background:#f0e5da!important;border-color:#bd9c8d!important}
+#episode-title{color:#536b59!important}
+.episode-gate:before{background:#f0e5da!important;border-color:#bd9c8d!important}
+.episode-gate h2{color:#536b59!important}
+.archive-footer{color:#778273!important;border-color:#cbb6a5!important}
