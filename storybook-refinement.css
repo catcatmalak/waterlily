@@ -256,3 +256,91 @@ input,textarea,select{background:#f5ece2!important;color:#465247!important;borde
 
 /* No decorative seal over the diary entry; keep the page clear for reading. */
 .diary-entry-page:after{content:none!important;display:none!important}
+
+/* COVER REVISION — a quiet antique book, opened by turning its cover. */
+.archive-topline{display:none!important}
+.archive-frame{padding-top:clamp(10px,2vw,24px)!important}
+#home.panel{padding-top:0!important}
+.diary-cover{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ max-width:1080px!important;width:calc(100% - 32px)!important;min-height:min(720px,88vh)!important;
+ margin:clamp(10px,2vw,24px) auto 42px!important;padding:clamp(24px,5vw,58px)!important;
+ overflow:hidden!important;border:2px solid #9a7046!important;border-radius:5px!important;
+ background:
+  radial-gradient(ellipse at 18% 15%,rgba(255,235,194,.36),transparent 30%),
+  radial-gradient(ellipse at 84% 82%,rgba(93,52,30,.18),transparent 38%),
+  radial-gradient(ellipse at 50% 50%,rgba(244,220,181,.24),transparent 72%),
+  linear-gradient(135deg,#c5a078 0%,#b58b61 32%,#c9a77f 62%,#a97d55 100%)!important;
+ box-shadow:0 30px 70px rgba(0,0,0,.42),inset 0 0 0 7px rgba(238,211,164,.36),inset 0 0 0 9px rgba(105,68,40,.44),inset 0 0 70px rgba(77,47,28,.26)!important;
+ transform-origin:left center!important;transform-style:preserve-3d!important;backface-visibility:hidden!important;
+ transition:transform .68s cubic-bezier(.68,.02,.28,1),opacity .55s ease!important;
+ cursor:pointer!important;
+}
+.diary-cover:before{
+ content:""!important;position:absolute!important;inset:23px!important;z-index:0!important;pointer-events:none!important;
+ border:1px solid rgba(238,207,147,.82)!important;outline:1px solid rgba(99,64,37,.36)!important;outline-offset:5px!important;
+}
+.diary-cover:after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background:radial-gradient(ellipse at center,transparent 45%,rgba(67,42,25,.18) 100%)!important;opacity:1!important;
+}
+.cover-inner{
+ position:relative!important;z-index:1!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:clamp(24px,4vw,42px)!important;
+ width:100%!important;min-height:590px!important;text-align:center!important;
+}
+.cover-kicker{
+ margin:0!important;color:#684a2e!important;font:500 clamp(11px,1.3vw,15px)/1.4 'Cormorant Unicase','Cormorant Garamond',serif!important;
+ letter-spacing:.22em!important;text-shadow:0 1px 0 rgba(245,221,179,.45)!important;
+}
+.cover-title-wrap{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(12px,3vw,38px)!important;
+ width:100%!important;max-width:900px!important;margin:0 auto!important;
+}
+.cover-lily{
+ display:block!important;flex:0 0 auto!important;width:clamp(150px,22vw,255px)!important;height:auto!important;
+ object-fit:contain!important;filter:drop-shadow(0 13px 10px rgba(65,42,25,.28)) sepia(.08)!important;
+}
+.cover-title-wrap h1{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+ margin:0!important;padding:0!important;color:#f2d18a!important;
+ font:400 clamp(76px,10.5vw,142px)/.72 'Allura','Cormorant Garamond',cursive!important;
+ letter-spacing:.005em!important;text-align:left!important;
+ -webkit-text-stroke:.35px rgba(112,75,35,.68)!important;
+ text-shadow:0 1px 0 #fff0c8,0 2px 0 #a87537,0 3px 1px rgba(83,51,25,.72),0 7px 13px rgba(66,39,20,.28)!important;
+ filter:drop-shadow(0 1px 0 rgba(255,235,185,.35))!important;
+}
+.cover-title-wrap h1 span,.cover-title-wrap h1 em{display:block!important;font-style:normal!important;white-space:nowrap!important}
+.cover-title-wrap h1 em{margin-left:.32em!important;color:#f0cc7d!important}
+.diary-cover:focus-visible{outline:3px solid #f1d59c!important;outline-offset:5px!important}
+.diary-cover.is-opening{transform:perspective(1800px) rotateY(-104deg)!important;opacity:.12!important;pointer-events:none!important}
+.diary-cover[hidden]{display:none!important}
+.diary-index-page{min-height:930px!important}
+.diary-index-list{gap:2px!important;margin:12px 0 10px!important}
+.diary-index-list button{
+ grid-template-columns:58px minmax(0,1fr) 18px!important;min-height:62px!important;gap:10px!important;padding:4px 6px!important;
+}
+.diary-index-list .index-thumb{height:46px!important;border-width:4px!important}
+.page-index-title{margin:18px 0 12px!important}
+.page-index-title h2{font-family:'Cormorant Unicase','Cormorant Garamond',serif!important}
+.page-running-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.page-running-head .archive-search-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 30px!important;
+ width:30px!important;height:30px!important;padding:5px!important;border:1px solid rgba(150,112,75,.48)!important;
+ border-radius:50%!important;background:rgba(255,248,235,.35)!important;color:#80613e!important;cursor:pointer!important;
+}
+.page-running-head .archive-search-toggle svg{width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.6!important}
+@media(max-width:700px){
+ .diary-cover{width:calc(100% - 20px)!important;min-height:min(690px,84svh)!important;margin:10px auto 28px!important;padding:25px 20px!important}
+ .diary-cover:before{inset:13px!important;outline-offset:3px!important}
+ .cover-inner{min-height:0!important;gap:24px!important;padding:28px 0!important}
+ .cover-kicker{max-width:250px!important;font-size:11px!important;letter-spacing:.16em!important}
+ .cover-title-wrap{flex-direction:column!important;gap:3px!important}
+ .cover-lily{width:clamp(142px,43vw,205px)!important;max-height:230px!important}
+ .cover-title-wrap h1{align-items:center!important;font-size:clamp(72px,19vw,108px)!important;line-height:.7!important}
+ .cover-title-wrap h1 em{margin-left:.2em!important}
+ .diary-index-page{min-height:0!important}
+ .diary-index-list button{grid-template-columns:54px minmax(0,1fr) 17px!important;min-height:60px!important}
+ .diary-index-list .index-thumb{height:43px!important}
+}
+@media(prefers-reduced-motion:reduce){.diary-cover{transition:none!important}.diary-cover.is-opening{transform:none!important;opacity:0!important}}
