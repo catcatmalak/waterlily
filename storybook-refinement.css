@@ -250,3 +250,13 @@ input,textarea,select{background:#f5ece2!important;color:#465247!important;borde
  .page-index-title h2{font-size:36px!important}
  .episode-selector{gap:5px!important}
 }
+
+/* Keep the small wax seal on the outer corner of the right-hand page. */
+.diary-entry-page:after{
+ content:"✿"!important;position:absolute!important;z-index:2!important;right:27px!important;top:30px!important;
+ width:62px!important;height:62px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ border-radius:50%!important;color:#e7c4b4!important;font:29px Georgia,serif!important;
+ background:radial-gradient(circle at 35% 28%,rgba(255,235,219,.6),transparent 30%),radial-gradient(circle at 50% 50%,#9a565c 0 42%,#713e43 66%,#4e3032 72%,transparent 74%)!important;
+ border:1px solid rgba(126,72,69,.65)!important;box-shadow:0 5px 12px rgba(65,42,37,.28),inset 0 2px 5px rgba(255,224,210,.3)!important;transform:rotate(12deg)!important;
+}
+@media(max-width:700px){.diary-entry-page:after{width:42px!important;height:42px!important;right:13px!important;top:17px!important;font-size:20px!important}}
