@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350">
+<defs>
+ <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#71432e"/><stop offset=".23" stop-color="#895638"/><stop offset=".5" stop-color="#68402f"/><stop offset=".78" stop-color="#815036"/><stop offset="1" stop-color="#4f3026"/></linearGradient>
+ <radialGradient id="wear"><stop stop-color="#b17b50" stop-opacity=".5"/><stop offset=".55" stop-color="#a36d48" stop-opacity=".18"/><stop offset="1" stop-color="#2c1a14" stop-opacity=".58"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2d89a"/><stop offset=".25" stop-color="#c59a59"/><stop offset=".55" stop-color="#76502d"/><stop offset=".72" stop-color="#e0bd79"/><stop offset="1" stop-color="#5a3822"/></linearGradient>
+ <linearGradient id="emboss" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5aa72"/><stop offset=".32" stop-color="#865633"/><stop offset=".62" stop-color="#4b2d21"/><stop offset="1" stop-color="#c0925b"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+ <filter id="embossFlower" x="-35%" y="-35%" width="170%" height="170%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+  <feOffset in="blur" dx="3" dy="5" result="darkOffset"/>
+  <feComposite in="darkOffset" in2="SourceAlpha" operator="out" result="darkEdge"/>
+  <feOffset in="blur" dx="-2" dy="-3" result="lightOffset"/>
+  <feComposite in="lightOffset" in2="SourceAlpha" operator="out" result="lightEdge"/>
+  <feMerge><feMergeNode in="darkEdge"/><feMergeNode in="SourceGraphic"/><feMergeNode in="lightEdge"/></feMerge>
+ </filter>
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+ <g id="petal">
+  <path d="M0 0 C-35 -42 -43 -101 0 -151 C43 -101 35 -42 0 0Z" fill="url(#emboss)" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M0 -9 C-8 -52 -7 -99 0 -140" fill="none" stroke="#e0b77a" stroke-opacity=".52" stroke-width="2"/>
+ </g>
+ <g id="lily">
+  <g filter="url(#embossFlower)">
+   <use href="#petal" transform="rotate(0)"/>
+   <use href="#petal" transform="rotate(36)"/>
+   <use href="#petal" transform="rotate(72)"/>
+   <use href="#petal" transform="rotate(108)"/>
+   <use href="#petal" transform="rotate(144)"/>
+   <use href="#petal" transform="rotate(180)"/>
+   <use href="#petal" transform="rotate(216)"/>
+   <use href="#petal" transform="rotate(252)"/>
+   <use href="#petal" transform="rotate(288)"/>
+   <use href="#petal" transform="rotate(324)"/>
+   <path d="M-73 4 Q-127 46 -181 34 Q-131 1 -117 -53 Q-78 -33 -73 4Z" fill="url(#emboss)" stroke="url(#gold)" stroke-width="2"/>
+   <path d="M73 4 Q127 46 181 34 Q131 1 117 -53 Q78 -33 73 4Z" fill="url(#emboss)" stroke="url(#gold)" stroke-width="2"/>
+   <path d="M-73 4 Q-130 46 -181 34 M73 4 Q130 46 181 34" fill="none" stroke="#e2bb7d" stroke-opacity=".6" stroke-width="2"/>
+   <circle r="26" fill="url(#gold)" stroke="#5d3925" stroke-width="4"/>
+   <circle r="15" fill="#986a39" stroke="#e3bd7b" stroke-width="2"/>
+   <g stroke="#d7ae6e" stroke-width="4" stroke-linecap="round"><path d="M0 -17V-65 M-10 -14L-32 -54 M10 -14L32 -54 M-16 -5L-56 -27 M16 -5L56 -27"/></g>
+  </g>
+ </g>
+ <g id="corner" fill="none" stroke="url(#gold)" stroke-width="3">
+  <path d="M0 105V42 Q0 0 42 0H105 M10 88V49 Q10 10 49 10H88"/>
+  <path d="M22 75 Q46 74 51 49 Q57 30 77 25 Q67 50 86 57 Q63 57 57 83 Q49 66 22 75Z"/>
+  <path d="M4 35Q25 37 35 4 M28 0Q33 20 53 24"/>
+ </g>
+</defs>
+<rect width="900" height="1350" fill="url(#leather)"/>
+<rect width="900" height="1350" fill="url(#wear)"/>
+<rect width="900" height="1350" filter="url(#grain)" opacity=".75"/>
+<!-- worn leather grain, tiny flecks and scratches -->
+<g fill="#e0b98b" opacity=".17">
+ <circle cx="117" cy="176" r="2"/><circle cx="766" cy="208" r="3"/><circle cx="690" cy="345" r="1.8"/><circle cx="204" cy="423" r="2.2"/><circle cx="784" cy="622" r="2.5"/><circle cx="123" cy="764" r="2"/><circle cx="725" cy="904" r="2.4"/><circle cx="233" cy="1122" r="2"/><circle cx="657" cy="1190" r="2.5"/><circle cx="444" cy="129" r="1.7"/><circle cx="395" cy="998" r="2"/>
+</g>
+<g stroke="#2d1b14" stroke-opacity=".34" stroke-width="2" fill="none"><path d="M82 287l38 -12m-22 20l15 -4M730 470l28 -11m-14 19l21 -7M160 987l34 -10m-15 17l20 -6M671 1080l41 -13"/></g>
+<!-- pressed double border -->
+<rect x="34" y="34" width="832" height="1282" rx="8" fill="none" stroke="#2a1913" stroke-opacity=".75" stroke-width="15"/>
+<rect x="43" y="43" width="814" height="1264" rx="5" fill="none" stroke="url(#gold)" stroke-width="3"/>
+<rect x="55" y="55" width="790" height="1240" rx="3" fill="none" stroke="#2e1b14" stroke-opacity=".78" stroke-width="2"/>
+<rect x="63" y="63" width="774" height="1224" rx="2" fill="none" stroke="#d0a46c" stroke-opacity=".42" stroke-width="1"/>
+<use href="#corner" x="68" y="68"/><use href="#corner" transform="translate(832 68) scale(-1 1)"/><use href="#corner" transform="translate(68 1282) scale(1 -1)"/><use href="#corner" transform="translate(832 1282) scale(-1 -1)"/>
+<!-- pressed lily ornament, integrated into the leather -->
+<g transform="translate(450 440) scale(1.05)" opacity=".9"><use href="#lily"/></g>
+<path d="M260 575 Q450 620 640 575 M305 596 Q450 626 595 596" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".5"/>
+</svg>
