@@ -1155,19 +1155,31 @@ const title = document.getElementById("episode-title");
 const summary = document.getElementById("episode-summary");
 const description = document.getElementById("episode-full-description");
 const detailsButton = document.getElementById("episode-details-button");
-if (number) {number.textContent ="СЕРИЯ " + String(episode.number).padStart(2, "0");}
+const diaryNumber = document.getElementById("diary-current-number");
+const diaryTitle = document.getElementById("diary-current-title");
+const diaryHeading = document.getElementById("diary-current-heading");
+const diarySummary = document.getElementById("diary-current-summary");
+if (number) number.textContent = "СЕРИЯ " + String(episode.number).padStart(2, "0");
 if (title) title.textContent = episode.title;
 if (summary) summary.textContent = episode.summary;
-if (description) {description.textContent = episode.description;description.style.display = "none";}
-if (detailsButton) {detailsButton.textContent = "Читать полное описание";}}
+if (diaryNumber) diaryNumber.textContent = String(episode.number).padStart(2, "0");
+if (diaryTitle) diaryTitle.textContent = episode.title;
+if (diaryHeading) diaryHeading.textContent = episode.title;
+if (diarySummary) diarySummary.textContent = episode.summary;
+if (description) {description.textContent = episode.description;description.hidden = true;}
+if (detailsButton) {detailsButton.innerHTML = 'Читать запись полностью <span aria-hidden="true">⌄</span>';detailsButton.setAttribute("aria-expanded", "false");}}
 renderEpisodeDescription();
 // Кнопка полного описания серии
 const episodeDetailsButton = document.getElementById("episode-details-button");
 const episodeFullDescription = document.getElementById("episode-full-description");
 if (episodeDetailsButton && episodeFullDescription) {episodeDetailsButton.addEventListener("click", () => {
-const isHidden = getComputedStyle(episodeFullDescription).display === "none";episodeFullDescription.style.display = isHidden ? "block" : "none";episodeDetailsButton.textContent = isHidden
-? "Свернуть описание"
-: "Читать полное описание";});}
+const isHidden = episodeFullDescription.hidden;
+episodeFullDescription.hidden = !isHidden;
+episodeDetailsButton.setAttribute("aria-expanded", String(isHidden));
+episodeDetailsButton.innerHTML = isHidden
+? 'Свернуть запись <span aria-hidden="true">⌃</span>'
+: 'Читать запись полностью <span aria-hidden="true">⌄</span>';
+});}
 // Модальное окно описания серии
 const episodeDetailsToggle = document.getElementById("episode-details-toggle");
 const episodeDescription = document.getElementById("episode-description");
