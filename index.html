@@ -6,9 +6,7 @@
 <title>Водяная Лилия — личный дневник</title>
 <link rel="stylesheet" href="style.css?v=20261207headercircles5"><link rel="stylesheet" href="home-redesign.css?v=20261208storybook2"><link rel="stylesheet" href="storybook-refinement.css?v=20261208storybook3"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
-<body><div class="archive-frame"><header class="archive-topline"><b>Водяная Лилия</b><span>ЛИЧНЫЙ ДНЕВНИК · УИНДРОУЗ-БЕЙ</span><nav class="archive-quick-nav" aria-label="Быстрая навигация"><button type="button" data-tab="people">Персонажи</button><button type="button" data-tab="story">События</button><button type="button" data-tab="clues">Улики</button><button type="button" data-tab="questions">Теории</button><button type="button" data-tab="timeline">Хронология</button></nav><button class="archive-dossier-link" type="button" id="diary-index-link">Содержание дневника</button><button class="archive-dossier-link" type="button" data-tab="dossier">Личное досье</button><button class="archive-search-toggle" id="archive-search-toggle" type="button" aria-label="Открыть поиск" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><span>ИСТОРИЯ В ДЕТАЛЯХ</span></header>
-
-<section id="episode-gate" class="episode-gate" hidden>
+<body><div class="archive-frame"><section id="episode-gate" class="episode-gate" hidden>
 <div class="kicker">Водяная Лилия · дневник истории</div>
 <h2>На какой серии вы остановились?</h2>
 <p>Выберите последнюю серию, которую вы полностью прочитали. Дневник будет учитывать ваш выбор, чтобы не раскрывать события из будущих серий.</p>
@@ -49,22 +47,14 @@
 
 <main>
 <section id="home" class="panel active">
-  <section class="diary-cover" id="diary-cover" aria-label="Обложка дневника">
+  <section class="diary-cover" id="diary-cover" aria-label="Открыть дневник" role="button" tabindex="0">
     <div class="cover-inner">
-      <div class="cover-topline"><span>ЛИЧНЫЕ ЗАПИСИ</span><span>АРХИВ № 01</span></div>
-      <div class="cover-emblem" aria-hidden="true"><span class="emblem-ring"></span><span class="emblem-petal p1"></span><span class="emblem-petal p2"></span><span class="emblem-petal p3"></span><span class="emblem-petal p4"></span><span class="emblem-petal p5"></span><span class="emblem-center"></span></div>
+      <p class="cover-kicker">ЗАПИСИ, КОТОРЫЕ НЕ ДОЛЖНЫ БЫТЬ ЗАБЫТЫ</p>
       <div class="cover-title-wrap">
-        <p class="cover-kicker">ЗАПИСИ, КОТОРЫЕ НЕ ДОЛЖНЫ БЫТЬ ЗАБЫТЫ</p>
-        <h1>Водяная <em>Лилия</em></h1>
-        <p class="cover-subtitle">Дневник наблюдений, воспоминаний и найденных историй</p>
+        <img class="cover-lily" src="./assets/water-lily.svg" alt="" aria-hidden="true">
+        <h1><span>Водяная</span><em>Лилия</em></h1>
       </div>
-      <div class="cover-quote">«Некоторые истории не заканчиваются вместе с последней страницей».</div>
-      <button class="diary-open-button" id="diary-open-button" type="button">Открыть дневник <span aria-hidden="true">↗</span></button>
-      <div class="cover-bottomline"><span>WATER LILY</span><span>СОБРАНО ПО КРУПИЦАМ</span></div>
     </div>
-    <span class="cover-petal cover-petal-one" aria-hidden="true"></span>
-    <span class="cover-petal cover-petal-two" aria-hidden="true"></span>
-    <span class="cover-watermark" aria-hidden="true">✧</span>
   </section>
 
   <section class="diary-interior" id="diary-interior" hidden aria-label="Открытый дневник">
@@ -79,18 +69,23 @@
       </aside>
       <div class="diary-spread">
       <article class="diary-page diary-index-page">
-        <div class="page-running-head"><span>ЛИЧНЫЙ ДНЕВНИК</span><span>СОДЕРЖАНИЕ</span></div>
+        <div class="page-running-head"><span>СОДЕРЖАНИЕ ДНЕВНИКА</span><button class="archive-search-toggle" id="archive-search-toggle" type="button" aria-label="Поиск по дневнику" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div>
         <div class="page-index-title">
           <span class="handwritten-kicker">страницы этой истории</span>
           <h2>Содержание</h2>
           <p>Выбери, куда заглянуть. Некоторые страницы откроются только по мере чтения истории.</p>
         </div>
         <div class="diary-index-list">
-          <button type="button" data-tab="story"><span class="index-thumb index-thumb-photo">⌂</span><span class="index-copy"><strong>История</strong><small>События и воспоминания</small></span><i>→</i></button>
-          <button type="button" data-tab="people"><span class="index-thumb index-thumb-portrait">♧</span><span class="index-copy"><strong>Люди</strong><small>Лица, отношения, истории</small></span><i>→</i></button>
-          <button type="button" data-tab="archive"><span class="index-thumb index-thumb-letter">✉</span><span class="index-copy"><strong>Письма и документы</strong><small>То, что удалось сохранить</small></span><i>→</i></button>
-          <button type="button" data-tab="questions"><span class="index-thumb index-thumb-note">✎</span><span class="index-copy"><strong>Заметки и вопросы</strong><small>Мысли, догадки, теории</small></span><i>→</i></button>
-          <button type="button" data-tab="timeline"><span class="index-thumb index-thumb-place">⌖</span><span class="index-copy"><strong>Места и события</strong><small>Где и когда всё происходило</small></span><i>→</i></button>
+          <button type="button" data-tab="story"><span class="index-thumb index-thumb-photo">⌂</span><span class="index-copy"><strong>История дела</strong><small>События и воспоминания</small></span><i>→</i></button>
+          <button type="button" data-tab="people"><span class="index-thumb index-thumb-portrait">♧</span><span class="index-copy"><strong>Персонажи</strong><small>Лица, отношения, истории</small></span><i>→</i></button>
+          <button type="button" data-tab="clues"><span class="index-thumb index-thumb-letter">✧</span><span class="index-copy"><strong>Улики</strong><small>Предметы и детали расследования</small></span><i>→</i></button>
+          <button type="button" data-tab="clue-map"><span class="index-thumb index-thumb-note">⌘</span><span class="index-copy"><strong>Связи улик</strong><small>Как находки связаны между собой</small></span><i>→</i></button>
+          <button type="button" data-tab="timeline"><span class="index-thumb index-thumb-place">⌖</span><span class="index-copy"><strong>Хронология</strong><small>Где и когда всё происходило</small></span><i>→</i></button>
+          <button type="button" data-tab="locations-map"><span class="index-thumb index-thumb-place">⌂</span><span class="index-copy"><strong>Места истории</strong><small>Уиндроуз-Бей и поместье</small></span><i>→</i></button>
+          <button type="button" data-tab="questions"><span class="index-thumb index-thumb-note">✎</span><span class="index-copy"><strong>Теории и вопросы</strong><small>Мысли, догадки и версии</small></span><i>→</i></button>
+          <button type="button" data-tab="archive"><span class="index-thumb index-thumb-letter">✉</span><span class="index-copy"><strong>Архив документов</strong><small>Письма, записи и материалы</small></span><i>→</i></button>
+          <button type="button" data-tab="reader-questions"><span class="index-thumb index-thumb-note">?</span><span class="index-copy"><strong>Вопросы читателям</strong><small>Обсуждения и мнения</small></span><i>→</i></button>
+          <button type="button" data-tab="dossier"><span class="index-thumb index-thumb-portrait">✎</span><span class="index-copy"><strong>Личные заметки</strong><small>То, что хочется сохранить</small></span><i>→</i></button>
         </div>
         
         <div class="page-margin-note">Не торопись. Иногда важное прячется между строк.</div>
@@ -234,10 +229,29 @@
   const interior = document.getElementById('diary-interior');
   const open = document.getElementById('diary-open-button');
   const close = document.getElementById('diary-close-button');
-  const openDiary = () => { if (!cover || !interior) return; cover.hidden = true; interior.hidden = false; document.getElementById('home')?.classList.add('diary-is-open'); window.scrollTo({top:0,behavior:'smooth'}); };
-  const closeDiary = () => { if (!cover || !interior) return; interior.hidden = true; cover.hidden = false; document.getElementById('home')?.classList.remove('diary-is-open'); window.scrollTo({top:0,behavior:'smooth'}); };
-  open?.addEventListener('click', openDiary);
-  document.getElementById('diary-index-link')?.addEventListener('click', () => { if (typeof showPanel === 'function') showPanel('home'); openDiary(); });
+  const openDiary = () => {
+    if (!cover || !interior || cover.classList.contains('is-opening')) return;
+    cover.classList.add('is-opening');
+    window.setTimeout(() => {
+      cover.hidden = true;
+      cover.classList.remove('is-opening');
+      interior.hidden = false;
+      document.getElementById('home')?.classList.add('diary-is-open');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }, 680);
+  };
+  const closeDiary = () => {
+    if (!cover || !interior) return;
+    interior.hidden = true;
+    cover.hidden = false;
+    cover.classList.remove('is-opening');
+    document.getElementById('home')?.classList.remove('diary-is-open');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  cover?.addEventListener('click', openDiary);
+  cover?.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDiary(); }
+  });
   close?.addEventListener('click', closeDiary);
   const syncEntry = () => {
     const active = document.querySelector('[data-view-episode].active');
