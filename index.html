@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Водяная Лилия — личный дневник</title>
-<link rel="stylesheet" href="style.css?v=20261207headercircles5"><link rel="stylesheet" href="home-redesign.css?v=20261208storybook2"><link rel="stylesheet" href="storybook-refinement.css?v=20261208storybook3"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Cormorant+Unicase:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261207headercircles5"><link rel="stylesheet" href="home-redesign.css?v=20261208storybook2"><link rel="stylesheet" href="storybook-refinement.css?v=20261208cover4"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Cormorant+Unicase:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body><div class="archive-frame"><section id="episode-gate" class="episode-gate" hidden>
 <div class="kicker">Водяная Лилия · дневник истории</div>
@@ -227,7 +227,6 @@
 (() => {
   const cover = document.getElementById('diary-cover');
   const interior = document.getElementById('diary-interior');
-  const open = document.getElementById('diary-open-button');
   const close = document.getElementById('diary-close-button');
   const openDiary = () => {
     if (!cover || !interior || cover.classList.contains('is-opening')) return;
@@ -264,7 +263,16 @@
 })();
 </script>
 <script>
-document.querySelectorAll('.diary-index-list [data-tab], .archive-quick-nav [data-tab], .archive-dossier-link[data-tab]').forEach(button => {
+document.querySelectorAll('.panel:not(#home)').forEach(panel => {
+  if (panel.querySelector(':scope > .panel-back-to-diary')) return;
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'panel-back-to-diary';
+  back.dataset.tab = 'home';
+  back.textContent = '← Содержание дневника';
+  panel.insertBefore(back, panel.firstChild);
+});
+document.querySelectorAll('.diary-index-list [data-tab], .panel-back-to-diary[data-tab]').forEach(button => {
   button.addEventListener('click', () => {
     if (typeof showPanel === 'function') showPanel(button.dataset.tab);
     document.querySelectorAll('.main-nav button').forEach(item => item.classList.toggle('active', item.dataset.tab === button.dataset.tab));
