@@ -344,3 +344,10 @@ input,textarea,select{background:#f5ece2!important;color:#465247!important;borde
  .diary-index-list .index-thumb{height:43px!important}
 }
 @media(prefers-reduced-motion:reduce){.diary-cover{transition:none!important}.diary-cover.is-opening{transform:none!important;opacity:0!important}}
+
+.panel-back-to-diary{
+ display:inline-flex!important;align-items:center!important;gap:8px!important;margin:0 0 18px!important;padding:8px 13px!important;
+ border:1px solid rgba(173,139,104,.48)!important;border-radius:2px!important;background:rgba(236,221,202,.13)!important;
+ color:#d9c4a4!important;font:italic 16px 'Cormorant Garamond',serif!important;cursor:pointer!important;
+}
+.panel-back-to-diary:hover{background:rgba(236,221,202,.22)!important}
