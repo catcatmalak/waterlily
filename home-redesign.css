@@ -596,3 +596,41 @@ body:before{
  .diary-index-list button{min-height:64px}
  .diary-photo img{max-height:250px;object-fit:cover}
 }
+
+
+/* Finishing ornaments: wax seal, lily sketches and reflective water glints. */
+.archive-topline>b{
+ font-family:'Cormorant Garamond','URW Chancery L',cursive!important;
+ font-size:42px!important;font-weight:500!important;letter-spacing:0!important;
+ color:#e4cabb!important;text-shadow:0 2px 12px rgba(0,0,0,.32);
+}
+.diary-interior{position:relative}
+.diary-interior:before,.diary-interior:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;width:130px;height:130px;opacity:.5;
+ background:radial-gradient(ellipse at 50% 50%,rgba(191,146,148,.22),transparent 62%);
+}
+.diary-interior:before{left:-36px;top:8%;transform:rotate(-25deg)}
+.diary-interior:after{right:-24px;bottom:10%;background:radial-gradient(ellipse at 50% 50%,rgba(159,180,146,.22),transparent 64%)}
+.diary-sidebar,.diary-spread,.diary-close-row{position:relative;z-index:1}
+.diary-entry-page{isolation:isolate}
+.diary-entry-page:after{
+ content:"✿";position:absolute;z-index:2;right:27px;top:30px;width:62px;height:62px;
+ display:flex;align-items:center;justify-content:center;border-radius:50%;
+ color:#e7c4b4;font:29px Georgia,serif;
+ background:radial-gradient(circle at 35% 28%,rgba(255,235,219,.6),transparent 30%),radial-gradient(circle at 50% 50%,#9a565c 0 42%,#713e43 66%,#4e3032 72%,transparent 74%);
+ border:1px solid rgba(126,72,69,.65);
+ box-shadow:0 5px 12px rgba(65,42,37,.28),inset 0 2px 5px rgba(255,224,210,.3);
+ transform:rotate(12deg);
+}
+.diary-index-page .page-index-title:after{
+ content:"❧";display:block;margin:3px auto 0;text-align:center;
+ color:#9b7772;font:30px 'Cormorant Garamond',serif;letter-spacing:.18em;
+}
+.diary-photo{position:relative}
+.diary-photo:after{content:"";position:absolute;inset:5px;border:1px solid rgba(167,134,105,.34);pointer-events:none}
+.diary-index-list button:nth-child(odd) .index-thumb{transform:rotate(-2.5deg)}
+.diary-index-list button:nth-child(even) .index-thumb{transform:rotate(2deg)}
+@media(max-width:700px){
+ .diary-entry-page:after{width:44px;height:44px;right:14px;top:18px;font-size:21px}
+ .archive-topline>b{font-size:35px!important}
+}
