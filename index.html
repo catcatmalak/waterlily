@@ -225,20 +225,13 @@
   document.getElementById('diary-index-link')?.addEventListener('click', () => { if (typeof showPanel === 'function') showPanel('home'); openDiary(); });
   close?.addEventListener('click', closeDiary);
   const syncEntry = () => {
-    const n = document.getElementById('episode-number')?.textContent?.slice(-2) || '01';
-    const title = document.getElementById('episode-title')?.textContent || 'Первая запись';
-    const summary = document.getElementById('episode-summary')?.textContent || '';
+    const active = document.querySelector('[data-view-episode].active');
+    const n = active?.dataset.viewEpisode || '01';
     const numberNode = document.getElementById('diary-current-number');
-    const titleNode = document.getElementById('diary-current-title');
-    const headingNode = document.getElementById('diary-current-heading');
-    const summaryNode = document.getElementById('diary-current-summary');
-    if (numberNode) numberNode.textContent = n.padStart(2,'0');
-    if (titleNode) titleNode.textContent = title;
-    if (headingNode) headingNode.textContent = title;
-    if (summaryNode && summary) summaryNode.textContent = summary;
+    if (numberNode) numberNode.textContent = String(n).padStart(2,'0');
   };
   document.querySelectorAll('[data-view-episode]').forEach(button => button.addEventListener('click', () => window.setTimeout(syncEntry, 0)));
-  syncEntry();
+
 })();
 </script>
 </body>
