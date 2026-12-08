@@ -237,7 +237,7 @@
   open?.addEventListener('click', openDiary);
   close?.addEventListener('click', closeDiary);
   const syncEntry = () => {
-    const n = document.getElementById('episode-number')?.textContent?.match(/\\d+/)?.[0] || '01';
+    const n = document.getElementById('episode-number')?.textContent?.slice(-2) || '01';
     const title = document.getElementById('episode-title')?.textContent || 'Первая запись';
     const summary = document.getElementById('episode-summary')?.textContent || '';
     const numberNode = document.getElementById('diary-current-number');
