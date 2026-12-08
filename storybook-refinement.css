@@ -351,3 +351,62 @@ input,textarea,select{background:#f5ece2!important;color:#465247!important;borde
  color:#d9c4a4!important;font:italic 16px 'Cormorant Garamond',serif!important;cursor:pointer!important;
 }
 .panel-back-to-diary:hover{background:rgba(236,221,202,.22)!important}
+
+/* TACTILE BOOK COVER: aged leather, pressed lily, hot-foil lettering. */
+.diary-cover{
+ display:block!important;position:relative!important;
+ width:min( min(88vw, 560px), calc(100% - 28px) )!important;
+ max-width:560px!important;min-height:0!important;aspect-ratio:2 / 3!important;
+ height:auto!important;margin:clamp(12px,3vh,28px) auto 46px!important;padding:0!important;
+ border:0!important;border-radius:8px 12px 12px 8px!important;
+ background:#68412f url("./assets/antique-diary-cover.svg") center/100% 100% no-repeat!important;
+ box-shadow:0 34px 65px rgba(0,0,0,.52),-9px 0 15px rgba(0,0,0,.24),inset 7px 0 12px rgba(255,218,162,.12)!important;
+ overflow:hidden!important;
+}
+.diary-cover:before,.diary-cover:after{content:none!important;display:none!important}
+.diary-cover:focus-visible{outline:2px solid #e6c58a!important;outline-offset:7px!important}
+.cover-inner{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:auto!important;min-height:0!important;height:100%!important;padding:0!important;margin:0!important;
+}
+.cover-title-wrap{
+ position:absolute!important;top:56%!important;left:8%!important;width:84%!important;max-width:none!important;
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ margin:0!important;gap:0!important;
+}
+.cover-title-wrap h1{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;margin:0!important;padding:0!important;
+ font-family:'Allura','Cormorant Garamond',cursive!important;
+ font-size:clamp(65px,8.5vw,98px)!important;line-height:.77!important;font-weight:400!important;
+ letter-spacing:.015em!important;text-align:center!important;
+ color:#d5b16d!important;
+ background:linear-gradient(180deg,#f8e4ae 0%,#d4ad69 24%,#f2d89a 42%,#9c713e 57%,#e6c47f 76%,#8c5c32 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+ -webkit-text-stroke:.35px rgba(66,39,22,.72)!important;
+ text-shadow:0 1px 0 rgba(255,231,173,.34),0 2px 1px rgba(43,24,14,.9),0 4px 2px rgba(36,20,13,.75),0 8px 12px rgba(30,17,11,.42)!important;
+ filter:drop-shadow(0 1px 0 rgba(246,215,151,.32))!important;
+}
+.cover-title-wrap h1 span,.cover-title-wrap h1 em{display:block!important;font-style:normal!important;white-space:nowrap!important}
+.cover-title-wrap h1 em{margin:.12em 0 0 .22em!important}
+.cover-kicker{
+ position:absolute!important;left:14%!important;right:14%!important;bottom:10.2%!important;
+ max-width:none!important;margin:0!important;text-align:center!important;
+ color:#d4b37b!important;font-family:'Cormorant Unicase','Cormorant Garamond',serif!important;
+ font-size:clamp(10px,1.05vw,13px)!important;line-height:1.55!important;letter-spacing:.18em!important;
+ text-shadow:0 1px 0 #2c1a13,0 -1px 0 rgba(255,220,157,.28),0 3px 4px rgba(0,0,0,.75)!important;
+}
+@media(max-width:700px){
+ .diary-cover{
+  width:min(88vw,470px)!important;max-width:470px!important;min-height:0!important;
+  height:auto!important;aspect-ratio:2 / 3!important;margin:10px auto 30px!important;
+  border-radius:7px 10px 10px 7px!important;
+ }
+ .cover-title-wrap{top:56%!important;left:7%!important;width:86%!important}
+ .cover-title-wrap h1{font-size:clamp(66px,15vw,91px)!important;line-height:.78!important}
+ .cover-kicker{bottom:10%!important;left:12%!important;right:12%!important;font-size:10px!important;letter-spacing:.13em!important}
+}
+@media(max-width:370px){
+ .cover-title-wrap h1{font-size:62px!important}
+ .cover-kicker{font-size:9px!important;letter-spacing:.1em!important}
+}
