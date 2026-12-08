@@ -202,3 +202,30 @@ button:focus-visible,a:focus-visible{outline:2px solid #a57578!important;outline
  .panel>h2{font-size:42px!important}
  .grid{grid-template-columns:1fr!important}
 }
+
+
+/* Dynamically added archive tools use the same paper-and-ink palette. */
+.wl-tools-panel,.wl-tools-bar,.wl-personal-tools,.wl-case-card,.wl-topic,.wl-board{
+ background:#f1e8d8!important;background-image:none!important;color:#4b5a51!important;border-color:#cbbb9d!important;
+}
+.wl-tools-panel h2,.wl-tools-panel h3,.wl-personal-tools h3,.wl-case-card h3,.wl-topic h3{color:#52695f!important}
+.wl-tools-panel p,.wl-tools-panel li,.wl-personal-tools>p,.wl-case-card>p,.wl-topic p,.wl-help{color:#687166!important}
+.wl-case-card{box-shadow:0 8px 20px rgba(69,60,44,.10)!important}
+.wl-case-card-head,.wl-personal-kicker,.wl-case-count{color:#927750!important}
+.wl-case-count{border-color:#cbbb9d!important}
+.wl-case-link{color:#52695f!important;border-color:#cbbb9d!important}
+.wl-case-link span{color:#a57578!important}
+.wl-personal-tools textarea,.wl-tools-panel textarea,.wl-tools-panel input,.wl-tools-panel select,.wl-tools-bar input,.wl-tools-bar select{
+ background:#fffaf0!important;color:#48564f!important;border:1px solid #c8b794!important;
+}
+.wl-tools-bar button,.wl-tools-panel button,.wl-backup-actions button{
+ background:#e8ddc8!important;color:#52675e!important;border:1px solid #bda77e!important;
+}
+.wl-tools-bar button:hover,.wl-tools-panel button:hover,.wl-backup-actions button:hover{background:#dce7df!important}
+.wl-topic{border:1px solid #d0c0a3!important;box-shadow:0 6px 16px rgba(69,60,44,.08)!important}
+.wl-board{background-color:#e7e0d1!important;background-image:linear-gradient(#ad9c7d22 1px,transparent 1px),linear-gradient(90deg,#ad9c7d22 1px,transparent 1px)!important}
+.wl-board .wl-node{background:#f8f1e5!important;color:#4b584e!important;border-color:#c8b48c!important}
+.wl-board .wl-node strong,.wl-board .wl-node p,.wl-board .wl-node small{color:#4b584e!important}
+.wl-board .wl-node .wl-remove,.wl-board .wl-node .wl-open{background:#e8ddc8!important;color:#52675e!important;border:1px solid #bda77e!important}
+.wl-rel{border-color:#cbbb9d!important;color:#687166!important}
+.wl-link{color:#9a6e71!important;border-color:#b8958a!important}
