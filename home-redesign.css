@@ -411,3 +411,188 @@ body:before{
 .episode-gate:before{background:#f0e5da!important;border-color:#bd9c8d!important}
 .episode-gate h2{color:#536b59!important}
 .archive-footer{color:#778273!important;border-color:#cbb6a5!important}
+
+
+/* STORYBOOK COMPOSITION — visual direction based on the approved mockup */
+html,body{min-height:100%;background:#172a27!important}
+body{
+ background:
+  radial-gradient(ellipse at 50% 112%,rgba(107,139,112,.38),transparent 43%),
+  radial-gradient(ellipse at 3% 12%,rgba(179,127,133,.25),transparent 32%),
+  radial-gradient(ellipse at 96% 28%,rgba(179,127,133,.18),transparent 30%),
+  repeating-linear-gradient(165deg,rgba(230,220,195,.025) 0 1px,transparent 1px 5px),
+  linear-gradient(145deg,#172421 0%,#263c35 48%,#172b27 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before{
+ opacity:.45!important;
+ background:
+  radial-gradient(ellipse at 20% 30%,rgba(215,178,171,.13),transparent 26%),
+  radial-gradient(ellipse at 80% 75%,rgba(111,145,116,.15),transparent 32%),
+  repeating-linear-gradient(12deg,transparent 0 8px,rgba(228,211,183,.025) 9px,transparent 10px)!important;
+}
+.archive-frame{max-width:1600px!important;padding:0 clamp(12px,2.4vw,36px) 40px!important}
+.archive-topline{
+ min-height:84px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;
+ padding:13px clamp(8px,2vw,28px)!important;background:linear-gradient(180deg,rgba(20,32,29,.92),rgba(24,39,34,.76))!important;
+ border:0!important;border-bottom:1px solid rgba(202,167,133,.42)!important;color:#d9c6b7!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.18)!important;backdrop-filter:blur(14px)!important;
+}
+.archive-topline>b{font:italic 36px/1 'Cormorant Garamond',Georgia,serif!important;letter-spacing:.015em!important;color:#e3c9b8!important;text-transform:none!important;white-space:nowrap}
+.archive-topline>span:first-of-type{display:none!important}
+.archive-topline>span:last-of-type{display:none!important}
+.archive-quick-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.8vw,26px);flex:1}
+.archive-quick-nav button{padding:7px 0!important;border:0!important;border-bottom:1px solid transparent!important;background:none!important;color:#d3bcae!important;font:15px 'Cormorant Garamond',Georgia,serif!important;letter-spacing:.02em;cursor:pointer}
+.archive-quick-nav button:hover{color:#e8c1c0!important;border-bottom-color:#b9898c!important}
+.archive-dossier-link,.archive-search-toggle{background:rgba(222,198,181,.08)!important;border:1px solid rgba(203,165,143,.55)!important;color:#e4cbb9!important}
+.archive-dossier-link{font:12px 'Cormorant Garamond',Georgia,serif!important;letter-spacing:.03em}
+.archive-search-toggle svg{stroke:#e4cbb9!important}
+
+/* Main diary sits on a dark, reflective water surface. */
+#home.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:20px 0 0!important}
+.diary-cover{
+ max-width:1100px!important;min-height:650px!important;margin:35px auto 55px!important;
+ background:
+  radial-gradient(ellipse at 18% 16%,rgba(255,255,255,.6),transparent 30%),
+  radial-gradient(ellipse at 88% 85%,rgba(141,98,94,.20),transparent 35%),
+  repeating-linear-gradient(8deg,rgba(100,70,58,.04) 0 1px,transparent 1px 5px),
+  linear-gradient(135deg,#d9c1b9,#efe1d6 52%,#d1c1b3)!important;
+ border:1px solid #bd987f!important;border-radius:4px!important;
+ box-shadow:0 32px 85px #050d0bcc,inset 0 0 0 9px rgba(255,248,235,.28),inset 0 0 55px rgba(112,74,63,.18)!important;
+}
+.diary-cover:after{content:"";position:absolute;inset:18px;border:1px solid rgba(155,118,86,.65);pointer-events:none}
+.cover-title-wrap h1{font-size:clamp(58px,8vw,106px)!important;font-style:italic!important;color:#3d5a4b!important}
+.cover-title-wrap h1 em{color:#a76f7a!important}
+.cover-emblem{filter:drop-shadow(0 5px 8px #785a4c55)}
+.diary-open-button{border-radius:2px!important;letter-spacing:.08em!important}
+
+/* Open book with separate navigation rail, index and episode page. */
+.diary-interior{max-width:1450px!important;margin:10px auto 0!important;padding:12px 0 28px!important}
+.diary-layout{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:stretch;gap:16px;position:relative}
+.diary-sidebar{
+ align-self:center;position:relative;z-index:3;padding:18px 10px 24px;
+ background:
+  radial-gradient(ellipse at 10% 5%,rgba(255,255,255,.5),transparent 32%),
+  repeating-linear-gradient(0deg,rgba(112,76,57,.04) 0 1px,transparent 1px 5px),
+  linear-gradient(145deg,#e7d4c7,#d7bdb4 100%);
+ border:1px solid #b88e7e;border-radius:3px 0 0 3px;
+ box-shadow:0 15px 32px #07110e88,inset 0 0 22px #a37a6422;
+}
+.sidebar-flower{text-align:center;font-size:37px;color:#a9777d;text-shadow:0 2px 2px #fff7;margin:0 0 5px}
+.sidebar-caption{text-align:center;font:9px 'DM Mono',monospace;letter-spacing:.16em;color:#8b6c60;margin:0 0 13px}
+.diary-sidebar .main-nav{position:static!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.diary-sidebar .main-nav button{
+ position:relative;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px;
+ width:100%;min-height:43px;padding:8px 8px!important;text-align:left!important;white-space:normal!important;
+ border:1px solid rgba(153,113,99,.28)!important;border-left:3px solid transparent!important;border-radius:2px!important;
+ background:rgba(246,231,218,.43)!important;color:#66574f!important;
+ font:italic 16px 'Cormorant Garamond',Georgia,serif!important;letter-spacing:0!important;
+}
+.diary-sidebar .main-nav button:before{content:"✧";font-size:15px;color:#9e7475;flex:0 0 16px}
+.diary-sidebar .main-nav button:nth-child(2):before{content:"♧"}
+.diary-sidebar .main-nav button:nth-child(3):before{content:"⌂"}
+.diary-sidebar .main-nav button:nth-child(4):before{content:"✥"}
+.diary-sidebar .main-nav button:nth-child(5):before{content:"⌁"}
+.diary-sidebar .main-nav button:nth-child(6):before{content:"❧"}
+.diary-sidebar .main-nav button:nth-child(7):before{content:"✉"}
+.diary-sidebar .main-nav button:nth-child(8):before{content:"✎"}
+.diary-sidebar .main-nav button.active,.diary-sidebar .main-nav button:hover{
+ background:rgba(255,244,232,.88)!important;border-color:#b98b87!important;border-left-color:#9c6b73!important;color:#795b5a!important;
+}
+.sidebar-bottom-note{margin:18px 5px 0;padding-top:12px;border-top:1px solid #b89583;text-align:center;color:#8e6e66;font:italic 15px/1.3 'Cormorant Garamond',Georgia,serif}
+.diary-spread{
+ position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;
+ max-width:none!important;margin:0!important;padding:0!important;
+ filter:drop-shadow(0 22px 30px rgba(0,0,0,.35));
+}
+.diary-spread:before{
+ content:"";position:absolute;z-index:5;pointer-events:none;top:0;bottom:0;left:50%;width:42px;transform:translateX(-50%);
+ background:linear-gradient(90deg,rgba(91,62,49,.16),rgba(255,249,235,.48) 45%,rgba(83,57,46,.18));
+ mix-blend-mode:multiply;
+}
+.diary-page{
+ min-width:0!important;position:relative!important;overflow:hidden!important;padding:clamp(22px,3vw,42px)!important;
+ border:1px solid #b89a84!important;border-radius:3px 0 0 3px!important;
+ background:
+  radial-gradient(ellipse at 5% 9%,rgba(158,109,91,.18),transparent 27%),
+  radial-gradient(ellipse at 95% 88%,rgba(160,115,111,.13),transparent 28%),
+  repeating-linear-gradient(0deg,rgba(111,82,61,.045) 0 1px,transparent 1px 5px),
+  repeating-linear-gradient(91deg,rgba(255,255,255,.16) 0 1px,transparent 1px 8px),
+  linear-gradient(112deg,#e9d8c9,#f0e2d5 46%,#e6d3c4)!important;
+ box-shadow:inset 0 0 42px rgba(100,67,49,.14),inset 0 0 0 7px rgba(255,249,238,.20)!important;
+}
+.diary-index-page{border-radius:3px 0 0 3px!important}
+.diary-entry-page{border-radius:0 3px 3px 0!important;background:
+ radial-gradient(ellipse at 95% 7%,rgba(166,112,118,.18),transparent 26%),
+ repeating-linear-gradient(0deg,rgba(111,82,61,.04) 0 1px,transparent 1px 5px),
+ linear-gradient(270deg,#ead9ca,#f0e2d5 48%,#e6d3c4)!important}
+.diary-page:before{content:"";position:absolute;inset:12px;border:1px solid rgba(160,123,94,.36);pointer-events:none}
+.page-running-head{position:relative;border-bottom:1px solid rgba(157,117,91,.42)!important;color:#95766a!important;font:9px 'DM Mono',monospace!important;letter-spacing:.14em!important}
+.page-index-title h2,.entry-heading h2{font:italic clamp(34px,4vw,52px)/1.05 'Cormorant Garamond',Georgia,serif!important;color:#3f5b4b!important}
+.handwritten-kicker,.series-scribble{color:#a56f79!important;font:italic 18px 'Cormorant Garamond',Georgia,serif!important}
+.page-index-title p{color:#75675d!important;font:15px/1.55 'Cormorant Garamond',Georgia,serif!important}
+.diary-index-list{display:flex;flex-direction:column;gap:5px;margin:17px 0 12px}
+.diary-index-list button{
+ display:grid;grid-template-columns:78px minmax(0,1fr) 22px;align-items:center;gap:12px;
+ width:100%;min-height:75px;padding:7px 8px;border:0;border-bottom:1px solid rgba(150,115,91,.35);
+ background:transparent!important;color:#5a574d;text-align:left;cursor:pointer;
+}
+.diary-index-list button:hover{background:rgba(180,137,135,.13)!important}
+.index-thumb{
+ display:flex;align-items:center;justify-content:center;height:60px;border:5px solid #f4e8d9;
+ background:linear-gradient(145deg,#7a8777,#b88d87);box-shadow:0 3px 8px #5d443c55;transform:rotate(-2deg);
+ color:#f8eadd;font-size:27px;
+}
+.index-thumb-portrait{background:linear-gradient(145deg,#5b5c53,#a88c83)}
+.index-thumb-letter{background:linear-gradient(145deg,#d8c2ad,#9d7672)}
+.index-thumb-note{background:linear-gradient(145deg,#c5ad8f,#7c8873)}
+.index-thumb-place{background:linear-gradient(145deg,#4f6b5c,#a78b80)}
+.index-copy{display:flex;flex-direction:column;gap:2px}
+.index-copy strong{font:italic 23px/1.05 'Cormorant Garamond',Georgia,serif;color:#4b5e4d}
+.index-copy small{font:12px 'Cormorant Garamond',Georgia,serif;color:#786d61}
+.diary-index-list i{font:22px 'Cormorant Garamond',serif;color:#9d7475}
+.diary-photo{padding:9px!important;background:#f4e8d9!important;border:1px solid #c1a58f!important;box-shadow:0 8px 20px #5b453b38!important;transform:rotate(-1deg)}
+.diary-photo img{filter:sepia(.25) saturate(.72) contrast(.96)!important}
+.diary-photo figcaption{font:italic 13px 'Cormorant Garamond',serif!important;color:#8b6c60!important}
+.entry-series-mark strong{color:#3f5b4b!important;font:italic 36px 'Cormorant Garamond',serif!important}
+.series-title{color:#866b62!important;border-color:#c3a28f!important}
+.diary-entry-summary{font:18px/1.55 'Cormorant Garamond',Georgia,serif!important;color:#5d5d52!important}
+.handwritten-note{background:rgba(184,137,137,.16)!important;border:1px solid rgba(177,130,130,.45)!important;transform:rotate(1deg);box-shadow:0 4px 12px #634b4122}
+.handwritten-note p{font:italic 17px/1.35 'Cormorant Garamond',serif!important;color:#715d59!important}
+.diary-read-more{background:#e8d5c9!important;border:1px solid #b38c7d!important;color:#725d54!important}
+.episode-selector>[data-view-episode]{background:#e9d9cc!important;border-color:#b99a86!important;color:#61705d!important}
+.episode-selector>[data-view-episode].active,.episode-selector>[data-view-episode]:hover{background:#637d69!important;color:#fff4e8!important;border-color:#536c5a!important}
+.diary-close-row{display:flex;justify-content:space-between;align-items:center;padding:15px 5px;color:#d4bdad!important;border-top:1px solid rgba(200,165,141,.35)}
+.diary-close-row button{color:#e3c1b6!important;border-color:#a87f79!important}
+.page-margin-note{background:rgba(176,132,131,.13)!important;border-left-color:#aa7a7b!important;color:#866d63!important}
+.page-number{color:#9e8170!important}
+@media(max-width:980px){
+ .archive-topline{flex-wrap:wrap;justify-content:center!important}
+ .archive-topline>b{width:100%;text-align:center}
+ .archive-quick-nav{order:3;flex-basis:100%;flex-wrap:wrap}
+ .diary-layout{grid-template-columns:150px minmax(0,1fr);gap:8px}
+ .diary-sidebar{padding:12px 7px}
+ .diary-sidebar .main-nav button{font-size:14px!important}
+ .diary-page{padding:22px 18px!important}
+ .diary-index-list button{grid-template-columns:58px minmax(0,1fr) 18px;gap:8px}
+ .index-thumb{height:52px}
+ .index-copy strong{font-size:19px}
+}
+@media(max-width:700px){
+ .archive-frame{padding:0 8px 25px!important}
+ .archive-topline{min-height:0!important;padding:12px 8px!important}
+ .archive-topline>b{font-size:30px!important}
+ .archive-quick-nav{gap:9px 16px}
+ .archive-quick-nav button{font-size:13px!important}
+ .diary-layout{display:flex;flex-direction:column;gap:10px}
+ .diary-sidebar{align-self:stretch;border-radius:3px;padding:8px}
+ .sidebar-flower,.sidebar-bottom-note{display:none}
+ .diary-sidebar .main-nav{flex-direction:row!important;overflow-x:auto!important;gap:5px!important}
+ .diary-sidebar .main-nav button{flex:0 0 auto!important;width:auto!important;min-height:36px;font-size:13px!important;padding:6px 9px!important}
+ .diary-spread{grid-template-columns:1fr!important}
+ .diary-spread:before{display:none}
+ .diary-index-page,.diary-entry-page{border-radius:3px!important}
+ .diary-page{padding:22px 18px!important}
+ .diary-index-list button{min-height:64px}
+ .diary-photo img{max-height:250px;object-fit:cover}
+}
