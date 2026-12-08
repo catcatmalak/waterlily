@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+<title id="title">Белая водяная лилия</title><desc id="desc">Раскрытый цветок водяной лилии с нежными кремовыми лепестками и золотистой сердцевиной</desc>
+<defs>
+ <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9ed"/><stop offset=".48" stop-color="#f0dfc9"/><stop offset="1" stop-color="#cba991"/></linearGradient>
+ <linearGradient id="petalPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ef"/><stop offset=".56" stop-color="#ead3c6"/><stop offset="1" stop-color="#c49b8b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7d889"/><stop offset=".5" stop-color="#c28a36"/><stop offset="1" stop-color="#8f5a20"/></linearGradient>
+ <radialGradient id="heart"><stop stop-color="#f8d77f"/><stop offset=".7" stop-color="#c88a31"/><stop offset="1" stop-color="#9a6429"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="320" cy="555" rx="170" ry="22" fill="#60442d" opacity=".14" filter="url(#shadow)"/>
+<g stroke="#b48b70" stroke-width="2.2" stroke-linejoin="round">
+ <path d="M320 438 C230 490 157 470 119 407 C183 418 235 390 260 332 C279 374 299 407 320 438Z" fill="url(#petalPink)"/>
+ <path d="M320 438 C410 490 483 470 521 407 C457 418 405 390 380 332 C361 374 341 407 320 438Z" fill="url(#petalPink)"/>
+ <path d="M320 421 C205 438 136 386 119 307 C180 349 245 340 286 287 C295 340 306 383 320 421Z" fill="url(#petal)"/>
+ <path d="M320 421 C435 438 504 386 521 307 C460 349 395 340 354 287 C345 340 334 383 320 421Z" fill="url(#petal)"/>
+ <path d="M320 408 C222 355 202 274 241 204 C268 270 320 299 373 282 C350 333 333 374 320 408Z" fill="url(#petalPink)"/>
+ <path d="M320 408 C418 355 438 274 399 204 C372 270 320 299 267 282 C290 333 307 374 320 408Z" fill="url(#petalPink)"/>
+ <path d="M320 388 C267 294 286 211 320 151 C354 211 373 294 320 388Z" fill="url(#petal)"/>
+ <path d="M320 420 C250 399 220 350 220 306 C267 330 300 352 320 420Z" fill="#f7eadb"/>
+ <path d="M320 420 C390 399 420 350 420 306 C373 330 340 352 320 420Z" fill="#f7eadb"/>
+</g>
+<g fill="none" stroke="#b9957c" stroke-width="1.5" opacity=".65">
+ <path d="M320 438 Q258 390 241 204 M320 438 Q382 390 399 204 M320 421 Q215 380 119 307 M320 421 Q425 380 521 307 M320 438 Q320 270 320 151"/>
+ <path d="M320 438 Q207 442 119 407 M320 438 Q433 442 521 407"/>
+</g>
+<ellipse cx="320" cy="365" rx="62" ry="47" fill="url(#heart)" stroke="#a16b2d" stroke-width="2"/>
+<g stroke="url(#gold)" stroke-width="5" stroke-linecap="round" fill="none">
+ <path d="M290 365 Q278 321 269 304 M304 355 Q297 306 300 282 M318 352 Q316 298 320 273 M333 352 Q342 305 347 284 M347 359 Q365 318 378 304 M282 378 Q257 350 248 337 M357 379 Q384 354 395 338"/>
+</g>
+<g fill="#f4cf77" stroke="#a96e27" stroke-width="1.2">
+ <circle cx="269" cy="303" r="5"/><circle cx="300" cy="281" r="5"/><circle cx="320" cy="272" r="5"/><circle cx="347" cy="283" r="5"/><circle cx="378" cy="303" r="5"/><circle cx="248" cy="337" r="4.5"/><circle cx="395" cy="338" r="4.5"/>
+</g>
+</svg>
