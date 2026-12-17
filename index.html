@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Амелия и Оливер · сезон торжеств</title>
+  <meta name="claude:search" content="Фанатский сайт по визуальной новелле «Водяная Лилия», сделанный как свадебный сайт богатой семьи: программа на 23 вечера, гости с портретами и досье, вопросы и версии, список подарков-улик, места и стихи. На безупречном сайте спрятаны странности, и он постепенно портится.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Oranienbaum&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="pill menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><i></i>Меню</button>
+
+<div class="pill episode" role="group" aria-label="До какой серии ты прошла">
+  серия
+  <button type="button" id="epMinus" aria-label="Меньше">−</button>
+  <b id="epNum">23</b>
+  <button type="button" id="epPlus" aria-label="Больше">+</button>
+</div>
+
+<div class="pearl" id="pearl" aria-live="polite"><i></i><span id="seenCount">замечено 0</span></div>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Разделы сайта">
+  <div class="menu-top">
+    <span class="kicker">Амелия и Оливер</span>
+    <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть">×</button>
+  </div>
+  <nav>
+    <a href="#/">Главная <small>письмо, дресс-код, рассадка</small></a>
+    <a href="#/programma">Программа <small>23 вечера сезона</small></a>
+    <a href="#/gosti">Гости <small>кто приглашён и кто нет</small></a>
+    <a href="#/voprosy">Вопросы гостей <small>что неясно и версии</small></a>
+    <a href="#/podarki">Список подарков <small>то, что никто не дарил</small></a>
+    <a href="#/mesta">Как добраться <small>места сезона</small></a>
+    <a href="#/stihi">Что почитать <small>стихи, по которым названы вечера</small></a>
+  </nav>
+</div>
+
+<div id="home">
+
+  <header class="hero">
+    <img src="img/manor-day.png" class="mobile day" alt="">
+    <img src="img/manor-night.png" class="mobile night" alt="">
+    <img src="img/manor-day-computer.png" class="computer day" alt="">
+    <img src="img/manor-night-computer.png" class="computer night" alt="">
+    <div class="mist" aria-hidden="true"></div>
+    <svg class="crack" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M300 0 L284 90 L302 140 L270 230 L290 300 L262 380 L278 420" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>
+      <path d="M284 90 L250 120 M270 230 L232 250 M262 380 L230 400" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>
+    </svg>
+    <div class="hero-text">
+      <div class="mono" aria-hidden="true"><span class="ao">А · О</span><span class="l">Л.</span></div>
+      <h1 class="names">Амелия<em>и</em>Оливер</h1>
+      <p>Сезон торжеств в поместье Фэйрчайлдов · Уиндроуз-Бэй</p>
+      <a href="#/programma">Программа сезона</a>
+    </div>
+  </header>
+
+  <section class="band center">
+    <div class="col">
+      <span class="kicker">от родителей невесты</span>
+      <h2 class="title">Дорогие друзья</h2>
+      <div class="rule"></div>
+      <p>Наша младшая дочь выходит замуж. Мы хотим, чтобы этот праздник длился не один вечер, а целый сезон: ужины, музыка, сад, море.</p>
+      <p style="margin-top: 14px">
+        <button class="odd" type="button" data-s="letter" data-ep="1">Поэтому мы пригласили всех, кто был рядом с нашей семьёй пять лет назад.</button>
+      </p>
+      <div class="reveal" data-for="letter"><div><div class="note">
+        <span class="tag theory">версия</span>
+        <b>Свадьба как повод</b>
+        Сезон торжеств, памятный вечер Лили, ужины с её картинами. Похоже, свадьба нужна, чтобы собрать в одном доме всех, кто был с Лили в ночь её смерти.
+      </div></div></div>
+      <p style="margin-top: 28px; font-family: Oranienbaum, serif; font-size: 24px">Маркус и Вивьен Фэйрчайлд</p>
+    </div>
+  </section>
+
+  <section class="band" style="background: var(--mint); padding-top: 72px">
+    <div class="col story">
+      <div class="center">
+        <span class="kicker">как всё началось</span>
+        <h2 class="title">Лондон</h2>
+        <div class="rule"></div>
+      </div>
+      <p>Амелия уехала в Лондон, а вернулась в Уиндроуз-Бэй с женихом. Оливер работает с искусством: он арт-дилер. Свадьбу решили праздновать дома, в саду, где Амелия выросла.</p>
+      <figure>
+        <img class="photo" src="img/library.png" alt="Библиотека поместья: зелёные кресла, лилии на столе" loading="lazy">
+        <figcaption>Библиотека, любимая комната Оливера</figcaption>
+      </figure>
+      <p><button class="odd" type="button" data-s="oliver" data-ep="4">Оливер часто задерживается в библиотеке допоздна. Говорит, что сочиняет речь к свадьбе.</button></p>
+      <div class="reveal" data-for="oliver"><div><div class="note">
+        <span class="tag">серии 4–21</span>
+        <b>Одна отговорка на всех</b>
+        Ту же фразу про речь он говорит и Райли, и Деклану. Тем временем рыщет по дому, а в 21 серии зачем-то расспрашивает продавца на заправке.
+      </div></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="col">
+      <div class="center">
+        <span class="kicker">ужины, музыка, сад</span>
+        <h2 class="title">Программа сезона</h2>
+        <div class="rule"></div>
+      </div>
+      <ol class="line">
+        <li data-ep="1">
+          <span class="when">серия 1</span>
+          <h3>Приветственный вечер</h3>
+          <div class="what">
+            <button class="odd" type="button" data-s="arrive">Старые друзья семьи снова в сборе. Райли Пирс вернулась в город после пяти лет.</button>
+            <div class="reveal" data-for="arrive"><div><div class="note">
+              <span class="tag">серия 1</span>
+              <b>Авария на въезде</b>
+              По дороге в город Райли попадает в аварию: ей кажется, что на дороге стоит Лили. В больницу её так и не везут.
+            </div></div></div>
+          </div>
+          <p class="later quiet">Подробности появятся позже.</p>
+        </li>
+        <li data-ep="7">
+          <span class="when">серия 7</span>
+          <h3>Музыкальный вечер</h3>
+          <div class="what">
+            <button class="odd" type="button" data-s="harp">На арфе играет мисс Райли Пирс. Белое жемчужное платье сшито для неё по особому заказу.</button>
+            <div class="reveal" data-for="harp"><div><div class="note">
+              <span class="tag">серия 7 · флэшбек в серии 23</span>
+              <b>Мерок никто не снимал</b>
+              Это платье Лили. Пять лет назад в нём её при всех объявили невестой Джулиана, а ночью оно лежало на надгробии за церковью Святой Агаты.
+            </div></div></div>
+          </div>
+          <p class="later quiet">Подробности появятся позже.</p>
+        </li>
+        <li data-ep="18">
+          <span class="when">дата уточняется</span>
+          <h3 style="color: #7a6a6a">Ужин в память о Лили</h3>
+          <div class="what">
+            <button class="odd" type="button" data-s="paint">Впервые показываем картины Лили. Она очень любила рисовать.</button>
+            <div class="reveal" data-for="paint"><div><div class="note">
+              <span class="tag">картины</span>
+              <b>Лили в центре</b>
+              На одной картине вся компания, а посередине Лили. Будто она сидит в центре и знает разгадку, а остальные кружат вокруг.
+            </div></div></div>
+          </div>
+          <p class="later quiet">Подробности появятся позже.</p>
+        </li>
+        <li data-ep="19">
+          <span class="when">серия 19</span>
+          <h3>Открытие спа-центра</h3>
+          <div class="what">
+            <button class="odd" type="button" data-s="spa">Мэр Маркус Фэйрчайлд открывает новый спа. На логотипе лилия, в память о дочери.</button>
+            <div class="reveal" data-for="spa"><div><div class="note">
+              <span class="tag theory">версия</span>
+              <b>Город на фасаде</b>
+              Граффити закрасили пастелью, магазины пластинок сменили винными барами. Магазин Лоррейн, скорее всего, скоро закроют. Мёртвая дочь стала частью образа мэра.
+            </div></div></div>
+          </div>
+          <p class="later quiet">Подробности появятся позже.</p>
+        </li>
+        <li data-ep="22">
+          <span class="when">серия 22</span>
+          <h3>Семейный ужин</h3>
+          <div class="what">
+            <button class="odd" type="button" data-s="death">Только для своих.</button>
+            <div class="reveal" data-for="death"><div><div class="note">
+              <span class="tag">серия 22</span>
+              <b>Смерть в доме</b>
+              Ужина не будет. В доме умирает человек, и поместье превращается в место допроса.
+            </div></div></div>
+          </div>
+          <p class="later quiet">Подробности появятся позже.</p>
+        </li>
+      </ol>
+      <a class="more" href="#/programma">Вся программа: 23 вечера</a>
+    </div>
+  </section>
+
+  <section class="band dress center">
+    <img class="photo" src="img/reception.png" alt="" loading="lazy">
+    <div class="col">
+      <span class="kicker">для гостей</span>
+      <h2 class="title">Дресс-код</h2>
+      <div class="swatches" aria-hidden="true">
+        <span style="background: #fbf9f4"></span>
+        <span style="background: radial-gradient(circle at 35% 30%, #fff, #e9e4da 45%, #c9c1b2)"></span>
+        <span style="background: #e3ebe5"></span>
+        <span style="background: #ecd9d4"></span>
+      </div>
+      <p>Белое, слоновая кость, пастель. <button class="odd" type="button" data-s="white" data-ep="1" style="color: #fbf8f1">Жемчуг приветствуется.</button></p>
+      <div class="reveal" data-for="white"><div><div class="note">
+        <span class="tag theory">версия</span>
+        <b>Все в белом</b>
+        На обложке истории все тоже в белом. В разборах это сравнивают с закрытыми «белыми вечеринками» элиты, а фамилию Fairchild переводят как «прекрасный ребёнок».
+      </div></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="col">
+      <div class="center">
+        <span class="kicker">найдите своё имя</span>
+        <h2 class="title">Рассадка</h2>
+        <div class="rule"></div>
+        <p class="quiet" style="margin-bottom: 30px">Нажмите на карточку, чтобы узнать о госте больше.</p>
+      </div>
+      <div class="tables" id="tables"></div>
+      <a class="more" href="#/gosti">Все гости и досье</a>
+    </div>
+  </section>
+
+  <section class="band" style="background: var(--paper)">
+    <div class="col">
+      <div class="center">
+        <span class="kicker">поместье</span>
+        <h2 class="title">Галерея</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="gallery">
+        <div class="wide"><img class="photo" src="img/room-day.png" alt="Спальня в розовом бархате с балдахином" loading="lazy"></div>
+        <img class="photo" src="img/study.png" alt="Кабинет: книжные шкафы, лилии, часы" loading="lazy">
+        <button class="deleted" type="button" data-s="photo" data-ep="23" aria-label="Удалённое фото">
+          <img src="img/flashback.png" alt="Шериф ночью несёт на руках спящую Лили, на плече у него белое жемчужное платье" loading="lazy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 15l5-5 4 4 3-3 6 6M4 4l16 16"/></svg>
+           <span>фото удалено</span>
+          </button>
+
+        <div class="wide"><img class="photo" src="img/bath.png" alt="Ванная в розовом и мятном, золотые рамы" loading="lazy"></div>
+      </div>
+      <div class="reveal" data-for="photo"><div><div class="note">
+        <span class="tag">флэшбек, серия 23</span>
+        <b>Та самая ночь</b>
+        Пять лет назад шериф Хоторн приносит Лили домой с кладбища. Платье у него на плече то же, в котором Райли играла на арфе. Звонит он не в участок, а лично Вивьен.
+      </div></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="col">
+      <div class="center">
+        <a class="kicker wish-link" href="#/gostevaya">гостевая книга</a>
+        <h2 class="title">Пожелания молодым</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="wishes" id="wishes">
+        <div class="wish"><p>Счастья вам и долгих лет. Уиндроуз-Бэй гордится вами.</p><span>Сенатор Сандерс и Джулиан</span></div>
+        <div class="wish"><p>Пусть в этом доме снова будет музыка.</p><span>Семья Романо</span></div>
+        <div class="wish ghost" id="ghostWish" aria-live="polite"><p>Мёртвые умеют ждать.</p><span>Л.</span></div>
+      </div>
+      <form class="wish-form" id="wishForm">
+        <label for="wishText" class="quiet">Ваше пожелание</label>
+        <textarea id="wishText" maxlength="300" required></textarea>
+        <input id="wishName" placeholder="Ваше имя" maxlength="40" required>
+        <button type="submit">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<main id="page" hidden></main>
+
+<footer>
+  <div class="mono" aria-hidden="true"><span class="ao">А · О</span><span class="l">Л.</span></div>
+  <p>Сайт сделан по заказу семьи Фэйрчайлд.</p>
+  <p style="margin-top: 8px; font-size: 13px">Фанатский сайт по «Водяной Лилии», Клуб Романтики. Пометка «версия» значит теорию, а не факт из игры.</p>
+</footer>
+
+<div class="grain"></div>
+<div class="intro" id="intro">
+
+  <div class="intro-letter"
+       role="button"
+       tabindex="0"
+       aria-label="Открыть письмо">
+
+    <!-- Новое изображение конверта -->
+    <img
+      src="img/envelope.png"
+      alt=""
+      class="intro-envelope"
+    >
+
+    <!-- Сургучная печать -->
+    <div class="intro-seal" aria-hidden="true">
+      <img
+        src="img/wax-seal.png"
+        alt=""
+        class="intro-seal-image"
+      >
+    </div>
+
+  </div>
+
+  <div class="intro-message" id="intro-message">
+  <div class="intro-message-paper">
+    <div class="intro-message-content" id="intro-message-content"></div>
+    <button class="intro-continue" id="intro-continue" type="button">
+      Перейти дальше
+    </button>
+  </div>
+
+</div>
+
+  <!-- Подпись под конвертом -->
+  <p class="intro-hint">
+    Нажмите на письмо, чтобы вскрыть
+  </p>
+  
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
