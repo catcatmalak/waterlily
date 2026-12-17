@@ -356,11 +356,13 @@ const bookNotes = [
 ]
 
 function guestbookPage() {
-  const entries = [
-    ...bookNotes,
-    ...myWishes.map(([text, name]) => ({ text, name }))
-  ]
+ const found = visibleOdd().filter((el) => seen.has(el.dataset.s)).length
+const ghostUnlocked = found >= 6
 
+const entries = [
+  ...bookNotes.filter((item) => !item.strange || ghostUnlocked),
+  ...myWishes.map(([text, name]) => ({ text, name }))
+]
   const perSpread = 4
   const totalPages = Math.max(1, Math.ceil(entries.length / perSpread))
   bookPage = Math.min(bookPage, totalPages - 1)
