@@ -169,7 +169,7 @@ const TYPES = { 'настоящее': 'вечер', 'флешбек': 'пять 
 
 guests.forEach((g) => {
   g.re = g.find ? new RegExp(g.find, 'i') : null
-  g.img = g.noPhoto ? '' : `img/g/${g.id}.png`
+  g.img = g.noPhoto ? '' : `img/${g.id}.png`
 })
 
 const mentioned = (text) => guests.filter((g) => g.re && g.re.test(text))
