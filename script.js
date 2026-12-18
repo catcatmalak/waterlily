@@ -77,6 +77,11 @@ function visibleOdd() {
   return $$('#home [data-s]').filter((el) => !el.closest('.locked'))
 }
 
+function isGhostUnlocked() {
+  const found = visibleOdd().filter((el) => seen.has(el.dataset.s)).length
+  return found >=6
+}
+
 function countSeen() {
   const all = visibleOdd()
   const found = all.filter((el) => seen.has(el.dataset.s)).length
@@ -91,7 +96,7 @@ function countSeen() {
   const level = rot >= 0.9 ? 'r4' : rot >= 0.5 ? 'r3' : rot >= 0.25 ? 'r2' : ''
   for (const c of ['r2', 'r3', 'r4']) document.body.classList.toggle(c, c === level)
 
-  if (found >= 6) $('#ghostWish').classList.add('on') 
+  $('#ghostWish').classList.toggle('on', isGhostUnlocked()) 
   document.body.classList.toggle('full', all.length > 0 && found === all.length)
 }
 
@@ -356,8 +361,7 @@ const bookNotes = [
 ]
 
 function guestbookPage() {
- const found = visibleOdd().filter((el) => seen.has(el.dataset.s)).length
-const ghostUnlocked = found >= 6
+const ghostUnlocked = isGhostUnlocked()
 
 const entries = [
   ...bookNotes.filter((item) => !item.strange || ghostUnlocked),
