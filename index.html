@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Фанатский сайт по визуальной новелле «Водяная Лилия» из Клуба Романтики. Свадебное приглашение, программа торжеств, гости, история поместья и загадки Уиндроуз-Бэй.">
   <title>Амелия и Оливер · сезон торжеств</title>
-  <meta name="claude:search" content="Фанатский сайт по визуальной новелле «Водяная Лилия», сделанный как свадебный сайт богатой семьи: программа на 23 вечера, гости с портретами и досье, вопросы и версии, список подарков-улик, места и стихи. На безупречном сайте спрятаны странности, и он постепенно портится.">
+  <meta name="claude:search" content="Фанатский сайт по визуальной новелле «Водяная Лилия» из Клуба Романтики. Свадебное приглашение, программа торжества, гости и загадки Уиндроуз-Бэй.">
+  <meta property="og:title" content="Амелия и Оливер · сезон торжеств">
+  <meta property="og:description" content="Свадебное приглашение, история семьи Фэйрчайлд и загадки Уиндроуз-Бэй. Фанатский проект по «Водяной Лилии».">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catcatmalak.github.io/waterlily/">
+  <meta property="og:image" content="https://catcatmalak.github.io/waterlily/img/envelope.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Oranienbaum&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
   <link rel="stylesheet" href="style.css">
@@ -22,7 +28,7 @@
 
 <div class="pearl" id="pearl" aria-live="polite"><i></i><span id="seenCount">замечено 0</span></div>
 
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Разделы сайта">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Разделы сайта" aria-hidden="true">
   <div class="menu-top">
     <span class="kicker">Амелия и Оливер</span>
     <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть">×</button>
@@ -38,7 +44,7 @@
   </nav>
 </div>
 
-<div id="home">
+<main id="home">
 
   <header class="hero">
     <img src="img/manor-day.png" class="mobile day" alt="">
@@ -249,13 +255,14 @@
       <form class="wish-form" id="wishForm">
         <label for="wishText" class="quiet">Ваше пожелание</label>
         <textarea id="wishText" maxlength="300" required></textarea>
+        <label for="wishName" class="quiet">Ваше имя</label>
         <input id="wishName" placeholder="Ваше имя" maxlength="40" required>
         <button type="submit">Отправить</button>
       </form>
     </div>
   </section>
 
-</div>
+</main>
 
 <main id="page" hidden></main>
 
@@ -268,19 +275,16 @@
 <div class="grain"></div>
 <div class="intro" id="intro">
 
-  <div class="intro-letter"
-       role="button"
-       tabindex="0"
-       aria-label="Открыть письмо">
+  <button type="button" 
+    class="intro-letter"
+    aria-label="Открыть письмо">
 
-    <!-- Новое изображение конверта -->
     <img
       src="img/envelope.png"
       alt=""
       class="intro-envelope"
     >
 
-    <!-- Сургучная печать -->
     <div class="intro-seal" aria-hidden="true">
       <img
         src="img/wax-seal.png"
@@ -289,7 +293,7 @@
       >
     </div>
 
-  </div>
+  </button>
 
   <div class="intro-message" id="intro-message">
   <div class="intro-message-paper">
@@ -301,7 +305,6 @@
 
 </div>
 
-  <!-- Подпись под конвертом -->
   <p class="intro-hint">
     Нажмите на письмо, чтобы вскрыть
   </p>
